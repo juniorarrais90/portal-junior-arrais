@@ -2080,7 +2080,12 @@
       "horario_brasilia": "28/11 15:45",
       "status": "publicado",
       "publicado_em": "2026-11-28T18:46:46Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122127751065442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122127751065442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-11-28T19:02:00Z",
+        "link_post": "https://www.facebook.com/113029587494887_1568753115281036"
+      }
     },
     {
       "slug": "plano-de-saude-cancelado-por-atraso-regras-da-ans-notificacao-e-internacao",
