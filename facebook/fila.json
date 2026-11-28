@@ -2096,7 +2096,12 @@
       "horario_brasilia": "28/11 19:45",
       "status": "publicado",
       "publicado_em": "2026-11-28T22:46:41Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122127776589442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122127776589442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-11-28T23:02:09Z",
+        "link_post": "https://www.facebook.com/113029587494887_1568906321932382"
+      }
     },
     {
       "slug": "jornada-de-42-horas-decreto-muda-o-calculo-da-hora-e-a-hora-extra-passa-a-valer-mais",
