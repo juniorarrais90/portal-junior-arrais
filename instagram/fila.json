@@ -3456,7 +3456,9 @@
       "publicar_em": "2026-11-28T22:30:00Z",
       "horario_brasilia": "28/11 19:30",
       "alt_text": "Plano de saúde cancelado por atraso: as regras da ANS para suspender ou rescindir o contrato",
-      "status": "pendente"
+      "status": "publicado",
+      "publicado_em": "2026-11-28T22:31:23Z",
+      "link": "https://www.instagram.com/p/DgTVUWOjx8H/"
     },
     {
       "slug": "jornada-de-42-horas-decreto-muda-o-calculo-da-hora-e-a-hora-extra-passa-a-valer-mais",
