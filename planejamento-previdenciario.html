@@ -18,10 +18,8 @@
   <link rel="preload" as="image" href="assets/junior-planejamento.webp">
   <link rel="icon" type="image/png" href="favicon.png">
   <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('anima');
-      setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('anima'); }, 2500);
-    }
+    document.documentElement.classList.add('anima');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('anima'); }, 2500);
   </script>
   <!-- Google Analytics (Portal Junior Arrais) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHNP03K7G6"></script>
@@ -675,10 +673,11 @@
     var q = function (s) { return [].slice.call(document.querySelectorAll(s)); };
     var desk = window.matchMedia('(min-width: 960px)');
     var fino = window.matchMedia('(pointer: fine)').matches;
+    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* rolagem suave */
     var lenis = null;
-    if (window.Lenis) {
+    if (window.Lenis && !calmo) {
       lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -711,7 +710,7 @@
     gsap.fromTo('.flutuante', { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'back.out(1.6)', delay: 1.1 });
 
     /* dossiê: flutua, reage ao mouse e à rolagem */
-    gsap.to('.dossie', { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
+    if (!calmo) gsap.to('.dossie', { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
     gsap.to('.bloco-navy .dossie', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.topo', start: 'top top', end: 'bottom top', scrub: true } });
     if (fino) {
       var rx = gsap.quickTo('.dossie', 'rotationX', { duration: .8, ease: 'power3' });
