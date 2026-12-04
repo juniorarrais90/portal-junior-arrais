@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planejamento previdenciário: antes de voltar a pagar o INSS, leia isto</title>
+  <meta name="description" content="O que é o planejamento previdenciário, para que serve, os erros de quem volta a pagar o INSS sozinho e o que separar para começar. Regras de 2026.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://portaljuniorarrais.com.br/planejamento-previdenciario.html">
+  <meta property="og:title" content="Antes de voltar a pagar o INSS, leia isto">
+  <meta property="og:description" content="Planejamento previdenciário em linguagem simples: vantagens, erros comuns e o que separar. Regras de 2026.">
+  <meta property="og:image" content="https://portaljuniorarrais.com.br/assets/junior-planejamento.webp">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#0D2340">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <!-- Google Analytics (Portal Junior Arrais) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHNP03K7G6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied'
+    });
+    try {
+      if (localStorage.getItem('pja-cookies') === 'ok') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-LHNP03K7G6');
+  </script>
+  <!-- fim do Google Analytics -->
+  <style>
+    :root {
+      --navy: #0D2340;
+      --navy-2: #16345c;
+      --ouro: #C9A84C;
+      --ouro-claro: #f3ead2;
+      --marfim: #FAF7F0;
+      --texto: #1f2a37;
+      --suave: #5b6676;
+      --borda: #e6dfcf;
+      --alerta: #8a2b2b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--marfim);
+      color: var(--texto);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Lora', Georgia, serif; color: var(--navy); line-height: 1.25; }
+    a { color: var(--navy); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topo */
+    header.topo {
+      background: var(--navy);
+      color: #fff;
+      padding: 36px 0 44px;
+      border-bottom: 4px solid var(--ouro);
+    }
+    .marca {
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ouro); font-weight: 600;
+    }
+    header.topo h1 {
+      color: #fff; font-size: 1.95rem; margin: 12px 0 14px;
+    }
+    header.topo h1 em { font-style: normal; color: var(--ouro); }
+    header.topo p.lead { color: #dbe3ee; font-size: 1.05rem; }
+    .autor {
+      display: flex; align-items: center; gap: 14px; margin-top: 24px;
+    }
+    .autor img {
+      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--ouro); background: #fff; flex-shrink: 0;
+    }
+    .autor strong { display: block; color: #fff; font-size: .98rem; }
+    .autor span { color: #b9c6d6; font-size: .84rem; line-height: 1.4; display: block; }
+
+    /* Índice */
+    nav.indice {
+      background: #fff; border: 1px solid var(--borda); border-radius: 12px;
+      padding: 16px 18px; margin: -22px 0 8px; position: relative;
+      box-shadow: 0 6px 18px rgba(13,35,64,.08);
+    }
+    nav.indice b { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+    nav.indice ol { margin: 8px 0 0 20px; }
+    nav.indice li { margin: 3px 0; }
+    nav.indice a { text-decoration: none; border-bottom: 1px solid var(--ouro); }
+
+    section { padding: 34px 0 6px; }
+    section h2 { font-size: 1.5rem; margin-bottom: 12px; }
+    section h2 .num {
+      display: inline-block; font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 700;
+      color: var(--navy); background: var(--ouro); border-radius: 999px;
+      padding: 2px 10px; margin-right: 8px; vertical-align: middle;
+    }
+    p + p { margin-top: 12px; }
+    .destaque {
+      background: var(--ouro-claro); border-left: 4px solid var(--ouro);
+      padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 16px 0;
+    }
+    .alerta {
+      background: #fbefef; border-left: 4px solid var(--alerta);
+      padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 16px 0;
+    }
+
+    /* Cards */
+    .grade { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+    @media (min-width: 620px) { .grade { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 16px 16px 14px;
+    }
+    .card h3 { font-size: 1.06rem; margin-bottom: 6px; }
+    .card p { font-size: .95rem; color: var(--suave); }
+    .card .ic {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--ouro);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 8px;
+      font-size: .95rem;
+    }
+
+    /* Tabela */
+    .tabela { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .94rem; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--borda); }
+    .tabela th { background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
+    .tabela td { padding: 10px 12px; border-top: 1px solid var(--borda); vertical-align: top; }
+    .tabela td:last-child { font-weight: 600; width: 34%; }
+    .nota { font-size: .84rem; color: var(--suave); margin-top: 8px; }
+
+    /* Erros */
+    ol.erros { list-style: none; counter-reset: e; margin-top: 10px; }
+    ol.erros li {
+      counter-increment: e; position: relative; padding: 14px 14px 14px 52px;
+      background: #fff; border: 1px solid var(--borda); border-radius: 12px; margin-bottom: 10px;
+    }
+    ol.erros li::before {
+      content: counter(e); position: absolute; left: 14px; top: 14px;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--alerta); color: #fff;
+      font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center;
+    }
+    ol.erros b { color: var(--navy); }
+
+    /* Exemplo */
+    .exemplo {
+      background: var(--navy); color: #e6ecf4; border-radius: 14px; padding: 22px 20px; margin-top: 14px;
+    }
+    .exemplo h3 { color: var(--ouro); font-size: 1.15rem; margin-bottom: 10px; }
+    .exemplo b { color: #fff; }
+    .exemplo ul { margin: 10px 0 0 20px; }
+    .exemplo li { margin: 6px 0; }
+    .exemplo .conta {
+      background: rgba(255,255,255,.07); border: 1px dashed rgba(201,168,76,.6);
+      border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: .95rem;
+    }
+    .exemplo small { color: #aab7c8; display: block; margin-top: 12px; font-size: .82rem; }
+
+    /* Checklist */
+    ul.check { list-style: none; margin-top: 10px; }
+    ul.check li { padding: 8px 0 8px 32px; position: relative; border-bottom: 1px solid var(--borda); }
+    ul.check li::before {
+      content: ""; position: absolute; left: 4px; top: 12px; width: 16px; height: 16px;
+      border: 2px solid var(--ouro); border-radius: 4px; background: #fff;
+    }
+    .passos { counter-reset: p; list-style: none; margin-top: 10px; }
+    .passos li { counter-increment: p; padding: 8px 0 8px 40px; position: relative; }
+    .passos li::before {
+      content: counter(p); position: absolute; left: 0; top: 8px; width: 28px; height: 28px;
+      border-radius: 50%; border: 2px solid var(--navy); color: var(--navy); font-weight: 700;
+      display: flex; align-items: center; justify-content: center; font-size: .85rem;
+    }
+
+    /* Chamada final */
+    .chamada {
+      background: linear-gradient(160deg, var(--navy), var(--navy-2));
+      color: #fff; border-radius: 16px; padding: 28px 22px; margin: 36px 0 10px;
+      border: 1px solid var(--ouro); text-align: center;
+    }
+    .chamada h2 { color: #fff; font-size: 1.55rem; margin-bottom: 10px; }
+    .chamada p { color: #d6dfeb; }
+    .chamada ul { text-align: left; margin: 16px auto 0; max-width: 470px; list-style: none; }
+    .chamada ul li { padding: 6px 0 6px 28px; position: relative; color: #eef2f7; }
+    .chamada ul li::before { content: "✓"; position: absolute; left: 4px; color: var(--ouro); font-weight: 700; }
+    .botao {
+      display: inline-block; margin-top: 22px; background: var(--ouro); color: var(--navy);
+      font-weight: 700; text-decoration: none; padding: 15px 26px; border-radius: 999px;
+      font-size: 1.02rem; box-shadow: 0 6px 16px rgba(0,0,0,.25);
+    }
+    .botao:active { transform: translateY(1px); }
+    .chamada .mini { font-size: .84rem; color: #aebcce; margin-top: 14px; }
+
+    footer { padding: 26px 0 40px; font-size: .82rem; color: var(--suave); }
+    footer p + p { margin-top: 8px; }
+    footer .logo { height: 34px; margin-bottom: 10px; }
+
+    /* Botão fixo no celular */
+    .fixo {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10;
+      display: none; text-align: center; background: var(--ouro); color: var(--navy);
+      font-weight: 700; text-decoration: none; padding: 14px; border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(13,35,64,.35);
+    }
+    .fixo.on { display: block; }
+    @media (min-width: 900px) { .fixo { display: none !important; } }
+  </style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">Planejamento previdenciário</div>
+    <h1>Antes de voltar a pagar o INSS, <em>leia isto</em></h1>
+    <p class="lead">Muita gente volta a pagar o INSS por conta própria, mês após mês, sem saber se aquele dinheiro vai mesmo contar para a aposentadoria. Esta página explica, em palavras simples, como evitar isso.</p>
+    <div class="autor">
+      <img src="assets/junior-planejamento.webp" alt="Júnior Arrais, advogado" width="64" height="64">
+      <div>
+        <strong>Júnior Arrais</strong>
+        <span>Advogado previdenciário e trabalhista · OAB/MG 193.054<br>Arrais Advogados · Regras conferidas em dezembro de 2026</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="indice" aria-label="Nesta página">
+    <b>Nesta página</b>
+    <ol>
+      <li><a href="#o-que-e">O que é o planejamento</a></li>
+      <li><a href="#vantagens">Para que serve</a></li>
+      <li><a href="#regras">As regras de 2026</a></li>
+      <li><a href="#erros">Erros de quem volta a pagar sozinho</a></li>
+      <li><a href="#exemplo">Um exemplo da vida real</a></li>
+      <li><a href="#separar">O que separar</a></li>
+      <li><a href="#contratar">Como fazer com o escritório</a></li>
+    </ol>
+  </nav>
+
+  <section id="o-que-e">
+    <h2><span class="num">1</span>O que é o planejamento previdenciário</h2>
+    <p>É um estudo da sua vida de trabalho feito <b>antes</b> de pedir a aposentadoria ou de voltar a pagar o INSS. Juntamos tudo o que você já pagou (carteira assinada, carnê, autônomo, MEI) e respondemos três perguntas:</p>
+    <div class="destaque">
+      <b>1.</b> Quanto tempo de contribuição você já tem de verdade?<br>
+      <b>2.</b> Em qual regra você se encaixa e em que data pode se aposentar?<br>
+      <b>3.</b> Se faltar tempo: quanto pagar, em qual código e até quando?
+    </div>
+    <p>É como um mapa: você vê onde está, aonde quer chegar e o caminho mais seguro, antes de gastar dinheiro com guia.</p>
+  </section>
+
+  <section id="vantagens">
+    <h2><span class="num">2</span>Para que serve</h2>
+    <div class="grade">
+      <div class="card"><div class="ic">1</div><h3>Saber a data provável</h3><p>Você descobre em qual regra se encaixa e quando pode fazer o pedido.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Não pagar à toa</h3><p>Evita pagar meses que não contam, valor acima do necessário ou guia que o INSS não aceita.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Recuperar tempo esquecido</h3><p>Emprego antigo que não aparece no INSS, salário errado, vínculo sem data de saída: tudo isso pode ser corrigido com documento.</p></div>
+      <div class="card"><div class="ic">4</div><h3>Escolher o código certo</h3><p>11%, 20% ou 5%: cada um tem regras e garantias diferentes. Escolher errado pode custar anos.</p></div>
+      <div class="card"><div class="ic">5</div><h3>Comparar o valor</h3><p>Às vezes compensa pagar um pouco mais ou esperar alguns meses para receber mais pela vida inteira.</p></div>
+      <div class="card"><div class="ic">6</div><h3>Pedir uma vez, com tudo pronto</h3><p>Um pedido bem montado evita exigência, negativa e recurso que atrasam a vida.</p></div>
+    </div>
+  </section>
+
+  <section id="regras">
+    <h2><span class="num">3</span>As regras de 2026, sem complicação</h2>
+    <p>Desde a Reforma da Previdência (Emenda Constitucional 103, de novembro de 2019), a regra mais usada por quem tem pouco tempo de carteira é a <b>aposentadoria por idade</b>:</p>
+    <table class="tabela">
+      <thead><tr><th>Quem</th><th>Idade</th></tr></thead>
+      <tbody>
+        <tr><td>Mulher, com pelo menos 15 anos de contribuição</td><td>62 anos</td></tr>
+        <tr><td>Homem que começou a contribuir antes de 13/11/2019, com pelo menos 15 anos</td><td>65 anos</td></tr>
+        <tr><td>Homem que começou depois de 13/11/2019, com pelo menos 20 anos</td><td>65 anos</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Os 15 anos equivalem a 180 meses pagos (a chamada carência). Quem tem muito tempo de contribuição (30 anos ou mais, para a mulher) pode ter outras regras de transição, que o planejamento compara.</p>
+
+    <div class="destaque">
+      <b>Uma boa notícia que pouca gente sabe:</b> para a aposentadoria por idade, o tempo antigo <b>não se perde</b> por ter ficado anos sem pagar. Se, somando tudo, você chegar aos 180 meses, o tempo de carteira de muitos anos atrás conta (Lei 10.666/2003, art. 3º, § 1º).
+    </div>
+
+    <p><b>Quanto custa voltar a pagar em 2026</b> (salário mínimo de R$ 1.621):</p>
+    <table class="tabela">
+      <thead><tr><th>Forma de pagar</th><th>Por mês</th></tr></thead>
+      <tbody>
+        <tr><td>Plano simplificado, 11% do salário mínimo<br><span class="nota">Código 1473 (sem renda própria) ou 1163 (autônomo)</span></td><td>R$ 178,31</td></tr>
+        <tr><td>Plano normal, 20% (do mínimo até o teto de R$ 8.475,55)<br><span class="nota">Código 1406 (sem renda própria) ou 1007 (autônomo)</span></td><td>a partir de R$ 324,20</td></tr>
+        <tr><td>Facultativo de baixa renda, 5%<br><span class="nota">Código 1929. Só para quem cuida do lar, não tem renda própria e está com o CadÚnico em dia</span></td><td>R$ 81,05</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Fonte dos valores: Portaria Interministerial MPS/MF nº 13/2026 e tabela de contribuição do INSS. Na aposentadoria por idade, o valor parte de 60% da média dos salários, mais 2% por ano que passar de 15 anos (para a mulher), e nunca fica abaixo de um salário mínimo.</p>
+  </section>
+
+  <section id="erros">
+    <h2><span class="num">4</span>Erros de quem volta a pagar sozinho</h2>
+    <p>Estes são os mais comuns que vemos no escritório:</p>
+    <ol class="erros">
+      <li><b>Pagar sem olhar o extrato (CNIS).</b> A pessoa paga anos e só depois descobre que já tinha o tempo, ou que faltava muito mais do que imaginava.</li>
+      <li><b>Querer pagar os anos parados “para trás”.</b> Quem paga como dona de casa (facultativa) não pode pagar meses antigos depois que perdeu o vínculo com o INSS. E quem paga atrasado como autônoma precisa provar que trabalhou naquele período, com juros e multa. Mesmo assim, esses meses atrasados muitas vezes <b>não contam</b> para os 180 meses.</li>
+      <li><b>Pagar o código errado.</b> Quem trabalha por conta (faxina, venda, costura) é autônomo, não facultativo. E o código de 5% sem cumprir as regras do CadÚnico faz o INSS não aceitar aqueles meses até a pessoa pagar a diferença.</li>
+      <li><b>Pagar menos que o mínimo.</b> Desde a Reforma, mês pago abaixo do mínimo não conta. É preciso completar a diferença.</li>
+      <li><b>Achar que 11% vale para tudo.</b> O plano de 11% serve para a aposentadoria por idade. Para regras que contam tempo de contribuição, é preciso completar mais 9% desses meses.</li>
+      <li><b>Pagar a mais sem necessidade.</b> Pagar 20% sobre um valor alto só faz sentido se aumentar de fato a aposentadoria. Às vezes não aumenta quase nada.</li>
+      <li><b>Deixar erro no extrato.</b> Emprego antigo faltando, salário zerado ou vínculo sem data de saída podem travar o pedido. Isso se corrige com carteira de trabalho, holerite ou rescisão.</li>
+    </ol>
+  </section>
+
+  <section id="exemplo">
+    <h2><span class="num">5</span>Um exemplo da vida real</h2>
+    <p>Recebemos um caso assim, de uma filha preocupada com a mãe. Os números abaixo são só para ilustrar.</p>
+    <div class="exemplo">
+      <h3>Mulher de 59 anos, hoje sem carteira assinada</h3>
+      <p>Trabalhou de <b>carteira assinada muitos anos atrás</b>. Depois <b>pagou o INSS por conta própria</b> durante um tempo e <b>parou há alguns anos</b>. Nunca pediu aposentadoria. A família quer voltar a pagar e saber se ela consegue se aposentar.</p>
+      <p style="margin-top:12px"><b>O que o planejamento olha primeiro:</b></p>
+      <ul>
+        <li>Quantos meses ela já tem no extrato do INSS, somando a carteira e o carnê.</li>
+        <li>Se todos os meses do carnê foram pagos no valor e no código certos.</li>
+        <li>Se falta algum emprego antigo no sistema, que dá para incluir com a carteira de trabalho.</li>
+        <li>Se ela trabalha hoje por conta (aí paga como autônoma) ou não tem renda (aí paga como facultativa).</li>
+      </ul>
+      <div class="conta">
+        <b>Conta de exemplo:</b> se o extrato mostrar 11 anos (132 meses), faltam 48 meses para os 180.<br>
+        Ela faz 62 anos em 3 anos (36 meses). Então, pagando todo mês a partir de agora, chegaria aos 180 meses perto dos 63 anos.<br>
+        Agora, se aparecer um emprego antigo que não estava no sistema, essa data pode chegar mais cedo. Se algum mês do carnê não contar, pode ficar mais tarde.
+      </div>
+      <p>Por isso, <b>a primeira guia só deve ser paga depois de olhar o extrato</b>. Cada mês que ela pagar precisa contar.</p>
+      <small>Exemplo ilustrativo, sem dados de cliente. Cada caso depende dos documentos e do extrato da pessoa.</small>
+    </div>
+  </section>
+
+  <section id="separar">
+    <h2><span class="num">6</span>O que separar para começar</h2>
+    <p><b>Documentos</b> (foto legível no celular já serve):</p>
+    <ul class="check">
+      <li>Documento com foto e CPF</li>
+      <li>Todas as carteiras de trabalho, inclusive as antigas e rasgadas</li>
+      <li>Carnês ou guias do INSS que guardou (GPS, carnê, boletos do MEI)</li>
+      <li>Holerites, rescisões ou declarações de empresas antigas, se tiver</li>
+      <li>Se trabalhou na roça, como professora ou em lugar insalubre: qualquer papel desse período</li>
+      <li>Acesso ao gov.br da própria pessoa, para ela mesma tirar o extrato (veja abaixo)</li>
+    </ul>
+
+    <p style="margin-top:20px"><b>Como tirar o extrato do INSS (CNIS) pelo celular:</b></p>
+    <ol class="passos">
+      <li>Baixe o aplicativo <b>Meu INSS</b> ou entre em <b>meu.inss.gov.br</b>.</li>
+      <li>Entre com o CPF e a senha do <b>gov.br</b> da própria pessoa.</li>
+      <li>Toque em <b>“Extrato de Contribuição (CNIS)”</b>.</li>
+      <li>Baixe o PDF e guarde para mandar ao escritório.</li>
+    </ol>
+    <div class="alerta">
+      <b>Importante:</b> a senha do gov.br é pessoal. A própria pessoa (ou alguém da família, ao lado dela) tira o extrato e manda o PDF. <b>Nunca passe a sua senha para ninguém</b>, nem para o escritório.
+    </div>
+  </section>
+
+  <section id="contratar">
+    <div class="chamada">
+      <h2>Faça o seu planejamento com o Arrais Advogados</h2>
+      <p>Nossa equipe analisa o seu extrato e os seus documentos e entrega um estudo por escrito, explicado com calma.</p>
+      <ul>
+        <li>Conferência do extrato do INSS, mês a mês</li>
+        <li>Lista do que precisa ser corrigido e com qual documento</li>
+        <li>Comparação das regras e da data provável de aposentadoria</li>
+        <li>Orientação de quanto pagar, em qual código e até quando</li>
+        <li>Conversa para tirar todas as dúvidas</li>
+      </ul>
+      <a class="botao" id="botao-whats" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" onclick="try{gtag('event','clique_planejamento',{destino:'whatsapp'})}catch(e){}">Quero fazer o meu planejamento</a>
+      <p class="mini">Você fala com a equipe pelo WhatsApp e recebe a proposta antes de qualquer pagamento.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="assets/arrais-logo.webp" alt="Arrais Advogados">
+    <p><b>Arrais Advogados</b> · OAB/MG 19.391 · Responsável: Júnior Arrais, OAB/MG 193.054.</p>
+    <p>Conteúdo informativo. Não substitui a análise individual do caso e não garante resultado: cada aposentadoria depende dos documentos e do extrato da pessoa.</p>
+    <p>Base legal: Emenda Constitucional 103/2019 (arts. 18 e 19) · Lei 8.213/1991 (arts. 15, 25 e 27) · Lei 10.666/2003 (art. 3º) · Decreto 3.048/1999 (art. 11) · Constituição, art. 195, § 14 · Portaria Interministerial MPS/MF nº 13/2026.</p>
+  </div>
+</footer>
+
+<a class="fixo" id="fixo" href="#contratar">Quero fazer o meu planejamento</a>
+
+<script>
+  (function () {
+    var fixo = document.getElementById('fixo');
+    var alvo = document.getElementById('contratar');
+    function ver() {
+      var r = alvo.getBoundingClientRect();
+      var passou = window.scrollY > 500;
+      var naChamada = r.top < window.innerHeight && r.bottom > 0;
+      fixo.classList.toggle('on', passou && !naChamada);
+    }
+    window.addEventListener('scroll', ver, { passive: true });
+    ver();
+  })();
+</script>
+</body>
+</html>
