@@ -17,6 +17,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/junior-planejamento.webp">
   <link rel="icon" type="image/png" href="favicon.png">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anima');
+      setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('anima'); }, 2500);
+    }
+  </script>
   <!-- Google Analytics (Portal Junior Arrais) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHNP03K7G6"></script>
   <script>
@@ -60,7 +66,10 @@
       --verde-wa: #1f8f55;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 70px; }
+    html { scroll-behavior: smooth; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 70px; }
     body {
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       background: #fff; color: var(--texto); font-size: 17px; line-height: 1.7;
@@ -106,7 +115,7 @@
 
     /* o "livro": o dossiê do planejamento */
     .dossie {
-      position: relative; z-index: 1; width: min(270px, 74vw); aspect-ratio: 3 / 4; margin-top: 46px;
+      position: relative; z-index: 1; width: min(230px, 60vw); aspect-ratio: 3 / 4; margin-top: 40px;
       border-radius: 6px 14px 14px 6px;
       background: linear-gradient(155deg, #284a78 0%, #17335a 45%, #0b1d36 100%);
       box-shadow: 0 40px 60px -26px rgba(0,0,0,.75), inset 10px 0 0 rgba(0,0,0,.25), inset 12px 0 0 rgba(255,255,255,.06);
@@ -120,7 +129,7 @@
     .dossie .marcas { display: flex; gap: 8px; }
     .dossie .marcas i { width: 30px; height: 30px; border-radius: 8px; border: 3px solid var(--champanhe); display: block; }
     .dossie .marcas i:last-child { border-radius: 50%; background: rgba(234,215,160,.2); }
-    .dossie strong { font-family: 'Lexend', sans-serif; color: #fff; font-size: 1.62rem; line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
+    .dossie strong { font-family: 'Lexend', sans-serif; color: #fff; font-size: clamp(1.35rem, 5.4vw, 1.62rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
     .dossie span { display: block; color: #aebcd0; font-size: .8rem; line-height: 1.45; margin-top: 10px; }
     .dossie .rodape-d { border-top: 1px solid rgba(234,215,160,.35); padding-top: 10px; color: var(--champanhe); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
 
@@ -322,6 +331,27 @@
     @keyframes sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .dossie.entra { animation-name: dossie; }
     @keyframes dossie { from { opacity: 0; transform: rotate(-8deg) translateY(30px); } to { opacity: 1; transform: rotate(-2deg); } }
+    /* camada de movimento */
+    .anima .logo-topo, .anima .dossie, .anima .faixa-citacao, .anima .chamada-topo h1,
+    .anima .chamada-topo p, .anima .chamada-topo .acoes, .anima .flutuante { visibility: hidden; }
+    .bloco-navy { perspective: 1000px; }
+    .dossie { will-change: transform; transform-style: preserve-3d; }
+    .brilho { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 48%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; }
+    .linha-mask { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+    .citacao blockquote .palavra { display: inline-block; }
+    .card .capa { transition: transform .5s cubic-bezier(.16,1,.3,1); }
+    .card:hover .capa { transform: scale(1.03); }
+    .card .capa::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent, rgba(255,255,255,.18), transparent 30%); animation: gira 9s linear infinite; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+    @media (min-width: 960px) {
+      #erros.horizontal { overflow: hidden; padding-bottom: 40px; }
+      #erros.horizontal .cards { display: flex; width: max-content; gap: 24px; }
+      #erros.horizontal .card { width: 300px; flex-shrink: 0; }
+      #erros.horizontal .barra-h { display: block; }
+    }
+    .barra-h { display: none; height: 3px; background: var(--cinza-2); border-radius: 3px; margin-top: 30px; overflow: hidden; }
+    .barra-h i { display: block; height: 100%; width: 100%; background: var(--ouro); transform-origin: left; transform: scaleX(0); }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .mosaico .ja { width: 73.3%; } .mosaico .falta { width: 26.7%; }
@@ -376,7 +406,8 @@
   <div class="topo-grade">
     <div class="bloco-navy">
       <img class="logo-topo" src="assets/arrais-logo.webp" alt="Arrais Advogados" width="62" height="42">
-      <div class="dossie entra" aria-hidden="true">
+      <div class="dossie" aria-hidden="true">
+        <span class="brilho"></span>
         <div class="marcas"><i></i><i></i></div>
         <div>
           <strong>Seu planejamento previdenciário</strong>
@@ -387,7 +418,7 @@
     </div>
 
     <div class="lado-texto">
-      <div class="faixa-citacao entra d2">
+      <div class="faixa-citacao">
         <img src="assets/junior-planejamento.webp" alt="" width="46" height="46">
         <div>
           <p>“Antes da primeira guia, a gente olha o seu extrato. Assim nenhum mês pago fica perdido.”</p>
@@ -395,9 +426,9 @@
         </div>
       </div>
       <div class="chamada-topo">
-        <h1 class="entra d2">Antes de voltar a pagar o INSS, faça as contas certas.</h1>
-        <p class="entra d3">Um estudo por escrito que mostra quanto tempo você já tem, quando pode se aposentar e quanto falta pagar.</p>
-        <div class="acoes entra d3">
+        <h1>Antes de voltar a pagar o INSS, faça as contas certas.</h1>
+        <p>Um estudo por escrito que mostra quanto tempo você já tem, quando pode se aposentar e quanto falta pagar.</p>
+        <div class="acoes">
           <a class="botao cheio" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="topo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero meu planejamento</a>
           <a class="botao contorno" href="#recebe">O que você recebe</a>
         </div>
@@ -487,6 +518,7 @@
         <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-lupa"/></svg><em>Erro 7</em></div><span class="num">07</span><h3>Deixar erro no extrato</h3><p>Emprego faltando ou vínculo sem data de saída travam o pedido. Corrige-se com carteira, holerite ou rescisão.</p></article>
         <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-relogio"/></svg><em>Solução</em></div><span class="num">Como evitar</span><h3>Olhar o extrato antes da primeira guia</h3><p>É exatamente isso que o planejamento faz: conferir tudo antes de você gastar.</p></article>
       </div>
+      <div class="barra-h" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
@@ -505,26 +537,26 @@
       <div class="tres">
         <div class="recurso r1"><div class="topo-r"><div><b>62 + 15</b><small>anos de idade + anos de contribuição</small></div></div><div class="corpo-r"><h3>Mulher</h3><p>62 anos de idade e 15 anos de contribuição (180 meses). Com 30 anos de contribuição ou mais, pode haver outras regras de transição.</p></div></div>
         <div class="recurso r2"><div class="topo-r"><div><b>65 + 15</b><small>ou 65 + 20, se começou depois de 13/11/2019</small></div></div><div class="corpo-r"><h3>Homem</h3><p>65 anos e 15 anos de contribuição para quem começou antes de 13/11/2019. Para quem começou depois, 65 anos e 20 anos.</p></div></div>
-        <div class="recurso r3"><div class="topo-r"><div><b>180</b><small>meses: o tempo antigo entra na conta</small></div></div><div class="corpo-r"><h3>O tempo antigo conta</h3><p>Na aposentadoria por idade, ficar anos sem pagar não apaga a carteira antiga. Se a soma chegar a 180 meses, <b>ela conta</b>.</p></div></div>
+        <div class="recurso r3"><div class="topo-r"><div><b><span class="conta" data-valor="180">180</span></b><small>meses: o tempo antigo entra na conta</small></div></div><div class="corpo-r"><h3>O tempo antigo conta</h3><p>Na aposentadoria por idade, ficar anos sem pagar não apaga a carteira antiga. Se a soma chegar a 180 meses, <b>ela conta</b>.</p></div></div>
       </div>
     </div>
 
     <div class="wrap">
       <div class="pacotes">
         <div class="pacote">
-          <div class="preco"><sup>R$</sup>81,05</div>
+          <div class="preco"><sup>R$</sup><span class="conta" data-valor="81.05" data-casas="2">81,05</span></div>
           <h3>Baixa renda · 5%</h3>
           <p>Para quem cuida do lar, não tem renda própria e está com o CadÚnico em dia.</p>
           <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Código 1929</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Vale para a aposentadoria por idade</li></ul>
         </div>
         <div class="pacote destaque">
-          <div class="preco"><sup>R$</sup>178,31</div>
+          <div class="preco"><sup>R$</sup><span class="conta" data-valor="178.31" data-casas="2">178,31</span></div>
           <h3>Plano simplificado · 11%</h3>
           <p>A forma mais usada por quem volta a pagar para se aposentar por idade.</p>
           <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Código 1473, sem renda própria</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Código 1163, quem trabalha por conta</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Vale para a aposentadoria por idade</li></ul>
         </div>
         <div class="pacote">
-          <div class="preco"><sup>R$</sup>324,20</div>
+          <div class="preco"><sup>R$</sup><span class="conta" data-valor="324.20" data-casas="2">324,20</span></div>
           <h3>Plano normal · 20%</h3>
           <p>Valor mínimo. A base vai do salário mínimo até o teto de R$ 8.475,55.</p>
           <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Código 1406, sem renda própria</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Código 1007, quem trabalha por conta</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Vale para todas as regras</li></ul>
@@ -627,6 +659,133 @@
   <span class="ponto" aria-hidden="true"></span>
 </a>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script defer>
+  window.addEventListener('DOMContentLoaded', function () {
+    var pronto = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (ok) { setTimeout(ok, 1200); })]) : Promise.resolve();
+    pronto.then(iniciar);
+  });
+  function iniciar() {
+    if (!window.gsap || !window.ScrollTrigger || !document.documentElement.classList.contains('anima')) return;
+    gsap.registerPlugin(ScrollTrigger);
+    var temSplit = !!window.SplitText; if (temSplit) gsap.registerPlugin(SplitText);
+    var q = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+    var desk = window.matchMedia('(min-width: 960px)');
+    var fino = window.matchMedia('(pointer: fine)').matches;
+
+    /* rolagem suave */
+    var lenis = null;
+    if (window.Lenis) {
+      lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      q('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var alvo = document.querySelector(a.getAttribute('href'));
+          if (!alvo) return; e.preventDefault(); lenis.scrollTo(alvo, { offset: -72 });
+        });
+      });
+    }
+
+    /* abertura */
+    var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    tl.fromTo('.bloco-navy', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut' })
+      .fromTo('.dossie', { autoAlpha: 0, y: 90, rotationX: 35, rotation: -10 }, { autoAlpha: 1, y: 0, rotationX: 0, rotation: -2, duration: 1.5 }, '-=.45')
+      .fromTo('.logo-topo', { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: .8 }, '-=1.2')
+      .fromTo('.faixa-citacao', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 1 }, '-=1.2');
+    var h1 = document.querySelector('.chamada-topo h1');
+    if (temSplit) {
+      gsap.set(h1, { autoAlpha: 1 });
+      var sp = SplitText.create(h1, { type: 'lines', mask: 'lines', linesClass: 'linha' });
+      tl.from(sp.lines, { yPercent: 110, duration: 1.2, stagger: .12 }, '-=1');
+    } else {
+      tl.fromTo(h1, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1 }, '-=1');
+    }
+    tl.fromTo(['.chamada-topo p', '.chamada-topo .acoes'], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: .12 }, '-=.8')
+      .fromTo('.brilho', { backgroundPosition: '120% 0' }, { backgroundPosition: '-60% 0', duration: 1.6, ease: 'power2.inOut' }, '-=.9')
+;
+    gsap.fromTo('.flutuante', { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'back.out(1.6)', delay: 1.1 });
+
+    /* dossiê: flutua, reage ao mouse e à rolagem */
+    gsap.to('.dossie', { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
+    gsap.to('.bloco-navy .dossie', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.topo', start: 'top top', end: 'bottom top', scrub: true } });
+    if (fino) {
+      var rx = gsap.quickTo('.dossie', 'rotationX', { duration: .8, ease: 'power3' });
+      var ry = gsap.quickTo('.dossie', 'rotationY', { duration: .8, ease: 'power3' });
+      document.querySelector('.topo').addEventListener('mousemove', function (e) {
+        var x = e.clientX / window.innerWidth - .5, y = e.clientY / window.innerHeight - .5;
+        ry(x * 22); rx(-y * 14);
+      });
+    }
+
+    /* revelar ao rolar */
+    var revela = '.carta .estreita > *, .secao .marcador, .secao h2, .secao .intro, .sumario-titulo, .sumario li, .recurso, .pacote, .nota, .nota-caso, .docs li, .etapas li, .faixa-cta h2, .faixa-cta .wrap > div:first-child p, .faixa-cta .caixa, .autor-card .marcador, .autor-card h2, .autor-card p, .autor-card .acoes, footer .estreita > *';
+    gsap.set(revela, { autoAlpha: 0, y: 44 });
+    ScrollTrigger.batch(revela, {
+      start: 'top 90%', once: true,
+      onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .09, overwrite: true }); }
+    });
+
+    /* frases: palavra por palavra acompanhando a rolagem */
+    q('.citacao blockquote').forEach(function (bq) {
+      if (!temSplit) return;
+      var w = SplitText.create(bq, { type: 'words', wordsClass: 'palavra' });
+      gsap.fromTo(w.words, { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: bq, start: 'top 82%', end: 'bottom 50%', scrub: true } });
+    });
+    q('.citacao .autor').forEach(function (a) {
+      gsap.from(a, { autoAlpha: 0, y: 20, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: a, start: 'top 92%' } });
+    });
+
+    /* números contando */
+    q('.conta').forEach(function (el) {
+      var v = parseFloat(el.getAttribute('data-valor')), casas = parseInt(el.getAttribute('data-casas') || '0', 10), o = { n: 0 };
+      var fmt = function (n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }); };
+      el.textContent = fmt(0);
+      gsap.to(o, { n: v, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: function () { el.textContent = fmt(o.n); } });
+    });
+
+    /* erros: no computador, a seção fica presa e os cartões passam de lado */
+    ScrollTrigger.matchMedia({
+      '(max-width: 959px)': function () {
+        gsap.set('#erros .card', { autoAlpha: 0, y: 44 });
+        var b = ScrollTrigger.batch('#erros .card', { start: 'top 90%', once: true, onEnter: function (x) { gsap.to(x, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .09 }); } });
+        return function () { b.forEach(function (t) { t.kill(); }); gsap.set('#erros .card', { clearProps: 'all' }); };
+      },
+      '(min-width: 960px)': function () {
+        var sec = document.getElementById('erros'), trilho = sec.querySelector('.cards'), caixa = sec.querySelector('.wrap');
+        sec.classList.add('horizontal');
+        gsap.set('#erros .card', { autoAlpha: 0, y: 60 });
+        var rev = ScrollTrigger.create({ trigger: sec, start: 'top 65%', once: true, onEnter: function () { gsap.to('#erros .card', { autoAlpha: 1, y: 0, stagger: .08, duration: 1, ease: 'power3.out' }); } });
+        var dist = function () { return Math.max(0, trilho.scrollWidth - caixa.clientWidth); };
+        var anim = gsap.to(trilho, { x: function () { return -dist(); }, ease: 'none',
+          scrollTrigger: { trigger: sec, start: 'top 72px', end: function () { return '+=' + dist(); }, pin: true, scrub: .8, invalidateOnRefresh: true } });
+        var bar = gsap.to('.barra-h i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 72px', end: function () { return '+=' + dist(); }, scrub: .8 } });
+        return function () { rev.kill(); gsap.set('#erros .card', { clearProps: 'all' }); sec.classList.remove('horizontal'); gsap.set(trilho, { clearProps: 'x' }); anim.kill(); bar.kill(); };
+      }
+    });
+
+    /* faixa azul, foto e mosaico com profundidade */
+    gsap.fromTo('.faixa-cta .padrao', { yPercent: 30 }, { yPercent: -50, ease: 'none', scrollTrigger: { trigger: '.faixa-cta', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.faixa-cta', { clipPath: 'inset(8% 4% 8% 4% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.faixa-cta', start: 'top 95%', end: 'top 35%', scrub: true } });
+    gsap.fromTo('.autor-card .foto', { scale: .8, rotation: -8, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 1.4, ease: 'elastic.out(1, .7)', scrollTrigger: { trigger: '.autor-card', start: 'top 80%' } });
+    gsap.fromTo('.citacao', { backgroundPosition: '0 0' }, { backgroundPosition: '0 -120px', ease: 'none', scrollTrigger: { trigger: '.citacao', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    /* botões "magnéticos" no computador */
+    if (fino) {
+      q('.botao, .flutuante').forEach(function (b) {
+        var bx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), by = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
+        b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); bx((e.clientX - r.left - r.width / 2) * .25); by((e.clientY - r.top - r.height / 2) * .35); });
+        b.addEventListener('mouseleave', function () { bx(0); by(0); });
+      });
+    }
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    if (document.readyState === 'complete') ScrollTrigger.refresh();
+  }
+</script>
 <script>
   (function () {
     var mos = document.getElementById('mosaico');
