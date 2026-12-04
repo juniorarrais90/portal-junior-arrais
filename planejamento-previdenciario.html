@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Planejamento previdenciário | Arrais Advogados</title>
-  <meta name="description" content="Antes de voltar a pagar o INSS, saiba quanto tempo você já tem, quando pode se aposentar e quanto pagar. Planejamento previdenciário com o Arrais Advogados.">
+  <meta name="description" content="Saiba quando você pode se aposentar, com quanto e quanto falta. Planejamento previdenciário feito pela equipe do Arrais Advogados.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://portaljuniorarrais.com.br/planejamento-previdenciario.html">
-  <meta property="og:title" content="Antes de voltar a pagar o INSS, faça as contas certas">
-  <meta property="og:description" content="Planejamento previdenciário com o Arrais Advogados: quanto tempo você já tem, quando pode se aposentar e quanto pagar.">
+  <meta property="og:title" content="Quando você vai se aposentar, e com quanto?">
+  <meta property="og:description" content="A equipe do Arrais Advogados confere o seu extrato do INSS e mostra quanto falta, qual regra é melhor e quanto o benefício pode valer.">
   <meta property="og:image" content="https://portaljuniorarrais.com.br/assets/junior-planejamento.webp">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0D2340">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/junior-planejamento.webp">
+  <link rel="preload" as="image" href="assets/planejamento/carteira-960.webp" imagesrcset="assets/planejamento/carteira-640.webp 640w, assets/planejamento/carteira-960.webp 960w, assets/planejamento/carteira-1536.webp 1536w" imagesizes="(min-width: 960px) 520px, calc(100vw - 40px)" fetchpriority="high">
   <link rel="icon" type="image/png" href="favicon.png">
   <script>
     document.documentElement.classList.add('anima');
@@ -109,31 +109,19 @@
       background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
       background-size: 36px 36px; mask-image: radial-gradient(70% 60% at 30% 30%, #000, transparent);
     }
-    .logo-topo { position: absolute; left: 20px; top: 18px; height: 42px; width: auto; z-index: 2; }
+    .logo-topo { position: absolute; left: 20px; top: 18px; height: 52px; width: auto; z-index: 2; }
 
-    /* o "livro": o dossiê do planejamento */
+    /* imagem principal: carteira de trabalho */
     .dossie {
-      position: relative; z-index: 1; width: min(230px, 60vw); aspect-ratio: 3 / 4; margin-top: 40px;
-      border-radius: 6px 14px 14px 6px;
-      background: linear-gradient(155deg, #284a78 0%, #17335a 45%, #0b1d36 100%);
-      box-shadow: 0 40px 60px -26px rgba(0,0,0,.75), inset 10px 0 0 rgba(0,0,0,.25), inset 12px 0 0 rgba(255,255,255,.06);
-      padding: 28px 22px 22px 34px; display: flex; flex-direction: column; justify-content: space-between;
-      transform: rotate(-2deg);
+      position: relative; z-index: 3; width: min(520px, 100%); margin-top: 72px;
+      border-radius: 18px; overflow: hidden; background: #e9e2d6;
+      box-shadow: 0 40px 70px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(234,215,160,.28);
     }
-    .dossie::after { /* páginas */
-      content: ""; position: absolute; right: -7px; top: 8px; bottom: 8px; width: 7px; border-radius: 0 4px 4px 0;
-      background: repeating-linear-gradient(180deg, #f4efe2 0 2px, #ddd5c2 2px 3px);
-    }
-    .dossie .marcas { display: flex; gap: 8px; }
-    .dossie .marcas i { width: 30px; height: 30px; border-radius: 8px; border: 3px solid var(--champanhe); display: block; }
-    .dossie .marcas i:last-child { border-radius: 50%; background: rgba(234,215,160,.2); }
-    .dossie strong { font-family: 'Lexend', sans-serif; color: #fff; font-size: clamp(1.35rem, 5.4vw, 1.62rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
-    .dossie span { display: block; color: #aebcd0; font-size: .8rem; line-height: 1.45; margin-top: 10px; }
-    .dossie .rodape-d { border-top: 1px solid rgba(234,215,160,.35); padding-top: 10px; color: var(--champanhe); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+    .dossie img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
 
     .lado-texto { display: grid; }
-    .faixa-citacao { background: var(--cinza); padding: 22px 20px; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; }
-    .faixa-citacao img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 50% 14%; background: #fff; }
+    .faixa-citacao { background: var(--cinza); padding: 22px 20px; display: grid; grid-template-columns: 3px 1fr; gap: 16px; align-items: stretch; }
+    .faixa-citacao .traco { background: var(--ouro); border-radius: 3px; }
     .faixa-citacao p { color: var(--tinta); font-size: .98rem; line-height: 1.5; font-weight: 500; }
     .faixa-citacao small { display: block; color: var(--ouro-escuro); font-size: .82rem; font-weight: 600; margin-top: 4px; }
     .chamada-topo { padding: 34px 20px 10px; }
@@ -151,6 +139,23 @@
     .checks svg { width: 20px; height: 20px; color: var(--ouro-escuro); margin-top: 4px; }
     .link-seta { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--ouro); padding-bottom: 2px; }
     .link-seta svg { width: 16px; height: 16px; }
+
+    .ilustra { margin: 30px 0 6px; }
+    .ilustra img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--linha), 0 24px 48px -30px rgba(13,35,64,.55); }
+    .ilustra figcaption { font-size: .84rem; color: var(--suave); margin-top: 10px; line-height: 1.55; }
+
+    .equipe-sec { margin-top: 72px; }
+    .equipe-sec .equipe-card { max-width: 940px; margin-inline: auto; }
+    .equipe-card { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 1px var(--linha), 0 24px 50px -34px rgba(13,35,64,.5); }
+    .equipe-foto { overflow: hidden; background: #f2f2f2; }
+    .equipe-foto img { display: block; width: 100%; height: auto; aspect-ratio: 1448 / 1086; }
+    .equipe-texto { padding: 24px 22px 28px; }
+    .equipe-texto h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.16; }
+    .equipe-texto p { margin-top: 12px; color: var(--suave); }
+    @media (min-width: 768px) {
+      .equipe-texto { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 34px 40px; }
+      .equipe-texto p { margin-top: 0; }
+    }
 
     /* ---------- Menu fixo das seções ---------- */
     .menu {
@@ -188,32 +193,23 @@
     .citacao blockquote { font-family: 'Lexend', sans-serif; color: var(--tinta); font-size: clamp(1.3rem, 5.4vw, 1.9rem); line-height: 1.32; letter-spacing: -0.02em; font-weight: 500; max-width: 26ch; margin: 0 auto; }
     .citacao blockquote::before { content: ""; display: block; width: 44px; height: 3px; background: var(--ouro); margin: 0 auto 22px; border-radius: 2px; }
     .citacao .autor { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; text-align: left; }
-    .citacao .autor img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 14%; background: #fff; }
+    .citacao .autor img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff; }
     .citacao .autor strong { display: block; color: var(--tinta); font-size: .95rem; }
     .citacao .autor span { font-size: .84rem; color: var(--suave); }
 
     /* cards dos erros (estilo aulas em vídeo) */
-    .cards { display: grid; gap: 22px 18px; margin-top: 36px; }
-    .card .capa {
-      aspect-ratio: 16 / 9; border-radius: 14px; position: relative; overflow: hidden;
-      background: conic-gradient(from 210deg at 70% 40%, #0D2340, #21457a, #8a6a1f, #C9A84C, #21457a, #0D2340);
-      display: grid; place-items: center;
-    }
-    .card .capa::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 80% at 30% 20%, rgba(255,255,255,.12), transparent 60%); }
-    .card .capa svg { width: 40px; height: 40px; color: #fff; position: relative; z-index: 1; opacity: .92; }
-    .card .capa em { position: absolute; left: 12px; bottom: 10px; z-index: 1; font-style: normal; font-size: .74rem; font-weight: 600; color: #fff; background: rgba(13,35,64,.55); padding: 3px 9px; border-radius: 999px; }
-    @media (max-width: 639px) {
-      .cards { gap: 18px; }
-      .card { display: grid; grid-template-columns: 92px 1fr; gap: 0 16px; align-items: start; }
-      .card .capa { aspect-ratio: 1; grid-row: span 3; border-radius: 12px; }
-      .card .capa svg { width: 30px; height: 30px; }
-      .card .capa em { display: none; }
-      .card .num { margin-top: 0; }
-    }
-    .card .num { display: block; font-family: 'Lexend', sans-serif; color: var(--ouro-escuro); font-size: .8rem; margin-top: 14px; }
-    .card h3 { font-size: 1.1rem; margin-top: 4px; letter-spacing: -0.02em; line-height: 1.3; }
-    .card p { font-size: .94rem; color: var(--suave); margin-top: 6px; line-height: 1.6; }
+    .cards { display: grid; gap: 14px; margin-top: 36px; }
+    .card { display: flex; gap: 18px; align-items: flex-start; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 0 0 1px var(--linha); }
+    .card .icone { width: 64px; height: 64px; flex-shrink: 0; }
+    .card .num { display: block; font-size: .74rem; letter-spacing: .08em; font-weight: 700; color: var(--ouro-escuro); }
+    .card h3 { font-size: 1.08rem; margin-top: 4px; letter-spacing: -0.02em; line-height: 1.3; }
+    .card p { font-size: .93rem; color: var(--suave); margin-top: 6px; line-height: 1.6; }
     .card b { color: var(--tinta); font-weight: 600; }
+    .card.solucao { background: var(--navy); box-shadow: none; }
+    .card.solucao .num { color: var(--champanhe); }
+    .card.solucao h3 { color: #fff; }
+    .card.solucao p { color: #c3cfdf; }
+    @media (min-width: 640px) { .card .icone { width: 72px; height: 72px; } }
 
     /* recursos / regras */
     .tres { display: grid; gap: 14px; margin-top: 36px; }
@@ -234,16 +230,19 @@
     .recurso p b { color: var(--tinta); font-weight: 600; }
 
     /* faixa navy de chamada */
-    .faixa-cta { margin-top: 80px; background: var(--navy); color: #c9d4e3; position: relative; overflow: hidden; }
-    .faixa-cta .wrap { position: relative; display: grid; gap: 24px; padding: 56px 0; }
-    .faixa-cta h2 { color: #fff; font-size: clamp(2rem, 8vw, 2.9rem); line-height: 1.08; }
-    .faixa-cta p { margin-top: 12px; max-width: 44ch; color: #b6c4d6; }
-    .faixa-cta .padrao { position: absolute; right: -10px; top: 0; width: 300px; height: 150px; opacity: .55; pointer-events: none;
-      background-image: radial-gradient(circle at 50% 50%, transparent 7px, var(--ouro) 7px, var(--ouro) 10px, transparent 10px), linear-gradient(transparent 0, transparent);
+    .faixa-cta { margin-top: 80px; }
+    .cta-grade { display: grid; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(13,35,64,.6); }
+    .cta-foto { background: #f2f1f2; display: flex; align-items: center; }
+    .cta-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+    .cta-texto { position: relative; overflow: hidden; background: var(--navy); color: #c9d4e3; padding: 34px 24px 32px; }
+    .cta-texto > * { position: relative; }
+    .cta-texto h2 { color: #fff; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; }
+    .cta-texto p { margin-top: 14px; color: #c3cfdf; max-width: 42ch; }
+    .cta-texto .botao { margin-top: 24px; width: 100%; padding: 15px 20px; font-size: 1rem; }
+    .cta-texto .micro { font-size: .86rem; color: #9fb0c6; margin-top: 14px; }
+    .cta-texto .padrao { position: absolute; right: -10px; top: 0; width: 300px; height: 150px; opacity: .45; pointer-events: none;
+      background-image: radial-gradient(circle at 50% 50%, transparent 7px, var(--ouro) 7px, var(--ouro) 10px, transparent 10px);
       background-size: 34px 34px; mask-image: linear-gradient(225deg, #000, transparent 70%); }
-    .faixa-cta .caixa { background: rgba(255,255,255,.06); border-radius: 14px; padding: 18px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-    .faixa-cta .caixa p { margin-top: 0; font-size: .94rem; color: #d3dceb; }
-    .faixa-cta .caixa .botao { margin-top: 14px; width: 100%; }
 
     /* preços (estilo pacotes) */
     .pacotes { margin-top: 36px; background: var(--cinza); border-radius: 28px; padding: 16px; display: grid; gap: 14px; }
@@ -286,6 +285,7 @@
     .docs li + li { border-top: 1px solid var(--cinza-2); }
     .docs b { color: var(--tinta); font-weight: 500; font-size: .97rem; }
     .docs span { font-size: .8rem; color: var(--suave); text-align: right; }
+    .aviso-docs { margin-top: 14px; padding: 14px 18px; border-left: 3px solid var(--ouro, #C9A84C); background: #fbf7ec; border-radius: 0 12px 12px 0; font-size: .95rem; color: var(--tinta); }
     .etapas { list-style: none; margin-top: 12px; display: grid; gap: 10px; }
     .etapas li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
     .etapas .n { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: var(--champanhe); display: grid; place-items: center; font-family: 'Lexend', sans-serif; font-weight: 600; }
@@ -296,7 +296,7 @@
     .autor-card {
       position: relative; overflow: hidden; margin-top: 80px; background: var(--cinza); border-radius: 32px; padding: 30px 22px 30px;
     }
-    .autor-card .foto { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 14%; background: #fff; box-shadow: 0 0 0 8px #fff, 0 20px 40px -20px rgba(13,35,64,.55); }
+    .autor-card .foto { width: min(260px, 100%); height: auto; aspect-ratio: 3 / 4; border-radius: 24px; object-fit: cover; object-position: 50% 0; background: #f1f1f1; box-shadow: 0 0 0 8px #fff, 0 30px 50px -26px rgba(13,35,64,.6); }
     .autor-card h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); margin-top: 18px; line-height: 1.12; }
     .autor-card .marcador { margin-top: 26px; }
     .autor-card h2 em { font-style: normal; color: var(--ouro-escuro); display: block; }
@@ -304,8 +304,8 @@
     .autor-card .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
     footer { text-align: center; padding: 48px 0 28px; font-size: .84rem; color: var(--suave); line-height: 1.6; }
-    footer .logo-f { display: inline-block; background: var(--navy); border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; }
-    footer .logo-f img { height: 44px; width: auto; }
+    footer .logo-f { display: inline-block; margin-bottom: 12px; }
+    footer .logo-f img { height: 84px; width: auto; }
     footer p + p { margin-top: 10px; }
     footer b { color: var(--tinta); }
 
@@ -338,14 +338,11 @@
       background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 48%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; }
     .linha-mask { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
     .citacao blockquote .palavra { display: inline-block; }
-    .card .capa { transition: transform .5s cubic-bezier(.16,1,.3,1); }
-    .card:hover .capa { transform: scale(1.03); }
-    .card .capa::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent, rgba(255,255,255,.18), transparent 30%); animation: gira 9s linear infinite; }
     @keyframes gira { to { transform: rotate(360deg); } }
     @media (min-width: 960px) {
       #erros.horizontal { overflow: hidden; padding-bottom: 40px; }
       #erros.horizontal .cards { display: flex; width: max-content; gap: 24px; }
-      #erros.horizontal .card { width: 300px; flex-shrink: 0; }
+      #erros.horizontal .card { width: 360px; flex-shrink: 0; }
       #erros.horizontal .barra-h { display: block; }
     }
     .barra-h { display: none; height: 3px; background: var(--cinza-2); border-radius: 3px; margin-top: 30px; overflow: hidden; }
@@ -365,19 +362,22 @@
       body { padding-bottom: 0; }
       .topo-grade { grid-template-columns: 40% 60%; min-height: 640px; }
       .bloco-navy { padding: 40px; border-bottom-right-radius: 80px; }
-      .dossie { width: 300px; margin-top: 30px; transform: translateX(70px) rotate(-2deg); }
-      @keyframes dossie { from { opacity: 0; transform: translateX(70px) rotate(-8deg) translateY(30px); } to { opacity: 1; transform: translateX(70px) rotate(-2deg); } }
-      .logo-topo { left: 40px; top: 30px; }
+      .dossie { width: 520px; margin-top: 40px; transform: translateX(90px); }
+      .logo-topo { left: 40px; top: 34px; height: 92px; }
       .lado-texto { grid-template-rows: auto 1fr; }
       .faixa-citacao { padding: 40px 60px 40px 140px; }
       .chamada-topo { padding: 60px 60px 40px 140px; align-self: center; }
       .cards { grid-template-columns: repeat(4, 1fr); }
-      .faixa-cta .wrap { grid-template-columns: 1.2fr .8fr; align-items: center; padding: 80px 0; }
+      .cta-grade { grid-template-columns: 1.1fr 1fr; }
+      .cta-foto { align-items: stretch; }
+      .cta-foto img { height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 35%; }
+      .cta-texto { padding: 56px 52px; display: flex; flex-direction: column; justify-content: center; }
+      .cta-texto .botao { width: auto; align-self: flex-start; }
       .pacotes { grid-template-columns: repeat(3, 1fr); padding: 26px; }
       .pacote.destaque { transform: translateY(-14px); }
       .mosaico { grid-template-columns: repeat(3, 1fr); }
       .autor-card { padding: 56px 60px; display: grid; grid-template-columns: auto 1fr; gap: 50px; align-items: center; }
-      .autor-card .foto { width: 220px; height: 220px; }
+      .autor-card .foto { width: 300px; }
       .autor-card h2 { margin-top: 14px; }
       .autor-card .marcador { margin-top: 0; }
       .flutuante { left: auto; right: 26px; bottom: 26px; padding: 15px 24px; }
@@ -404,28 +404,23 @@
   <div class="topo-grade">
     <div class="bloco-navy">
       <img class="logo-topo" src="assets/arrais-logo.webp" alt="Arrais Advogados" width="62" height="42">
-      <div class="dossie" aria-hidden="true">
-        <span class="brilho"></span>
-        <div class="marcas"><i></i><i></i></div>
-        <div>
-          <strong>Seu planejamento previdenciário</strong>
-          <span>O caminho até a sua aposentadoria, mês a mês, por escrito.</span>
-        </div>
-        <div class="rodape-d">Arrais Advogados</div>
-      </div>
+      <figure class="dossie">
+        <span class="brilho" aria-hidden="true"></span>
+        <img src="assets/planejamento/carteira-960.webp" srcset="assets/planejamento/carteira-640.webp 640w, assets/planejamento/carteira-960.webp 960w, assets/planejamento/carteira-1536.webp 1536w" sizes="(min-width: 960px) 520px, calc(100vw - 40px)" width="1536" height="1024" fetchpriority="high" alt="Carteira de trabalho sobre uma pasta azul.">
+      </figure>
     </div>
 
     <div class="lado-texto">
       <div class="faixa-citacao">
-        <img src="assets/junior-planejamento.webp" alt="" width="46" height="46">
+        <span class="traco" aria-hidden="true"></span>
         <div>
-          <p>“Antes da primeira guia, a gente olha o seu extrato. Assim nenhum mês pago fica perdido.”</p>
-          <small>Júnior Arrais, advogado previdenciário</small>
+          <p>Você pode conhecer o Júnior Arrais pelos vídeos. No escritório, ele e a equipe dele cuidam do seu caso.</p>
+          <small>Arrais Advogados · Ubá/MG</small>
         </div>
       </div>
       <div class="chamada-topo">
-        <h1>Antes de voltar a pagar o INSS, faça as contas certas.</h1>
-        <p>Um estudo por escrito que mostra quanto tempo você já tem, quando pode se aposentar e quanto falta pagar.</p>
+        <h1>Quando você vai se aposentar, e com quanto?</h1>
+        <p>A equipe confere o seu extrato do INSS e mostra, por escrito, quanto falta, qual regra é melhor e quanto o benefício pode valer. Para quem está trabalhando, quem parou e quem quer voltar a pagar.</p>
         <div class="acoes">
           <a class="botao cheio" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="topo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero meu planejamento</a>
           <a class="botao contorno" href="#recebe">O que você recebe</a>
@@ -439,18 +434,34 @@
 
   <section class="carta">
     <div class="estreita">
-      <h2>O planejamento previdenciário é um estudo da sua vida de trabalho, feito antes de você gastar dinheiro com guia.</h2>
-      <p>É comum chegar ao escritório alguém que pagou o INSS por anos, por conta própria, e só depois descobriu que parte daqueles meses <b>não contava</b> para a aposentadoria. Às vezes era o código errado, às vezes o valor abaixo do mínimo, às vezes eram meses pagos “para trás” que o INSS não aceita.</p>
-      <p>O planejamento existe para isso não acontecer. Juntamos tudo o que você já pagou (carteira assinada, carnê, autônomo, MEI) e respondemos, por escrito:</p>
+      <h2>Muita gente só descobre como está a aposentadoria na hora de pedir. Aí, às vezes, já é tarde para corrigir.</h2>
+      <p>Aparece no escritório quem achava que faltavam dois anos e faltavam seis. Quem tem emprego antigo que não aparece no INSS. Quem pagou carnê por anos e parte dos meses <b>não contava</b>. E também quem já tinha o tempo e não sabia.</p>
+      <figure class="ilustra">
+        <img src="assets/planejamento/carne-ilustrativo-720.webp" srcset="assets/planejamento/carne-ilustrativo-720.webp 720w, assets/planejamento/carne-ilustrativo-1200.webp 1200w" sizes="(min-width: 720px) 680px, calc(100vw - 40px)" width="1200" height="800" loading="lazy" alt="Representação ilustrativa de carnê de contribuição previdenciária pago.">
+        <figcaption>Imagem ilustrativa. A guia paga não basta: o código e o valor precisam estar certos para o mês contar.</figcaption>
+      </figure>
+      <p>No planejamento, juntamos tudo o que você já trabalhou e pagou (carteira assinada, carnê, MEI, trabalho na roça) e respondemos, por escrito:</p>
       <ul class="checks">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quanto tempo de contribuição você já tem de verdade</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Em qual regra você se encaixa e a data provável da aposentadoria</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quanto falta e em que data você pode pedir a aposentadoria</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Qual regra paga mais no seu caso e quanto o benefício pode valer</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>O que está errado no seu extrato e com qual documento se corrige</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Se faltar tempo: quanto pagar, em qual código e até quando</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quanto o benefício pode valer em cada regra</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Se precisar pagar o INSS: quanto, em qual código e até quando</li>
       </ul>
-      <p>No fim, você sabe exatamente o que fazer, e cada mês que pagar vai contar.</p>
+      <p>Com isso em mãos, você decide com calma: continuar trabalhando, voltar a pagar, esperar mais um pouco ou já dar entrada.</p>
       <a class="link-seta" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="carta">Falar com a equipe agora <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <section class="equipe-sec" aria-labelledby="titulo-equipe">
+    <div class="wrap">
+      <div class="equipe-card">
+        <figure class="equipe-foto"><img src="assets/planejamento/equipe-960.webp" srcset="assets/planejamento/equipe-640.webp 640w, assets/planejamento/equipe-960.webp 960w, assets/planejamento/equipe-1448.webp 1448w" sizes="(min-width: 1160px) 1120px, calc(100vw - 40px)" width="1448" height="1086" loading="lazy" alt="Equipe Arrais Advogados reunida."></figure>
+        <div class="equipe-texto">
+          <h2 id="titulo-equipe">Uma equipe para orientar seus próximos passos.</h2>
+          <p>O atendimento é realizado pela equipe Arrais Advogados. Ao entrar em contato, nossa equipe orienta você sobre como iniciar seu planejamento previdenciário.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -468,8 +479,8 @@
   <section class="secao" id="recebe">
     <div class="estreita">
       <span class="marcador"><span>01</span><span>O que você recebe</span></span>
-      <h2>Um estudo completo do seu caso. Tudo o que você precisa saber está nele.</h2>
-      <p class="intro">O planejamento é entregue por escrito e explicado numa conversa, sem juridiquês. Veja o que ele cobre:</p>
+      <h2>O que vem no estudo.</h2>
+      <p class="intro">Você recebe o estudo por escrito e a equipe explica cada parte numa conversa, em linguagem simples.</p>
 
       <p class="sumario-titulo">Sua situação hoje</p>
       <ol class="sumario">
@@ -481,13 +492,13 @@
       <p class="sumario-titulo">O caminho até a aposentadoria</p>
       <ol class="sumario">
         <li>Comparação das regras em que você se encaixa<span>EC 103/2019</span></li>
-        <li>Data provável do pedido<span>Calendário</span></li>
+        <li>Quanto falta, em anos e meses, e a data provável do pedido<span>Calendário</span></li>
         <li>Valor estimado do benefício em cada regra<span>Cálculo</span></li>
       </ol>
 
       <p class="sumario-titulo">O que fazer agora</p>
       <ol class="sumario">
-        <li>Quanto pagar, em qual código e até quando<span>Guia</span></li>
+        <li>Se faltar tempo: quanto pagar, em qual código e até quando<span>Guia</span></li>
         <li>Lista de documentos para corrigir o extrato<span>Checklist</span></li>
         <li>Conversa para tirar todas as dúvidas<span>Reunião</span></li>
       </ol>
@@ -495,41 +506,41 @@
   </section>
 
   <div class="citacao">
-    <blockquote>“Na aposentadoria por idade, o tempo de carteira antigo não se perde só porque você ficou anos sem pagar.”</blockquote>
-    <div class="autor"><img src="assets/junior-planejamento.webp" alt="" width="44" height="44" loading="lazy"><div><strong>Júnior Arrais</strong><span>Lei 10.666/2003, art. 3º, § 1º</span></div></div>
+    <blockquote>“A pergunta que mais ouço é: quanto falta para eu me aposentar? O planejamento responde isso com o seu extrato na mão.”</blockquote>
+    <div class="autor"><div><strong>Júnior Arrais</strong><span>Advogado previdenciário</span></div></div>
   </div>
 
   <section class="secao" id="erros">
     <div class="estreita">
       <span class="marcador"><span>02</span><span>Erros comuns</span></span>
-      <h2>Os erros de quem volta a pagar o INSS sozinho.</h2>
-      <p class="intro">São os que mais aparecem no escritório. Quase todos começam do mesmo jeito: pagar antes de olhar o extrato.</p>
+      <h2>Erros que atrasam ou diminuem a aposentadoria.</h2>
+      <p class="intro">São os que mais vemos no escritório. Quase todos dariam para evitar olhando o extrato antes.</p>
     </div>
     <div class="wrap">
       <div class="cards">
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-extrato"/></svg><em>Erro 1</em></div><span class="num">01</span><h3>Pagar sem olhar o extrato</h3><p>Paga por anos e só depois descobre que já tinha o tempo, ou que faltava muito mais.</p></article>
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-volta"/></svg><em>Erro 2</em></div><span class="num">02</span><h3>Pagar os anos parados “para trás”</h3><p>A facultativa não pode pagar meses antigos depois que perdeu o vínculo com o INSS. Esses meses muitas vezes <b>não contam</b> para os 180.</p></article>
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-codigo"/></svg><em>Erro 3</em></div><span class="num">03</span><h3>Pagar no código errado</h3><p>Quem trabalha por conta é autônomo, não facultativo. E o código de 5% sem CadÚnico em dia é recusado.</p></article>
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-moeda"/></svg><em>Erro 4</em></div><span class="num">04</span><h3>Pagar menos que o mínimo</h3><p>Desde a Reforma, mês pago abaixo do mínimo não conta. É preciso completar a diferença.</p></article>
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-percent"/></svg><em>Erro 5</em></div><span class="num">05</span><h3>Achar que 11% vale para tudo</h3><p>Serve para a aposentadoria por idade. Para regras de tempo de contribuição, falta completar 9%.</p></article>
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-cifrao"/></svg><em>Erro 6</em></div><span class="num">06</span><h3>Pagar a mais sem necessidade</h3><p>20% sobre um valor alto só faz sentido se aumentar de fato a aposentadoria.</p></article>
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-lupa"/></svg><em>Erro 7</em></div><span class="num">07</span><h3>Deixar erro no extrato</h3><p>Emprego faltando ou vínculo sem data de saída travam o pedido. Corrige-se com carteira, holerite ou rescisão.</p></article>
-        <article class="card"><div class="capa"><svg aria-hidden="true"><use href="#i-relogio"/></svg><em>Solução</em></div><span class="num">Como evitar</span><h3>Olhar o extrato antes da primeira guia</h3><p>É exatamente isso que o planejamento faz: conferir tudo antes de você gastar.</p></article>
+        <article class="card"><img class="icone" src="assets/planejamento/01-conferir-extrato.svg" alt="" width="72" height="72"><div><span class="num">01 · EXTRATO</span><h3>Não conferir o extrato</h3><p>A pessoa acha que falta pouco e falta muito. Ou continua pagando sem precisar, porque já tinha o tempo.</p></div></article>
+        <article class="card"><img class="icone" src="assets/planejamento/02-pagamentos-anteriores.svg" alt="" width="72" height="72"><div><span class="num">02 · HISTÓRICO</span><h3>Pagar os anos parados “para trás”</h3><p>A facultativa não pode pagar meses antigos depois que perdeu o vínculo com o INSS. Esses meses muitas vezes <b>não contam</b> para os 180.</p></div></article>
+        <article class="card"><img class="icone" src="assets/planejamento/03-codigo-contribuicao.svg" alt="" width="72" height="72"><div><span class="num">03 · CÓDIGO</span><h3>Pagar no código errado</h3><p>Quem trabalha por conta é autônomo, não facultativo. E o código de 5% sem CadÚnico em dia é recusado.</p></div></article>
+        <article class="card"><img class="icone" src="assets/planejamento/04-valor-minimo.svg" alt="" width="72" height="72"><div><span class="num">04 · VALOR</span><h3>Pagar menos que o mínimo</h3><p>Desde a Reforma, mês pago abaixo do mínimo não conta. É preciso completar a diferença.</p></div></article>
+        <article class="card"><img class="icone" src="assets/planejamento/05-aliquotas.svg" alt="" width="72" height="72"><div><span class="num">05 · ALÍQUOTA</span><h3>Achar que 11% vale para tudo</h3><p>Serve para a aposentadoria por idade. Para regras de tempo de contribuição, falta completar 9%.</p></div></article>
+        <article class="card"><img class="icone" src="assets/planejamento/06-custo-planejado.svg" alt="" width="72" height="72"><div><span class="num">06 · PLANEJAMENTO</span><h3>Pagar a mais sem necessidade</h3><p>20% sobre um valor alto só faz sentido se aumentar de fato a aposentadoria.</p></div></article>
+        <article class="card"><img class="icone" src="assets/planejamento/07-corrigir-cadastro.svg" alt="" width="72" height="72"><div><span class="num">07 · CADASTRO</span><h3>Deixar erro no extrato</h3><p>Emprego faltando ou vínculo sem data de saída travam o pedido. Corrige-se com carteira, holerite ou rescisão.</p></div></article>
+        <article class="card solucao"><div><span class="num">Como evitar</span><h3>Olhar o extrato antes de decidir</h3><p>É o que o planejamento faz: conferir tudo antes de você pagar, pedir ou esperar.</p></div></article>
       </div>
       <div class="barra-h" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
   <div class="citacao">
-    <blockquote>“Cada mês que você pagar precisa contar. Por isso a gente começa pelo extrato, não pela guia.”</blockquote>
-    <div class="autor"><img src="assets/junior-planejamento.webp" alt="" width="44" height="44" loading="lazy"><div><strong>Júnior Arrais</strong><span>Arrais Advogados</span></div></div>
+    <blockquote>“Quem pede a aposentadoria sem fazer as contas pode ficar com um valor menor do que teria direito.”</blockquote>
+    <div class="autor"><div><strong>Júnior Arrais</strong><span>Arrais Advogados</span></div></div>
   </div>
 
   <section class="secao" id="regras">
     <div class="estreita">
       <span class="marcador"><span>03</span><span>Regras de 2026</span></span>
-      <h2>As regras de 2026, sem complicação.</h2>
-      <p class="intro">Para quem tem pouco tempo de carteira, a regra mais usada desde a Reforma da Previdência (EC 103/2019) é a aposentadoria por idade.</p>
+      <h2>As regras de 2026, em poucas palavras.</h2>
+      <p class="intro">Desde a Reforma da Previdência (EC 103/2019), a regra mais comum é a aposentadoria por idade. Quem já tinha bastante tempo de contribuição em novembro de 2019 pode ter regras de transição, e o planejamento compara todas para achar a melhor.</p>
     </div>
     <div class="wrap">
       <div class="tres">
@@ -564,24 +575,25 @@
     </div>
   </section>
 
-  <div class="faixa-cta">
-    <span class="padrao" aria-hidden="true"></span>
+  <section class="faixa-cta" aria-labelledby="titulo-contato">
     <div class="wrap">
-      <div>
-        <h2>Não pague a próxima guia sem antes olhar o seu extrato.</h2>
-        <p>Nossa equipe confere o seu caso e diz o caminho mais seguro.</p>
-      </div>
-      <div class="caixa">
-        <p>Você recebe a proposta pelo WhatsApp antes de qualquer pagamento. Atendimento online ou presencial em Ubá/MG.</p>
-        <a class="botao ouro" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="faixa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero meu planejamento</a>
+      <div class="cta-grade">
+        <figure class="cta-foto"><img src="assets/planejamento/equipe-formal-720.webp" srcset="assets/planejamento/equipe-formal-720.webp 720w, assets/planejamento/equipe-formal-1200.webp 1200w" sizes="(min-width: 960px) 580px, calc(100vw - 40px)" width="1200" height="900" loading="lazy" alt="Equipe Arrais Advogados no escritório."></figure>
+        <div class="cta-texto">
+          <span class="padrao" aria-hidden="true"></span>
+          <h2 id="titulo-contato">Vamos conversar sobre seu planejamento?</h2>
+          <p>Nossa equipe explica os próximos passos e envia a proposta pelo WhatsApp antes de qualquer pagamento.</p>
+          <a class="botao ouro" href="https://wa.me/5532998643552?text=Ol%C3%A1%2C%20equipe%20Arrais!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="faixa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar com a equipe Arrais</a>
+          <p class="micro">Atendimento realizado pela equipe do escritório, online ou presencial em Ubá/MG.</p>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <section class="secao" id="exemplo">
     <div class="estreita">
       <span class="marcador"><span>04</span><span>Exemplo</span></span>
-      <h2>Um caso que chegou até nós.</h2>
+      <h2>Um exemplo de como funciona.</h2>
       <p class="intro">Uma filha nos procurou preocupada com a mãe: 59 anos, hoje sem carteira assinada. Ela trabalhou registrada muitos anos atrás, depois pagou o INSS por conta própria e parou há alguns anos. Os números abaixo são de exemplo.</p>
     </div>
     <div class="wrap">
@@ -608,9 +620,14 @@
         <li><b>Todas as carteiras de trabalho</b><span>Até as antigas</span></li>
         <li><b>Carnês e guias do INSS</b><span>GPS ou MEI</span></li>
         <li><b>Papéis de empresas antigas</b><span>Se tiver</span></li>
-        <li><b>Roça, magistério ou lugar insalubre</b><span>Qualquer papel</span></li>
+        <li><b>Roça, magistério ou trabalho com risco à saúde</b><span>PPP ou outro papel</span></li>
         <li><b>Extrato do INSS (CNIS)</b><span>Se já tiver</span></li>
       </ul>
+      <p class="aviso-docs"><b>Não tem algum desses papéis?</b> Isso não impede o planejamento. Você começa com o que tiver e a equipe orienta como conseguir o resto.</p>
+      <figure class="ilustra">
+        <img src="assets/planejamento/ppp-ilustrativo-720.webp" srcset="assets/planejamento/ppp-ilustrativo-720.webp 720w, assets/planejamento/ppp-ilustrativo-1200.webp 1200w" sizes="(min-width: 720px) 680px, calc(100vw - 40px)" width="1200" height="800" loading="lazy" alt="Modelo ilustrativo de Perfil Profissiográfico Previdenciário sobre uma prancheta.">
+        <figcaption>Modelo ilustrativo. O PPP é entregue pela empresa e só entra no caso de quem trabalhou exposto a barulho, calor, produtos químicos ou outros riscos. Não é pedido para todo mundo.</figcaption>
+      </figure>
 
       <p class="sumario-titulo">Passo a passo</p>
       <ol class="etapas">
@@ -625,12 +642,12 @@
   <section id="advogado">
     <div class="wrap">
       <div class="autor-card">
-        <img class="foto" src="assets/junior-planejamento.webp" alt="Júnior Arrais, advogado" width="220" height="220" loading="lazy">
+        <img class="foto" src="assets/planejamento/junior-apresentacao-560.webp" srcset="assets/planejamento/junior-apresentacao-560.webp 560w, assets/planejamento/junior-apresentacao-900.webp 900w" sizes="(min-width: 960px) 300px, 260px" alt="Júnior Arrais, advogado." width="900" height="1200" loading="lazy">
         <div>
           <span class="marcador"><span>06</span><span>Advogado</span></span>
-          <h2><em>Júnior Arrais.</em>Quem vai cuidar do seu planejamento.</h2>
-          <p>Sou advogado previdenciário e trabalhista, do Arrais Advogados, em Ubá/MG, com inscrição na OAB em sete estados. Atendo pessoas do Brasil inteiro pelo WhatsApp e, no escritório, quem prefere conversar pessoalmente.</p>
-          <p>Aqui, o planejamento é feito com calma, olhando o seu extrato mês a mês, para você decidir com segurança.</p>
+          <h2><em>Júnior Arrais.</em>Advogado previdenciário.</h2>
+          <p>Sou advogado previdenciário e trabalhista do Arrais Advogados, em Ubá/MG, com inscrição na OAB em sete estados.</p>
+          <p>O seu planejamento é conduzido pela equipe do escritório, com calma, olhando o seu extrato mês a mês, para você decidir com segurança.</p>
           <div class="acoes">
             <a class="botao cheio" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="advogado"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar com a equipe</a>
           </div>
@@ -643,7 +660,7 @@
 
 <footer>
   <div class="estreita">
-    <span class="logo-f"><img src="assets/arrais-logo.webp" alt="Arrais Advogados" width="65" height="44" loading="lazy"></span>
+    <span class="logo-f"><img src="assets/planejamento/logo-arrais-original-400.webp" alt="Arrais Advogados" width="400" height="280" loading="lazy"></span>
     <p><b>Arrais Advogados</b> · OAB/MG 19.391</p>
     <p><b>Júnior Arrais</b> (José Amaury Arrais Santos Júnior) · OAB/MG 193.054 · OAB/SP 535.563 · OAB/RJ 268.781 · OAB/PE 71.237 · OAB/PR 138.540 · OAB/AL 24.340-A · OAB/PA 41.782-A</p>
     <p><b>Atendimento presencial:</b> Rua Carlos Peixoto Filho, nº 112, salas 203, 204 e 209, Ed. Otocy Vilela Eiras, Centro, Ubá/MG, CEP 36500-097. Atendemos também online, pelo WhatsApp.</p>
@@ -692,8 +709,8 @@
 
     /* abertura */
     var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    tl.fromTo('.bloco-navy', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut' })
-      .fromTo('.dossie', { autoAlpha: 0, y: 90, rotationX: 35, rotation: -10 }, { autoAlpha: 1, y: 0, rotationX: 0, rotation: -2, duration: 1.5 }, '-=.45')
+    tl.fromTo('.bloco-navy', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut', clearProps: 'clipPath' })
+      .fromTo('.dossie', { autoAlpha: 0, y: 90, rotationX: 30, rotation: -6 }, { autoAlpha: 1, y: 0, rotationX: 0, rotation: 0, duration: 1.5 }, '-=.45')
       .fromTo('.logo-topo', { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: .8 }, '-=1.2')
       .fromTo('.faixa-citacao', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 1 }, '-=1.2');
     var h1 = document.querySelector('.chamada-topo h1');
@@ -710,23 +727,23 @@
     gsap.fromTo('.flutuante', { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'back.out(1.6)', delay: 1.1 });
 
     /* dossiê: flutua, reage ao mouse e à rolagem */
-    if (!calmo) gsap.to('.dossie', { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
+    if (!calmo) gsap.to('.dossie', { y: -8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
     gsap.to('.bloco-navy .dossie', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.topo', start: 'top top', end: 'bottom top', scrub: true } });
     if (fino) {
       var rx = gsap.quickTo('.dossie', 'rotationX', { duration: .8, ease: 'power3' });
       var ry = gsap.quickTo('.dossie', 'rotationY', { duration: .8, ease: 'power3' });
       document.querySelector('.topo').addEventListener('mousemove', function (e) {
         var x = e.clientX / window.innerWidth - .5, y = e.clientY / window.innerHeight - .5;
-        ry(x * 22); rx(-y * 14);
+        ry(x * 14); rx(-y * 9);
       });
     }
 
     /* revelar ao rolar */
-    var revela = '.carta .estreita > *, .secao .marcador, .secao h2, .secao .intro, .sumario-titulo, .sumario li, .recurso, .pacote, .nota, .nota-caso, .docs li, .etapas li, .faixa-cta h2, .faixa-cta .wrap > div:first-child p, .faixa-cta .caixa, .autor-card .marcador, .autor-card h2, .autor-card p, .autor-card .acoes, footer .estreita > *';
+    var revela = '.carta .estreita > *, .secao .marcador, .secao h2, .secao .intro, .sumario-titulo, .sumario li, .recurso, .pacote, .nota, .nota-caso, .docs li, .etapas li, .cta-texto h2, .cta-texto p, .cta-texto .botao, .cta-foto, .equipe-foto, .equipe-texto > *, .autor-card .marcador, .autor-card h2, .autor-card p, .autor-card .acoes, footer .estreita > *';
     gsap.set(revela, { autoAlpha: 0, y: 44 });
     ScrollTrigger.batch(revela, {
-      start: 'top 90%', once: true,
-      onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .09, overwrite: true }); }
+      start: 'top 90%', once: true, batchMax: 8,
+      onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .07, overwrite: true }); }
     });
 
     /* frases: palavra por palavra acompanhando a rolagem */
@@ -768,8 +785,9 @@
     });
 
     /* faixa azul, foto e mosaico com profundidade */
-    gsap.fromTo('.faixa-cta .padrao', { yPercent: 30 }, { yPercent: -50, ease: 'none', scrollTrigger: { trigger: '.faixa-cta', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.faixa-cta', { clipPath: 'inset(8% 4% 8% 4% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.faixa-cta', start: 'top 95%', end: 'top 35%', scrub: true } });
+    gsap.fromTo('.cta-texto .padrao', { yPercent: 30 }, { yPercent: -50, ease: 'none', scrollTrigger: { trigger: '.faixa-cta', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.cta-grade', { clipPath: 'inset(6% 5% 6% 5% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none', scrollTrigger: { trigger: '.cta-grade', start: 'top 95%', end: 'top 45%', scrub: true } });
+    gsap.fromTo('.equipe-foto img', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.equipe-card', start: 'top bottom', end: 'center center', scrub: true } });
     gsap.fromTo('.autor-card .foto', { scale: .8, rotation: -8, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 1.4, ease: 'elastic.out(1, .7)', scrollTrigger: { trigger: '.autor-card', start: 'top 80%' } });
     gsap.fromTo('.citacao', { backgroundPosition: '0 0' }, { backgroundPosition: '0 -120px', ease: 'none', scrollTrigger: { trigger: '.citacao', start: 'top bottom', end: 'bottom top', scrub: true } });
 
