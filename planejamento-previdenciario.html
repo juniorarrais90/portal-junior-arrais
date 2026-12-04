@@ -2,18 +2,20 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planejamento previdenciário: antes de voltar a pagar o INSS, leia isto</title>
-  <meta name="description" content="O que é o planejamento previdenciário, para que serve, os erros de quem volta a pagar o INSS sozinho e o que separar para começar. Regras de 2026.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Planejamento previdenciário | Arrais Advogados</title>
+  <meta name="description" content="Antes de voltar a pagar o INSS, saiba quanto tempo você já tem, quando pode se aposentar e quanto pagar. Planejamento previdenciário com o Arrais Advogados.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://portaljuniorarrais.com.br/planejamento-previdenciario.html">
-  <meta property="og:title" content="Antes de voltar a pagar o INSS, leia isto">
-  <meta property="og:description" content="Planejamento previdenciário em linguagem simples: vantagens, erros comuns e o que separar. Regras de 2026.">
-  <meta property="og:image" content="https://portaljuniorarrais.com.br/assets/junior-sobre.webp">
-  <meta property="og:type" content="article">
+  <meta property="og:title" content="Antes de voltar a pagar o INSS, faça as contas certas">
+  <meta property="og:description" content="Planejamento previdenciário com o Arrais Advogados: quanto tempo você já tem, quando pode se aposentar e quanto pagar.">
+  <meta property="og:image" content="https://portaljuniorarrais.com.br/assets/junior-planejamento.webp">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#0D2340">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/junior-planejamento.webp">
   <link rel="icon" type="image/png" href="favicon.png">
   <!-- Google Analytics (Portal Junior Arrais) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHNP03K7G6"></script>
@@ -43,334 +45,512 @@
   <style>
     :root {
       --navy: #0D2340;
-      --navy-2: #16345c;
+      --navy-fundo: #0a1c34;
+      --navy-2: #173a66;
       --ouro: #C9A84C;
-      --ouro-claro: #f3ead2;
+      --ouro-forte: #a8862f;
+      --ouro-claro: #e8d9a8;
       --marfim: #FAF7F0;
-      --texto: #1f2a37;
-      --suave: #5b6676;
-      --borda: #e6dfcf;
-      --alerta: #8a2b2b;
+      --papel: #fffdf8;
+      --tinta: #1b2533;
+      --suave: #535e6e;
+      --linha: #e7dfcc;
+      --vermelho: #9b3a32;
+      --verde-wa: #1f8f55;
+      --sombra: 0 18px 40px -18px rgba(13,35,64,.35);
+      --raio: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       background: var(--marfim);
-      color: var(--texto);
+      color: var(--tinta);
       font-size: 17px;
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: 96px;
     }
-    h1, h2, h3 { font-family: 'Lora', Georgia, serif; color: var(--navy); line-height: 1.25; }
-    a { color: var(--navy); }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    ::selection { background: var(--ouro); color: var(--navy); }
+    :focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3 { font-family: 'Lora', Georgia, serif; color: var(--navy); line-height: 1.18; text-wrap: balance; letter-spacing: -0.01em; }
+    p { text-wrap: pretty; }
+    a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--ouro); }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+    .medida { max-width: 64ch; }
 
-    /* Topo */
-    header.topo {
-      background: var(--navy);
-      color: #fff;
-      padding: 36px 0 44px;
-      border-bottom: 4px solid var(--ouro);
+    /* ---------- Topo ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 85% 0%, rgba(201,168,76,.16), transparent 60%),
+        radial-gradient(90% 60% at 0% 100%, rgba(23,58,102,.9), transparent 70%),
+        var(--navy-fundo);
+      color: #e9eef5;
+      padding: 22px 0 56px;
     }
-    .marca {
-      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--ouro); font-weight: 600;
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--ouro) 20%, var(--ouro) 80%, transparent);
     }
-    header.topo h1 {
-      color: #fff; font-size: 1.95rem; margin: 12px 0 14px;
+    .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .barra img { height: 58px; width: auto; }
+    .barra a.mini-wa {
+      font-size: .86rem; font-weight: 600; color: var(--ouro-claro); text-decoration: none;
+      border: 1px solid rgba(201,168,76,.5); padding: 8px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      transition: background .2s;
     }
-    header.topo h1 em { font-style: normal; color: var(--ouro); }
-    header.topo p.lead { color: #dbe3ee; font-size: 1.05rem; }
-    .autor {
-      display: flex; align-items: center; gap: 14px; margin-top: 24px;
-    }
-    .autor img {
-      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--ouro); background: #fff; flex-shrink: 0;
-    }
-    .autor strong { display: block; color: #fff; font-size: .98rem; }
-    .autor span { color: #b9c6d6; font-size: .84rem; line-height: 1.4; display: block; }
+    .barra a.mini-wa:hover { background: rgba(201,168,76,.12); }
+    .barra a.mini-wa svg { width: 16px; height: 16px; }
 
-    /* Índice */
-    nav.indice {
-      background: #fff; border: 1px solid var(--borda); border-radius: 12px;
-      padding: 16px 18px; margin: -22px 0 8px; position: relative;
-      box-shadow: 0 6px 18px rgba(13,35,64,.08);
-    }
-    nav.indice b { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
-    nav.indice ol { margin: 8px 0 0 20px; }
-    nav.indice li { margin: 3px 0; }
-    nav.indice a { text-decoration: none; border-bottom: 1px solid var(--ouro); }
-
-    section { padding: 34px 0 6px; }
-    section h2 { font-size: 1.5rem; margin-bottom: 12px; }
-    section h2 .num {
-      display: inline-block; font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 700;
-      color: var(--navy); background: var(--ouro); border-radius: 999px;
-      padding: 2px 10px; margin-right: 8px; vertical-align: middle;
-    }
-    p + p { margin-top: 12px; }
-    .destaque {
-      background: var(--ouro-claro); border-left: 4px solid var(--ouro);
-      padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 16px 0;
-    }
-    .alerta {
-      background: #fbefef; border-left: 4px solid var(--alerta);
-      padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 16px 0;
-    }
-
-    /* Cards */
-    .grade { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
-    @media (min-width: 620px) { .grade { grid-template-columns: 1fr 1fr; } }
-    .card {
-      background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 16px 16px 14px;
-    }
-    .card h3 { font-size: 1.06rem; margin-bottom: 6px; }
-    .card p { font-size: .95rem; color: var(--suave); }
-    .card .ic {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--ouro);
-      display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 8px;
-      font-size: .95rem;
-    }
-
-    /* Tabela */
-    .tabela { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .94rem; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--borda); }
-    .tabela th { background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
-    .tabela td { padding: 10px 12px; border-top: 1px solid var(--borda); vertical-align: top; }
-    .tabela td:last-child { font-weight: 600; width: 34%; }
-    .nota { font-size: .84rem; color: var(--suave); margin-top: 8px; }
-
-    /* Erros */
-    ol.erros { list-style: none; counter-reset: e; margin-top: 10px; }
-    ol.erros li {
-      counter-increment: e; position: relative; padding: 14px 14px 14px 52px;
-      background: #fff; border: 1px solid var(--borda); border-radius: 12px; margin-bottom: 10px;
-    }
-    ol.erros li::before {
-      content: counter(e); position: absolute; left: 14px; top: 14px;
-      width: 26px; height: 26px; border-radius: 50%; background: var(--alerta); color: #fff;
-      font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center;
-    }
-    ol.erros b { color: var(--navy); }
-
-    /* Exemplo */
-    .exemplo {
-      background: var(--navy); color: #e6ecf4; border-radius: 14px; padding: 22px 20px; margin-top: 14px;
-    }
-    .exemplo h3 { color: var(--ouro); font-size: 1.15rem; margin-bottom: 10px; }
-    .exemplo b { color: #fff; }
-    .exemplo ul { margin: 10px 0 0 20px; }
-    .exemplo li { margin: 6px 0; }
-    .exemplo .conta {
-      background: rgba(255,255,255,.07); border: 1px dashed rgba(201,168,76,.6);
-      border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: .95rem;
-    }
-    .exemplo small { color: #aab7c8; display: block; margin-top: 12px; font-size: .82rem; }
-
-    /* Checklist */
-    ul.check { list-style: none; margin-top: 10px; }
-    ul.check li { padding: 8px 0 8px 32px; position: relative; border-bottom: 1px solid var(--borda); }
-    ul.check li::before {
-      content: ""; position: absolute; left: 4px; top: 12px; width: 16px; height: 16px;
-      border: 2px solid var(--ouro); border-radius: 4px; background: #fff;
-    }
-    .passos { counter-reset: p; list-style: none; margin-top: 10px; }
-    .passos li { counter-increment: p; padding: 8px 0 8px 40px; position: relative; }
-    .passos li::before {
-      content: counter(p); position: absolute; left: 0; top: 8px; width: 28px; height: 28px;
-      border-radius: 50%; border: 2px solid var(--navy); color: var(--navy); font-weight: 700;
-      display: flex; align-items: center; justify-content: center; font-size: .85rem;
-    }
-
-    /* Chamada final */
-    .chamada {
-      background: linear-gradient(160deg, var(--navy), var(--navy-2));
-      color: #fff; border-radius: 16px; padding: 28px 22px; margin: 36px 0 10px;
-      border: 1px solid var(--ouro); text-align: center;
-    }
-    .chamada h2 { color: #fff; font-size: 1.55rem; margin-bottom: 10px; }
-    .chamada p { color: #d6dfeb; }
-    .chamada ul { text-align: left; margin: 16px auto 0; max-width: 470px; list-style: none; }
-    .chamada ul li { padding: 6px 0 6px 28px; position: relative; color: #eef2f7; }
-    .chamada ul li::before { content: "✓"; position: absolute; left: 4px; color: var(--ouro); font-weight: 700; }
+    .hero-grade { display: grid; gap: 30px; margin-top: 26px; align-items: center; }
+    .hero h1 { color: #fff; font-size: clamp(2.05rem, 7.4vw, 3.5rem); font-weight: 600; }
+    .hero h1 .ouro { color: var(--ouro); font-style: italic; font-weight: 500; }
+    .hero .lead { color: #c9d4e2; font-size: 1.08rem; margin-top: 18px; max-width: 46ch; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .botao {
-      display: inline-block; margin-top: 22px; background: var(--ouro); color: var(--navy);
-      font-weight: 700; text-decoration: none; padding: 15px 26px; border-radius: 999px;
-      font-size: 1.02rem; box-shadow: 0 6px 16px rgba(0,0,0,.25);
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--ouro); color: var(--navy); font-weight: 700; text-decoration: none;
+      padding: 16px 26px; border-radius: 999px; font-size: 1.02rem; line-height: 1.2;
+      box-shadow: 0 12px 26px -10px rgba(201,168,76,.65);
+      transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s, background .2s;
     }
-    .botao:active { transform: translateY(1px); }
-    .chamada .mini { font-size: .84rem; color: #aebcce; margin-top: 14px; }
+    .botao:hover { background: #d6b75d; transform: translateY(-2px); box-shadow: 0 16px 30px -10px rgba(201,168,76,.75); }
+    .botao:active { transform: translateY(0); }
+    .botao svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .botao.vazado { background: transparent; color: #fff; box-shadow: none; border: 1px solid rgba(255,255,255,.35); font-weight: 600; }
+    .botao.vazado:hover { background: rgba(255,255,255,.06); border-color: var(--ouro); }
 
-    footer { padding: 26px 0 40px; font-size: .82rem; color: var(--suave); }
-    footer p + p { margin-top: 8px; }
-    footer .logo { height: 34px; margin-bottom: 10px; }
+    .confianca { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: .88rem; color: #b4c2d4; }
+    .confianca span { display: inline-flex; align-items: center; gap: 8px; }
+    .confianca svg { width: 16px; height: 16px; color: var(--ouro); flex-shrink: 0; }
 
-    /* Botão fixo no celular */
-    .fixo {
-      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10;
-      display: none; text-align: center; background: var(--ouro); color: var(--navy);
-      font-weight: 700; text-decoration: none; padding: 14px; border-radius: 999px;
-      box-shadow: 0 8px 22px rgba(13,35,64,.35);
+    .retrato { position: relative; width: min(250px, 66%); margin: 0 auto 18px; order: -1; }
+    .retrato img { aspect-ratio: 4 / 5 !important; object-position: 50% 12%; }
+    .retrato::before {
+      content: ""; position: absolute; inset: 0; transform: translate(14px, 14px);
+      border: 1px solid var(--ouro); border-radius: 18px;
     }
-    .fixo.on { display: block; }
-    @media (min-width: 900px) { .fixo { display: none !important; } }
+    .retrato img {
+      position: relative; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+      border-radius: 18px; background: #fff;
+      box-shadow: 0 30px 60px -25px rgba(0,0,0,.6);
+    }
+    .placa {
+      position: absolute; left: -16px; bottom: -16px; z-index: 2;
+      background: var(--papel); color: var(--navy); border-radius: 12px;
+      padding: 10px 16px 11px; box-shadow: var(--sombra); border: 1px solid var(--linha);
+    }
+    .placa strong { display: block; font-family: 'Lora', serif; font-size: 1.08rem; line-height: 1.2; }
+    .placa span { font-size: .78rem; color: var(--suave); white-space: nowrap; }
+    .placa { padding: 8px 14px 9px; }
+
+    /* ---------- Seções ---------- */
+    section { padding: 72px 0 0; }
+    section h2 { font-size: clamp(1.7rem, 5.4vw, 2.45rem); font-weight: 600; }
+    .intro { color: var(--suave); margin-top: 14px; font-size: 1.04rem; }
+
+    .perguntas { list-style: none; margin-top: 30px; border-top: 1px solid var(--linha); }
+    .perguntas li {
+      display: grid; grid-template-columns: 50px 1fr; gap: 6px 14px; align-items: baseline;
+      padding: 20px 0; border-bottom: 1px solid var(--linha);
+    }
+    .perguntas .n { font-family: 'Lora', serif; font-size: 2.3rem; color: var(--ouro-forte); line-height: 1; font-style: italic; }
+    .perguntas b { font-family: 'Lora', serif; font-size: 1.24rem; color: var(--navy); font-weight: 600; line-height: 1.3; }
+    .perguntas p { grid-column: 2; color: var(--suave); font-size: .97rem; }
+
+    .duelo { display: grid; gap: 16px; margin-top: 30px; }
+    .lado { border-radius: var(--raio); padding: 24px 22px; }
+    .lado h3 { font-size: 1.25rem; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .lado h3 svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .lado ul { list-style: none; }
+    .lado li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 9px 0; font-size: .98rem; }
+    .lado li svg { width: 18px; height: 18px; margin-top: 4px; }
+    .lado.sem { background: #f3eee4; border: 1px solid var(--linha); }
+    .lado.sem h3 { color: #6b4a3f; }
+    .lado.sem li { color: #554a40; }
+    .lado.sem li svg { color: var(--vermelho); }
+    .lado.com { background: var(--navy); color: #dfe7f1; box-shadow: var(--sombra); }
+    .lado.com h3 { color: #fff; }
+    .lado.com li svg { color: var(--ouro); }
+
+    .ficha { margin-top: 30px; background: var(--papel); border: 1px solid var(--linha); border-radius: 18px; box-shadow: var(--sombra); overflow: hidden; }
+    .ficha-topo { padding: 26px 22px 22px; border-bottom: 1px dashed var(--linha); }
+    .regra-mulher { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+    .regra-mulher .grande { font-family: 'Lora', serif; font-size: clamp(2.5rem, 11vw, 3.6rem); color: var(--navy); line-height: 1; font-weight: 600; }
+    .regra-mulher .mais { font-family: 'Lora', serif; font-size: 2rem; color: var(--ouro-forte); }
+    .regra-mulher .rot { display: block; font-size: .85rem; color: var(--suave); margin-top: 4px; }
+    .ficha-topo p.leg { margin-top: 14px; font-size: .97rem; }
+    .homens { padding: 16px 22px; font-size: .93rem; color: var(--suave); background: #fbf8f1; border-bottom: 1px solid var(--linha); }
+    .boa-noticia { padding: 20px 22px; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+    .boa-noticia svg { width: 30px; height: 30px; color: var(--ouro-forte); }
+    .boa-noticia b { color: var(--navy); }
+
+    .precos { margin-top: 18px; display: grid; gap: 10px; }
+    .preco {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center;
+      background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 16px 18px;
+    }
+    .preco b { color: var(--navy); font-size: 1rem; }
+    .preco small { grid-column: 1; color: var(--suave); font-size: .84rem; line-height: 1.45; }
+    .preco .valor { grid-row: 1 / span 2; grid-column: 2; font-family: 'Lora', serif; font-size: 1.32rem; color: var(--navy); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .preco .valor em { display: block; font-family: 'Inter', sans-serif; font-style: normal; font-size: .72rem; color: var(--suave); font-weight: 500; }
+    .nota { font-size: .84rem; color: var(--suave); margin-top: 12px; }
+
+    .erros { margin-top: 28px; display: grid; gap: 10px; }
+    .erros details { background: #fff; border: 1px solid var(--linha); border-radius: 12px; transition: border-color .2s, box-shadow .2s; }
+    .erros details[open] { border-color: var(--ouro); box-shadow: 0 10px 24px -16px rgba(13,35,64,.35); }
+    .erros summary {
+      list-style: none; cursor: pointer; padding: 17px 18px; display: grid;
+      grid-template-columns: 28px 1fr 20px; gap: 12px; align-items: center;
+      font-weight: 600; color: var(--navy); line-height: 1.35;
+    }
+    .erros summary::-webkit-details-marker { display: none; }
+    .erros summary .x { width: 28px; height: 28px; border-radius: 50%; background: #f6e9e6; color: var(--vermelho); display: grid; place-items: center; }
+    .erros summary .x svg { width: 14px; height: 14px; }
+    .erros summary .seta { width: 20px; height: 20px; color: var(--ouro-forte); transition: transform .3s cubic-bezier(.16,1,.3,1); }
+    .erros details[open] .seta { transform: rotate(180deg); }
+    .erros details p { padding: 0 18px 18px 58px; color: var(--suave); font-size: .97rem; }
+
+    .caso { margin-top: 30px; background: var(--navy); color: #d9e2ee; border-radius: 20px; padding: 28px 22px; position: relative; overflow: hidden; box-shadow: var(--sombra); }
+    .caso::before { content: ""; position: absolute; width: 340px; height: 340px; right: -140px; top: -160px; background: radial-gradient(circle, rgba(201,168,76,.22), transparent 65%); }
+    .caso h3 { color: #fff; font-size: 1.4rem; position: relative; }
+    .caso .quem { color: var(--ouro-claro); font-size: .92rem; margin-top: 6px; position: relative; }
+    .caso p { position: relative; }
+    .caso .historia { margin-top: 16px; }
+    .caso b { color: #fff; }
+    .linha-tempo { margin-top: 26px; position: relative; }
+    .trilho { height: 16px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; display: flex; }
+    .trilho .pago { width: 0; background: linear-gradient(90deg, #c9d4e2, #fff); transition: width 1.4s cubic-bezier(.16,1,.3,1); }
+    .trilho .falta { width: 0; transition: width 1.1s cubic-bezier(.16,1,.3,1) .9s; background: repeating-linear-gradient(135deg, var(--ouro) 0 6px, #b8963a 6px 12px); }
+    .linha-tempo.on .pago { width: 73.3%; }
+    .linha-tempo.on .falta { width: 26.7%; }
+    .legenda { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: .85rem; }
+    .legenda span { display: flex; align-items: center; gap: 8px; }
+    .legenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .legenda .a i { background: #fff; }
+    .legenda .b i { background: var(--ouro); }
+    .marcos { list-style: none; margin-top: 24px; position: relative; }
+    .marcos li { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.1); }
+    .marcos .idade { font-family: 'Lora', serif; font-size: 1.5rem; color: var(--ouro); line-height: 1.1; }
+    .marcos .idade small { display: block; font-family: 'Inter', sans-serif; font-size: .72rem; color: #a3b3c8; }
+    .marcos p { font-size: .96rem; }
+    .caso .moral { margin-top: 20px; padding: 16px 18px; border-radius: 12px; position: relative; background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.45); color: #f3ead0; }
+    .caso small.aviso { display: block; margin-top: 14px; color: #98a9bf; font-size: .8rem; position: relative; }
+
+    .docs { list-style: none; margin-top: 26px; display: grid; gap: 10px; }
+    .docs li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+    .docs .ic { width: 40px; height: 40px; border-radius: 10px; background: #f4eedf; color: var(--navy); display: grid; place-items: center; }
+    .docs .ic svg { width: 22px; height: 22px; }
+    .docs b { color: var(--navy); display: block; line-height: 1.3; }
+    .docs span { font-size: .88rem; color: var(--suave); }
+
+    .etapas { list-style: none; margin-top: 30px; position: relative; }
+    .etapas::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--ouro), rgba(201,168,76,.2)); }
+    .etapas li { position: relative; padding: 0 0 26px 58px; }
+    .etapas li:last-child { padding-bottom: 0; }
+    .etapas .bola { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--ouro); display: grid; place-items: center; font-family: 'Lora', serif; font-weight: 600; font-size: 1.05rem; box-shadow: 0 0 0 5px var(--marfim); }
+    .etapas b { display: block; color: var(--navy); font-size: 1.06rem; padding-top: 7px; }
+    .etapas p { color: var(--suave); font-size: .96rem; margin-top: 2px; }
+
+    .final { margin-top: 80px; background: radial-gradient(80% 90% at 100% 0%, rgba(201,168,76,.18), transparent 60%), linear-gradient(165deg, var(--navy), var(--navy-fundo)); color: #dbe3ee; padding: 52px 0 56px; position: relative; overflow: hidden; }
+    .final-grade { display: grid; gap: 28px; align-items: center; }
+    .final h2 { color: #fff; font-size: clamp(1.8rem, 6vw, 2.6rem); }
+    .final .lead { margin-top: 14px; color: #c3cfde; }
+    .final .assin { display: flex; align-items: center; gap: 14px; }
+    .final .assin img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 14%; border: 2px solid var(--ouro); background: #fff; }
+    .final .assin strong { display: block; color: #fff; font-family: 'Lora', serif; font-size: 1.1rem; }
+    .final .assin span { font-size: .84rem; color: #adbccf; }
+    .final .garantias { font-size: .86rem; color: #adbccf; margin-top: 16px; }
+
+    footer { padding: 36px 0 20px; font-size: .84rem; color: var(--suave); }
+    footer .logo-rodape { background: var(--navy); border-radius: 12px; padding: 12px 16px; display: inline-block; margin-bottom: 18px; }
+    footer .logo-rodape img { height: 52px; width: auto; }
+    footer p + p { margin-top: 10px; }
+    footer b { color: var(--tinta); }
+
+    /* Botão flutuante, sempre visível */
+    .flutuante {
+      position: fixed; z-index: 50; left: 14px; right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--verde-wa); color: #fff; text-decoration: none; font-weight: 700;
+      padding: 15px 20px; border-radius: 999px; font-size: 1.02rem;
+      box-shadow: 0 14px 30px -10px rgba(10,28,52,.55), 0 2px 6px rgba(0,0,0,.15);
+      transition: transform .3s cubic-bezier(.16,1,.3,1), background .2s;
+    }
+    .flutuante:hover { background: #1a7c49; transform: translateY(-2px); }
+    .flutuante svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .flutuante .ponto { position: absolute; top: -3px; right: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--ouro); border: 2px solid #fff; }
+    .flutuante .ponto::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--ouro); animation: chama 2.2s cubic-bezier(.16,1,.3,1) infinite; }
+    @keyframes chama { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+
+    .entra { animation: sobe .9s cubic-bezier(.16,1,.3,1) both; }
+    .entra.d2 { animation-delay: .12s; }
+    .entra.d3 { animation-delay: .24s; }
+    @keyframes sobe { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .linha-tempo .pago { width: 73.3%; } .linha-tempo .falta { width: 26.7%; }
+    }
+
+    @media (min-width: 760px) {
+      body { padding-bottom: 0; }
+      .hero { padding: 26px 0 84px; }
+      .hero-grade { grid-template-columns: 1.15fr .85fr; gap: 56px; margin-top: 46px; }
+      .retrato { width: 100%; max-width: 360px; order: 0; margin: 0 auto 14px; }
+      .retrato img { aspect-ratio: 3 / 4 !important; }
+      .placa { bottom: 22px; }
+      .duelo { grid-template-columns: 1fr 1fr; }
+      .precos { grid-template-columns: repeat(3, 1fr); }
+      .preco { grid-template-columns: 1fr; align-content: start; }
+      .preco .valor { grid-row: auto; grid-column: 1; text-align: left; order: -1; }
+      .docs { grid-template-columns: 1fr 1fr; }
+      .final-grade { grid-template-columns: 1.3fr .7fr; }
+      .caso { padding: 38px 36px; }
+      section { padding-top: 96px; }
+      .flutuante { left: auto; right: 26px; bottom: 26px; padding: 15px 24px; }
+    }
   </style>
 </head>
 <body>
 
-<header class="topo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4.2L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6l-7-3Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-pino" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-tela" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 20h6M12 16.5V20"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.5 2.5 20h19L12 3.5Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 10v4.5M12 17.4v.1"/></symbol>
+  <symbol id="i-luz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5.8 16c.6-1.4 1.8-2.1 3.2-2.1s2.6.7 3.2 2.1M14.5 10h4M14.5 13.5h3"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 18a2 2 0 0 1 2-2h11M9 8h5"/></symbol>
+  <symbol id="i-recibo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-pasta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-folha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 6-6"/></symbol>
+  <symbol id="i-extrato" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3h7l4 4v14H7V3Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M14 3v4h4M10 12h5M10 15.5h5"/></symbol>
+</svg>
+
+<header class="hero">
   <div class="wrap">
-    <div class="marca">Planejamento previdenciário</div>
-    <h1>Antes de voltar a pagar o INSS, <em>leia isto</em></h1>
-    <p class="lead">Muita gente volta a pagar o INSS por conta própria, mês após mês, sem saber se aquele dinheiro vai mesmo contar para a aposentadoria. Esta página explica, em palavras simples, como evitar isso.</p>
-    <div class="autor">
+    <div class="barra">
+      <img src="assets/arrais-logo.webp" alt="Arrais Advogados" width="86" height="58">
+      <a class="mini-wa" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="topo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar com a equipe</a>
+    </div>
+
+    <div class="hero-grade">
       <div>
-        <strong>Júnior Arrais</strong>
-        <span>Advogado previdenciário e trabalhista<br>Arrais Advogados · Regras conferidas em dezembro de 2026</span>
+        <h1 class="entra">Antes de voltar a pagar o INSS, <span class="ouro">faça as contas certas.</span></h1>
+        <p class="lead entra d2">Muita gente paga o carnê por anos sem saber se aquele dinheiro vai contar para a aposentadoria. O planejamento previdenciário mostra quanto tempo você já tem, quando pode se aposentar e quanto falta pagar.</p>
+        <div class="acoes entra d3">
+          <a class="botao" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="topo-botao"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero fazer o meu planejamento</a>
+          <a class="botao vazado" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <div class="confianca entra d3">
+          <span><svg aria-hidden="true"><use href="#i-escudo"/></svg>Advogado com inscrição na OAB em 7 estados</span>
+          <span><svg aria-hidden="true"><use href="#i-tela"/></svg>Atendimento online para todo o Brasil</span>
+          <span><svg aria-hidden="true"><use href="#i-pino"/></svg>Escritório em Ubá/MG</span>
+        </div>
       </div>
+
+      <figure class="retrato entra d2">
+        <img src="assets/junior-planejamento.webp" alt="Júnior Arrais, advogado previdenciário" width="600" height="800" fetchpriority="high">
+        <figcaption class="placa"><strong>Júnior Arrais</strong><span>Advogado previdenciário</span></figcaption>
+      </figure>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-
-  <nav class="indice" aria-label="Nesta página">
-    <b>Nesta página</b>
-    <ol>
-      <li><a href="#o-que-e">O que é o planejamento</a></li>
-      <li><a href="#vantagens">Para que serve</a></li>
-      <li><a href="#regras">As regras de 2026</a></li>
-      <li><a href="#erros">Erros de quem volta a pagar sozinho</a></li>
-      <li><a href="#exemplo">Um exemplo da vida real</a></li>
-      <li><a href="#separar">O que separar</a></li>
-      <li><a href="#contratar">Como fazer com o escritório</a></li>
-    </ol>
-  </nav>
+<main>
 
   <section id="o-que-e">
-    <h2><span class="num">1</span>O que é o planejamento previdenciário</h2>
-    <p>É um estudo da sua vida de trabalho feito <b>antes</b> de pedir a aposentadoria ou de voltar a pagar o INSS. Juntamos tudo o que você já pagou (carteira assinada, carnê, autônomo, MEI) e respondemos três perguntas:</p>
-    <div class="destaque">
-      <b>1.</b> Quanto tempo de contribuição você já tem de verdade?<br>
-      <b>2.</b> Em qual regra você se encaixa e em que data pode se aposentar?<br>
-      <b>3.</b> Se faltar tempo: quanto pagar, em qual código e até quando?
+    <div class="wrap">
+      <h2>O planejamento responde três perguntas</h2>
+      <p class="intro medida">É um estudo da sua vida de trabalho, feito antes de pedir a aposentadoria ou de voltar a pagar o INSS. Juntamos tudo o que você já pagou: carteira assinada, carnê, autônomo, MEI.</p>
+      <ol class="perguntas medida">
+        <li><span class="n">1</span><b>Quanto tempo você já tem de verdade?</b><p>Conferimos o extrato do INSS mês a mês e os seus documentos.</p></li>
+        <li><span class="n">2</span><b>Quando você pode se aposentar?</b><p>Comparamos as regras e encontramos a data provável para você.</p></li>
+        <li><span class="n">3</span><b>Se faltar tempo, quanto pagar?</b><p>Dizemos o valor, o código da guia e até quando pagar, para cada mês contar.</p></li>
+      </ol>
     </div>
-    <p>É como um mapa: você vê onde está, aonde quer chegar e o caminho mais seguro, antes de gastar dinheiro com guia.</p>
   </section>
 
   <section id="vantagens">
-    <h2><span class="num">2</span>Para que serve</h2>
-    <div class="grade">
-      <div class="card"><div class="ic">1</div><h3>Saber a data provável</h3><p>Você descobre em qual regra se encaixa e quando pode fazer o pedido.</p></div>
-      <div class="card"><div class="ic">2</div><h3>Não pagar à toa</h3><p>Evita pagar meses que não contam, valor acima do necessário ou guia que o INSS não aceita.</p></div>
-      <div class="card"><div class="ic">3</div><h3>Recuperar tempo esquecido</h3><p>Emprego antigo que não aparece no INSS, salário errado, vínculo sem data de saída: tudo isso pode ser corrigido com documento.</p></div>
-      <div class="card"><div class="ic">4</div><h3>Escolher o código certo</h3><p>11%, 20% ou 5%: cada um tem regras e garantias diferentes. Escolher errado pode custar anos.</p></div>
-      <div class="card"><div class="ic">5</div><h3>Comparar o valor</h3><p>Às vezes compensa pagar um pouco mais ou esperar alguns meses para receber mais pela vida inteira.</p></div>
-      <div class="card"><div class="ic">6</div><h3>Pedir uma vez, com tudo pronto</h3><p>Um pedido bem montado evita exigência, negativa e recurso que atrasam a vida.</p></div>
+    <div class="wrap">
+      <h2>Pagar sozinho ou pagar com estratégia</h2>
+      <div class="duelo">
+        <div class="lado sem">
+          <h3><svg aria-hidden="true"><use href="#i-alerta"/></svg>Sem planejamento</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Paga sem saber quanto tempo já tem</li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Corre o risco de pagar meses que não contam</li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Pode escolher o código ou o valor errado</li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Emprego antigo fora do sistema fica esquecido</li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Descobre os problemas só quando o INSS nega</li>
+          </ul>
+        </div>
+        <div class="lado com">
+          <h3><svg aria-hidden="true"><use href="#i-escudo"/></svg>Com planejamento</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sabe a data provável da aposentadoria</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Paga só o que precisa, no código certo</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Recupera tempo antigo com a carteira de trabalho</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Compara o valor do benefício em cada regra</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Faz o pedido uma vez, com tudo pronto</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="regras">
-    <h2><span class="num">3</span>As regras de 2026, sem complicação</h2>
-    <p>Desde a Reforma da Previdência (Emenda Constitucional 103, de novembro de 2019), a regra mais usada por quem tem pouco tempo de carteira é a <b>aposentadoria por idade</b>:</p>
-    <table class="tabela">
-      <thead><tr><th>Quem</th><th>Idade</th></tr></thead>
-      <tbody>
-        <tr><td>Mulher, com pelo menos 15 anos de contribuição</td><td>62 anos</td></tr>
-        <tr><td>Homem que começou a contribuir antes de 13/11/2019, com pelo menos 15 anos</td><td>65 anos</td></tr>
-        <tr><td>Homem que começou depois de 13/11/2019, com pelo menos 20 anos</td><td>65 anos</td></tr>
-      </tbody>
-    </table>
-    <p class="nota">Os 15 anos equivalem a 180 meses pagos (a chamada carência). Quem tem muito tempo de contribuição (30 anos ou mais, para a mulher) pode ter outras regras de transição, que o planejamento compara.</p>
+    <div class="wrap">
+      <h2>As regras de 2026, sem complicação</h2>
+      <p class="intro medida">Para quem tem pouco tempo de carteira, a regra mais usada desde a Reforma da Previdência é a aposentadoria por idade.</p>
 
-    <div class="destaque">
-      <b>Uma boa notícia que pouca gente sabe:</b> para a aposentadoria por idade, o tempo antigo <b>não se perde</b> por ter ficado anos sem pagar. Se, somando tudo, você chegar aos 180 meses, o tempo de carteira de muitos anos atrás conta (Lei 10.666/2003, art. 3º, § 1º).
+      <div class="ficha medida">
+        <div class="ficha-topo">
+          <div class="regra-mulher">
+            <div><span class="grande">62 anos</span><span class="rot">de idade</span></div>
+            <span class="mais">+</span>
+            <div><span class="grande">15 anos</span><span class="rot">de contribuição (180 meses)</span></div>
+          </div>
+          <p class="leg">Essa é a regra para a <b>mulher</b>. Quem tem 30 anos de contribuição ou mais pode ter outras regras de transição, e o planejamento compara todas.</p>
+        </div>
+        <div class="homens">Para o <b>homem</b>: 65 anos e 15 anos de contribuição, se começou a contribuir antes de 13/11/2019. Se começou depois, 65 anos e 20 anos.</div>
+        <div class="boa-noticia">
+          <svg aria-hidden="true"><use href="#i-luz"/></svg>
+          <p><b>Uma boa notícia que pouca gente sabe:</b> na aposentadoria por idade, o tempo antigo <b>não se perde</b> porque você ficou anos sem pagar. Se a soma chegar aos 180 meses, a carteira de muitos anos atrás conta (Lei 10.666/2003, art. 3º, § 1º).</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:44px;font-size:1.3rem">Quanto custa voltar a pagar em 2026</h3>
+      <div class="precos">
+        <div class="preco"><b>Plano simplificado (11%)</b><small>Código 1473 para quem não tem renda própria e 1163 para quem trabalha por conta</small><span class="valor">R$ 178,31<em>por mês</em></span></div>
+        <div class="preco"><b>Plano normal (20%)</b><small>Código 1406 para quem não tem renda própria e 1007 para quem trabalha por conta. A base vai do salário mínimo até o teto de R$ 8.475,55</small><span class="valor">R$ 324,20<em>a partir de</em></span></div>
+        <div class="preco"><b>Baixa renda (5%)</b><small>Código 1929. Só para quem cuida do lar, não tem renda própria e está com o CadÚnico em dia</small><span class="valor">R$ 81,05<em>por mês</em></span></div>
+      </div>
+      <p class="nota medida">Valores sobre o salário mínimo de R$ 1.621 (Portaria Interministerial MPS/MF nº 13/2026). Na aposentadoria por idade, o valor parte de 60% da média dos salários, mais 2% por ano que passar de 15 anos (para a mulher), e nunca fica abaixo de um salário mínimo.</p>
     </div>
-
-    <p><b>Quanto custa voltar a pagar em 2026</b> (salário mínimo de R$ 1.621):</p>
-    <table class="tabela">
-      <thead><tr><th>Forma de pagar</th><th>Por mês</th></tr></thead>
-      <tbody>
-        <tr><td>Plano simplificado, 11% do salário mínimo<br><span class="nota">Código 1473 (sem renda própria) ou 1163 (autônomo)</span></td><td>R$ 178,31</td></tr>
-        <tr><td>Plano normal, 20% (do mínimo até o teto de R$ 8.475,55)<br><span class="nota">Código 1406 (sem renda própria) ou 1007 (autônomo)</span></td><td>a partir de R$ 324,20</td></tr>
-        <tr><td>Facultativo de baixa renda, 5%<br><span class="nota">Código 1929. Só para quem cuida do lar, não tem renda própria e está com o CadÚnico em dia</span></td><td>R$ 81,05</td></tr>
-      </tbody>
-    </table>
-    <p class="nota">Fonte dos valores: Portaria Interministerial MPS/MF nº 13/2026 e tabela de contribuição do INSS. Na aposentadoria por idade, o valor parte de 60% da média dos salários, mais 2% por ano que passar de 15 anos (para a mulher), e nunca fica abaixo de um salário mínimo.</p>
   </section>
 
   <section id="erros">
-    <h2><span class="num">4</span>Erros de quem volta a pagar sozinho</h2>
-    <p>Estes são os mais comuns que vemos no escritório:</p>
-    <ol class="erros">
-      <li><b>Pagar sem olhar o extrato (CNIS).</b> A pessoa paga anos e só depois descobre que já tinha o tempo, ou que faltava muito mais do que imaginava.</li>
-      <li><b>Querer pagar os anos parados “para trás”.</b> Quem paga como dona de casa (facultativa) não pode pagar meses antigos depois que perdeu o vínculo com o INSS. E quem paga atrasado como autônoma precisa provar que trabalhou naquele período, com juros e multa. Mesmo assim, esses meses atrasados muitas vezes <b>não contam</b> para os 180 meses.</li>
-      <li><b>Pagar o código errado.</b> Quem trabalha por conta (faxina, venda, costura) é autônomo, não facultativo. E o código de 5% sem cumprir as regras do CadÚnico faz o INSS não aceitar aqueles meses até a pessoa pagar a diferença.</li>
-      <li><b>Pagar menos que o mínimo.</b> Desde a Reforma, mês pago abaixo do mínimo não conta. É preciso completar a diferença.</li>
-      <li><b>Achar que 11% vale para tudo.</b> O plano de 11% serve para a aposentadoria por idade. Para regras que contam tempo de contribuição, é preciso completar mais 9% desses meses.</li>
-      <li><b>Pagar a mais sem necessidade.</b> Pagar 20% sobre um valor alto só faz sentido se aumentar de fato a aposentadoria. Às vezes não aumenta quase nada.</li>
-      <li><b>Deixar erro no extrato.</b> Emprego antigo faltando, salário zerado ou vínculo sem data de saída podem travar o pedido. Isso se corrige com carteira de trabalho, holerite ou rescisão.</li>
-    </ol>
+    <div class="wrap">
+      <h2>Os erros de quem volta a pagar sozinho</h2>
+      <p class="intro medida">Toque em cada um para entender. São os que mais aparecem no escritório.</p>
+      <div class="erros medida">
+        <details>
+          <summary><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Pagar sem olhar o extrato do INSS<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></summary>
+          <p>A pessoa paga por anos e só depois descobre que já tinha o tempo, ou que faltava muito mais do que imaginava.</p>
+        </details>
+        <details>
+          <summary><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Querer pagar os anos parados “para trás”<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></summary>
+          <p>Quem paga como dona de casa (facultativa) não pode pagar meses antigos depois que perdeu o vínculo com o INSS. Quem paga atrasado como autônoma precisa provar que trabalhou naquele período e pagar juros e multa. E esses meses atrasados muitas vezes <b>não contam</b> para os 180 meses.</p>
+        </details>
+        <details>
+          <summary><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Pagar no código errado<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></summary>
+          <p>Quem trabalha por conta (faxina, venda, costura) paga como autônomo, não como facultativo. E quem usa o código de 5% sem cumprir as regras do CadÚnico tem esses meses recusados pelo INSS até pagar a diferença.</p>
+        </details>
+        <details>
+          <summary><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Pagar menos que o mínimo<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></summary>
+          <p>Desde a Reforma da Previdência, mês pago abaixo do mínimo não conta. É preciso completar a diferença.</p>
+        </details>
+        <details>
+          <summary><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Achar que o plano de 11% vale para tudo<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></summary>
+          <p>O plano de 11% serve para a aposentadoria por idade. Para as regras que contam tempo de contribuição, é preciso completar mais 9% desses meses.</p>
+        </details>
+        <details>
+          <summary><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Pagar a mais sem necessidade<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></summary>
+          <p>Pagar 20% sobre um valor alto só faz sentido se aumentar de fato a aposentadoria. Às vezes não aumenta quase nada.</p>
+        </details>
+        <details>
+          <summary><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Deixar erro no extrato<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></summary>
+          <p>Emprego antigo faltando, salário zerado ou vínculo sem data de saída podem travar o pedido. Esses erros se corrigem com a carteira de trabalho, o holerite ou a rescisão.</p>
+        </details>
+      </div>
+    </div>
   </section>
 
   <section id="exemplo">
-    <h2><span class="num">5</span>Um exemplo da vida real</h2>
-    <p>Recebemos um caso assim, de uma filha preocupada com a mãe. Os números abaixo são só para ilustrar.</p>
-    <div class="exemplo">
-      <h3>Mulher de 59 anos, hoje sem carteira assinada</h3>
-      <p>Trabalhou de <b>carteira assinada muitos anos atrás</b>. Depois <b>pagou o INSS por conta própria</b> durante um tempo e <b>parou há alguns anos</b>. Nunca pediu aposentadoria. A família quer voltar a pagar e saber se ela consegue se aposentar.</p>
-      <p style="margin-top:12px"><b>O que o planejamento olha primeiro:</b></p>
-      <ul>
-        <li>Quantos meses ela já tem no extrato do INSS, somando a carteira e o carnê.</li>
-        <li>Se todos os meses do carnê foram pagos no valor e no código certos.</li>
-        <li>Se falta algum emprego antigo no sistema, que dá para incluir com a carteira de trabalho.</li>
-        <li>Se ela trabalha hoje por conta (aí paga como autônoma) ou não tem renda (aí paga como facultativa).</li>
-      </ul>
-      <div class="conta">
-        <b>Conta de exemplo:</b> se o extrato mostrar 11 anos (132 meses), faltam 48 meses para os 180.<br>
-        Ela faz 62 anos em 3 anos (36 meses). Então, pagando todo mês a partir de agora, chegaria aos 180 meses perto dos 63 anos.<br>
-        Agora, se aparecer um emprego antigo que não estava no sistema, essa data pode chegar mais cedo. Se algum mês do carnê não contar, pode ficar mais tarde.
+    <div class="wrap">
+      <h2>Um caso que chegou até nós</h2>
+      <p class="intro medida">Uma filha preocupada com a mãe nos procurou. Os números abaixo são de exemplo, para mostrar como o planejamento pensa.</p>
+
+      <div class="caso medida">
+        <h3>Mulher de 59 anos, hoje sem carteira assinada</h3>
+        <p class="quem">Ela nunca pediu a aposentadoria e a família quer voltar a pagar o INSS.</p>
+        <p class="historia">Ela trabalhou de <b>carteira assinada muitos anos atrás</b>. Depois <b>pagou o INSS por conta própria</b> durante um tempo e <b>parou há alguns anos</b>.</p>
+
+        <div class="linha-tempo" id="linha-tempo" role="img" aria-label="132 meses já pagos e 48 meses faltando para completar 180">
+          <div class="trilho"><span class="pago"></span><span class="falta"></span></div>
+          <div class="legenda"><span class="a"><i></i>132 meses no extrato</span><span class="b"><i></i>faltam 48</span></div>
+        </div>
+
+        <ol class="marcos">
+          <li><span class="idade">59<small>hoje</small></span><p>Antes da primeira guia: conferir o extrato, procurar emprego antigo fora do sistema e escolher o código certo.</p></li>
+          <li><span class="idade">62<small>anos</small></span><p>Ela atinge a idade, mas, nesse exemplo, ainda teria 168 meses. Faltariam 12.</p></li>
+          <li><span class="idade">63<small>anos</small></span><p>Pagando todo mês desde agora, completaria os 180 meses perto dos 63 anos.</p></li>
+        </ol>
+
+        <p class="moral">Se aparecer um emprego antigo que não estava no sistema, essa data pode chegar <b>mais cedo</b>. Se algum mês do carnê não contar, pode ficar <b>mais tarde</b>. Por isso, a primeira guia só deve ser paga depois de olhar o extrato.</p>
+        <small class="aviso">Exemplo ilustrativo, sem dados de cliente. Cada caso depende dos documentos e do extrato da pessoa.</small>
       </div>
-      <p>Por isso, <b>a primeira guia só deve ser paga depois de olhar o extrato</b>. Cada mês que ela pagar precisa contar.</p>
-      <small>Exemplo ilustrativo, sem dados de cliente. Cada caso depende dos documentos e do extrato da pessoa.</small>
     </div>
   </section>
 
   <section id="separar">
-    <h2><span class="num">6</span>O que separar para começar</h2>
-    <p><b>Documentos</b> (foto legível no celular já serve):</p>
-    <ul class="check">
-      <li>Documento com foto e CPF</li>
-      <li>Todas as carteiras de trabalho, inclusive as antigas e rasgadas</li>
-      <li>Carnês ou guias do INSS que guardou (GPS, carnê, boletos do MEI)</li>
-      <li>Holerites, rescisões ou declarações de empresas antigas, se tiver</li>
-      <li>Se trabalhou na roça, como professora ou em lugar insalubre: qualquer papel desse período</li>
-      <li>Extrato do INSS (CNIS), se já tiver</li>
-    </ul>
-
-  </section>
-
-  <section id="contratar">
-    <div class="chamada">
-      <h2>Faça o seu planejamento com o Arrais Advogados</h2>
-      <p>Nossa equipe analisa o seu extrato e os seus documentos e entrega um estudo por escrito, explicado com calma.</p>
-      <ul>
-        <li>Conferência do extrato do INSS, mês a mês</li>
-        <li>Lista do que precisa ser corrigido e com qual documento</li>
-        <li>Comparação das regras e da data provável de aposentadoria</li>
-        <li>Orientação de quanto pagar, em qual código e até quando</li>
-        <li>Conversa para tirar todas as dúvidas</li>
+    <div class="wrap">
+      <h2>O que separar para começar</h2>
+      <p class="intro medida">Uma foto legível de cada documento pelo celular já serve.</p>
+      <ul class="docs">
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-id"/></svg></span><div><b>Documento com foto e CPF</b><span>RG, CNH ou outro documento oficial</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-livro"/></svg></span><div><b>Todas as carteiras de trabalho</b><span>Inclusive as antigas e as rasgadas</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-recibo"/></svg></span><div><b>Carnês e guias do INSS</b><span>GPS, carnê ou boletos do MEI que você guardou</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-pasta"/></svg></span><div><b>Papéis de empresas antigas</b><span>Holerites, rescisões ou declarações, se tiver</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-folha"/></svg></span><div><b>Trabalho na roça, como professora ou em lugar insalubre</b><span>Qualquer papel desse período ajuda</span></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-extrato"/></svg></span><div><b>Extrato do INSS (CNIS)</b><span>Se você já tiver</span></div></li>
       </ul>
-      <a class="botao" id="botao-whats" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" onclick="try{gtag('event','clique_planejamento',{destino:'whatsapp'})}catch(e){}">Quero fazer o meu planejamento</a>
-      <p class="mini">Você fala com a equipe pelo WhatsApp e recebe a proposta antes de qualquer pagamento. Atendimento online ou presencial em Ubá/MG.</p>
     </div>
   </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <h2>Como funciona com o Arrais Advogados</h2>
+      <ol class="etapas medida">
+        <li><span class="bola">1</span><b>Você chama a equipe no WhatsApp</b><p>Conta o seu caso e recebe a proposta antes de qualquer pagamento.</p></li>
+        <li><span class="bola">2</span><b>Envia os documentos</b><p>Por foto, pelo próprio WhatsApp. Se preferir, atendemos no escritório em Ubá/MG.</p></li>
+        <li><span class="bola">3</span><b>Analisamos tudo, mês a mês</b><p>Conferimos o extrato, listamos o que precisa ser corrigido e comparamos as regras.</p></li>
+        <li><span class="bola">4</span><b>Você recebe o estudo por escrito</b><p>Com a data provável, o valor, o código e até quando pagar. E uma conversa para tirar todas as dúvidas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="final" id="contratar">
+    <div class="wrap final-grade">
+      <div>
+        <h2>Cada mês que você pagar precisa contar</h2>
+        <p class="lead medida">Fale com a nossa equipe e descubra, com segurança, o melhor caminho para a sua aposentadoria ou para a de quem você ama.</p>
+        <div class="acoes">
+          <a class="botao" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="final"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero fazer o meu planejamento</a>
+        </div>
+        <p class="garantias">A proposta vem antes de qualquer pagamento. Atendimento online ou presencial em Ubá/MG.</p>
+      </div>
+      <div class="assin">
+        <img src="assets/junior-planejamento.webp" alt="" width="64" height="64" loading="lazy">
+        <div><strong>Júnior Arrais</strong><span>Advogado previdenciário e trabalhista<br>Arrais Advogados</span></div>
+      </div>
+    </div>
+  </div>
 
 </main>
 
 <footer>
   <div class="wrap">
+    <span class="logo-rodape"><img src="assets/arrais-logo.webp" alt="Arrais Advogados" width="77" height="52" loading="lazy"></span>
     <p><b>Arrais Advogados</b> · OAB/MG 19.391</p>
     <p><b>Júnior Arrais</b> (José Amaury Arrais Santos Júnior) · OAB/MG 193.054 · OAB/SP 535.563 · OAB/RJ 268.781 · OAB/PE 71.237 · OAB/PR 138.540 · OAB/AL 24.340-A · OAB/PA 41.782-A</p>
     <p><b>Atendimento presencial:</b> Rua Carlos Peixoto Filho, nº 112, salas 203, 204 e 209, Ed. Otocy Vilela Eiras, Centro, Ubá/MG, CEP 36500-097. Atendemos também online, pelo WhatsApp.</p>
@@ -379,20 +559,26 @@
   </div>
 </footer>
 
-<a class="fixo" id="fixo" href="#contratar">Quero fazer o meu planejamento</a>
+<a class="flutuante" href="https://wa.me/5532998643552?text=Ol%C3%A1!%20Li%20a%20p%C3%A1gina%20e%20quero%20fazer%20o%20planejamento%20previdenci%C3%A1rio." target="_blank" rel="noopener" data-onde="flutuante" aria-label="Falar com a equipe do Arrais Advogados no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>Fale com a nossa equipe
+  <span class="ponto" aria-hidden="true"></span>
+</a>
 
 <script>
   (function () {
-    var fixo = document.getElementById('fixo');
-    var alvo = document.getElementById('contratar');
-    function ver() {
-      var r = alvo.getBoundingClientRect();
-      var passou = window.scrollY > 500;
-      var naChamada = r.top < window.innerHeight && r.bottom > 0;
-      fixo.classList.toggle('on', passou && !naChamada);
-    }
-    window.addEventListener('scroll', ver, { passive: true });
-    ver();
+    var lt = document.getElementById('linha-tempo');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { lt.classList.add('on'); io.disconnect(); } });
+      }, { threshold: 0.6 });
+      io.observe(lt);
+    } else { lt.classList.add('on'); }
+
+    document.querySelectorAll('a[data-onde]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { gtag('event', 'clique_planejamento', { destino: 'whatsapp', onde: a.getAttribute('data-onde') }); } catch (e) {}
+      });
+    });
   })();
 </script>
 </body>
