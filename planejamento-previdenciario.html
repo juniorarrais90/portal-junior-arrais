@@ -9,11 +9,11 @@
   <link rel="canonical" href="https://portaljuniorarrais.com.br/planejamento-previdenciario.html">
   <meta property="og:title" content="Quando você vai se aposentar, e com quanto?">
   <meta property="og:description" content="A equipe do Arrais Advogados confere o seu extrato do INSS e mostra quanto falta, qual regra é melhor e quanto o benefício pode valer.">
-  <meta property="og:image" content="https://portaljuniorarrais.com.br/assets/planejamento/compartilhar-equipe.jpg">
+  <meta property="og:image" content="https://portaljuniorarrais.com.br/assets/planejamento/compartilhar-documentos.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Equipe Arrais Advogados.">
+  <meta property="og:image:alt" content="Documentos do planejamento previdenciário sobre a mesa.">
   <meta property="og:url" content="https://portaljuniorarrais.com.br/planejamento-previdenciario.html">
   <meta property="og:site_name" content="Arrais Advogados">
   <meta property="og:locale" content="pt_BR">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/planejamento/carteira-960.webp" imagesrcset="assets/planejamento/carteira-640.webp 640w, assets/planejamento/carteira-960.webp 960w, assets/planejamento/carteira-1536.webp 1536w" imagesizes="(min-width: 960px) 520px, calc(100vw - 40px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/planejamento/documentos-960.webp" imagesrcset="assets/planejamento/documentos-640.webp 640w, assets/planejamento/documentos-960.webp 960w, assets/planejamento/documentos-1536.webp 1536w" imagesizes="(min-width: 960px) 520px, calc(100vw - 40px)" fetchpriority="high">
   <link rel="icon" type="image/png" href="favicon.png">
   <script>
     document.documentElement.classList.add('anima');
@@ -119,7 +119,7 @@
     }
     .logo-topo { position: absolute; left: 20px; top: 18px; height: 52px; width: auto; z-index: 2; }
 
-    /* imagem principal: carteira de trabalho */
+    /* imagem principal: documentos do planejamento */
     .dossie {
       position: relative; z-index: 3; width: min(520px, 100%); margin-top: 72px;
       border-radius: 18px; overflow: hidden; background: #e9e2d6;
@@ -317,7 +317,7 @@
     footer p + p { margin-top: 10px; }
     footer b { color: var(--tinta); }
 
-    /* Botão flutuante, sempre visível */
+    /* Botão flutuante: no celular aparece depois do topo, para não cobrir o título */
     .flutuante {
       position: fixed; z-index: 50; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
       display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -330,6 +330,10 @@
     .flutuante svg { width: 24px; height: 24px; flex-shrink: 0; }
     .flutuante .ponto { position: absolute; top: -3px; right: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--ouro); border: 2px solid #fff; }
     .flutuante .ponto::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--ouro); animation: chama 2.2s cubic-bezier(.16,1,.3,1) infinite; }
+    @media (max-width: 959px) {
+      .flutuante { transition: bottom .45s cubic-bezier(.16,1,.3,1), transform .3s cubic-bezier(.16,1,.3,1), background .2s; }
+      .flutuante.fora { bottom: -140px; pointer-events: none; }
+    }
     @keyframes chama { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
 
     .entra { animation: sobe 1s cubic-bezier(.16,1,.3,1) both; }
@@ -414,7 +418,7 @@
       <img class="logo-topo" src="assets/arrais-logo.webp" alt="Arrais Advogados" width="62" height="42">
       <figure class="dossie">
         <span class="brilho" aria-hidden="true"></span>
-        <img src="assets/planejamento/carteira-960.webp" srcset="assets/planejamento/carteira-640.webp 640w, assets/planejamento/carteira-960.webp 960w, assets/planejamento/carteira-1536.webp 1536w" sizes="(min-width: 960px) 520px, calc(100vw - 40px)" width="1536" height="1024" fetchpriority="high" alt="Carteira de trabalho sobre uma pasta azul.">
+        <img src="assets/planejamento/documentos-960.webp" srcset="assets/planejamento/documentos-640.webp 640w, assets/planejamento/documentos-960.webp 960w, assets/planejamento/documentos-1536.webp 1536w" sizes="(min-width: 960px) 520px, calc(100vw - 40px)" width="1536" height="1024" fetchpriority="high" alt="Ilustração de carteira de trabalho, guia do INSS, PPP e extrato CNIS sobre a mesa, com a conta do tempo de contribuição.">
       </figure>
     </div>
 
@@ -681,6 +685,14 @@
   <svg aria-hidden="true"><use href="#i-wa"/></svg>Fale com a nossa equipe
   <span class="ponto" aria-hidden="true"></span>
 </a>
+<script>
+  (function () {
+    var b = document.querySelector('.flutuante'), topo = document.querySelector('.topo');
+    if (!b || !topo || !('IntersectionObserver' in window)) return;
+    b.classList.add('fora');
+    new IntersectionObserver(function (e) { b.classList.toggle('fora', e[0].isIntersecting); }).observe(topo);
+  })();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
