@@ -1166,6 +1166,186 @@
       "horario_brasilia": "28/11 18:00",
       "status": "publicado",
       "publicado_em": "2026-11-28T21:00:57Z"
+    },
+    {
+      "slug": "13o-salario-clt-como-calcular-prazos-de-pagamento-e-quem-tem-direito",
+      "titulo": "13º salário: quem tem direito, como calcular e os prazos de pagamento",
+      "categoria": "Trabalho",
+      "data_exibicao": "14 de dez. de 2026",
+      "alt": "Mesa de escritório com envelope pardo, calculadora branca, caneta e calendário de mesa.",
+      "publicar_em": "2026-12-14T11:00:00Z",
+      "horario_brasilia": "14/12 08:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "conta-de-luz-cobranca-retroativa-recuperacao-de-consumo-prazo-e-defesa",
+      "titulo": "Cobrança retroativa na conta de luz: o que a distribuidora pode cobrar e como se defender",
+      "categoria": "Direitos",
+      "data_exibicao": "14 de dez. de 2026",
+      "alt": "Medidor de energia elétrica moderno fixado em parede externa branca de uma casa.",
+      "publicar_em": "2026-12-14T17:00:00Z",
+      "horario_brasilia": "14/12 14:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "registro-de-nascimento-prazo-de-15-dias-documentos-e-certidao-sem-custo-no-cartorio",
+      "titulo": "Registro de nascimento: prazo, documentos e quando a primeira certidão não tem custo",
+      "categoria": "Direitos",
+      "data_exibicao": "14 de dez. de 2026",
+      "alt": "Balcão de cartório com certidão em branco, carimbo e caneta, e placa CARTÓRIO ao fundo.",
+      "publicar_em": "2026-12-14T21:00:00Z",
+      "horario_brasilia": "14/12 18:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "dispensa-de-trabalhador-com-doenca-grave-sumula-443-do-tst-e-reintegracao",
+      "titulo": "Demissão de quem tem doença grave: a presunção de discriminação e o direito à reintegração",
+      "categoria": "Trabalho",
+      "data_exibicao": "15 de dez. de 2026",
+      "alt": "Mesa com atestado médico, estetoscópio, envelope fechado e caneca de café.",
+      "publicar_em": "2026-12-15T11:00:00Z",
+      "horario_brasilia": "15/12 08:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "reajuste-do-aluguel-indice-do-contrato-aniversario-e-o-que-o-locador-pode-exigir",
+      "titulo": "Reajuste do aluguel: o índice do contrato, a data certa e o que o locador pode cobrar",
+      "categoria": "Moradia",
+      "data_exibicao": "15 de dez. de 2026",
+      "alt": "Chaves de casa sobre contrato de aluguel com caneta, em mesa de madeira clara.",
+      "publicar_em": "2026-12-15T17:00:00Z",
+      "horario_brasilia": "15/12 14:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "fila-de-consulta-e-cirurgia-no-sus-como-saber-a-posicao-e-o-que-fazer-se-demorar",
+      "titulo": "Fila de consulta e cirurgia no SUS: como saber a posição e o que fazer se demorar",
+      "categoria": "Saúde",
+      "data_exibicao": "15 de dez. de 2026",
+      "alt": "Recepção de unidade básica de saúde limpa, com balcão branco e placa RECEPÇÃO.",
+      "publicar_em": "2026-12-15T21:00:00Z",
+      "horario_brasilia": "15/12 18:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "descanso-semanal-remunerado-dsr-quem-tem-direito-faltas-e-desconto-no-salario",
+      "titulo": "Descanso semanal remunerado: o direito ao dia de folga paga e o desconto por falta",
+      "categoria": "Trabalho",
+      "data_exibicao": "16 de dez. de 2026",
+      "alt": "Calendário de parede com domingos destacados por círculos vermelhos e relógio redondo ao lado.",
+      "publicar_em": "2026-12-16T11:00:00Z",
+      "horario_brasilia": "16/12 08:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "financiamento-imobiliario-quitacao-antecipada-amortizacao-e-desconto-nos-juros",
+      "titulo": "Financiamento imobiliário: como quitar antes do prazo e pagar menos juros",
+      "categoria": "Economia",
+      "data_exibicao": "16 de dez. de 2026",
+      "alt": "Maquete de casinha de madeira sobre calculadora e bloco de papel em mesa de escritório.",
+      "publicar_em": "2026-12-16T17:00:00Z",
+      "horario_brasilia": "16/12 14:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "alienacao-parental-o-que-e-como-reconhecer-e-quais-as-consequencias-da-lei-12318",
+      "titulo": "Alienação parental: o que é, como reconhecer e o que a lei prevê para quem pratica",
+      "categoria": "Direitos",
+      "data_exibicao": "16 de dez. de 2026",
+      "alt": "Criança de mochila azul, de costas, caminha de mãos dadas com um adulto em calçada arborizada.",
+      "publicar_em": "2026-12-16T21:00:00Z",
+      "horario_brasilia": "16/12 18:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "como-o-inss-calcula-a-aposentadoria-media-dos-salarios-60-por-cento-e-2-por-ano-extra",
+      "titulo": "Como o INSS calcula a aposentadoria depois da reforma: média, 60% e acréscimo por ano",
+      "categoria": "INSS",
+      "data_exibicao": "17 de dez. de 2026",
+      "alt": "Extrato de contribuições, óculos de leitura, calculadora e xícara sobre mesa em ambiente claro.",
+      "publicar_em": "2026-12-17T11:00:00Z",
+      "horario_brasilia": "17/12 08:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "sac-atendimento-ao-consumidor-protocolo-prazo-de-5-dias-e-cancelamento-imediato",
+      "titulo": "SAC: o que a empresa é obrigada a fazer quando você liga para reclamar ou cancelar",
+      "categoria": "Direitos",
+      "data_exibicao": "17 de dez. de 2026",
+      "alt": "Bancada de atendimento ao cliente com headset, computador e placa ATENDIMENTO.",
+      "publicar_em": "2026-12-17T17:00:00Z",
+      "horario_brasilia": "17/12 14:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "perdeu-documentos-o-que-fazer-boletim-de-ocorrencia-segunda-via-de-rg-cpf-e-carteira-de-trabalho",
+      "titulo": "Perdeu a carteira ou os documentos? O passo a passo para evitar fraude e tirar a segunda via",
+      "categoria": "Direitos",
+      "data_exibicao": "17 de dez. de 2026",
+      "alt": "Carteira de couro marrom aberta e vazia sobre mesa clara, ao lado de pasta transparente e caneta.",
+      "publicar_em": "2026-12-17T21:00:00Z",
+      "horario_brasilia": "17/12 18:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "ler-dort-doenca-do-trabalho-equiparada-a-acidente-cat-estabilidade-e-indenizacao",
+      "titulo": "LER e DORT: quando a doença causada pelo trabalho é tratada como acidente e quais os direitos",
+      "categoria": "Trabalho",
+      "data_exibicao": "18 de dez. de 2026",
+      "alt": "Mãos de uma pessoa digitando em teclado, com uma das mãos segurando o próprio punho, em mesa de escritório.",
+      "publicar_em": "2026-12-18T11:00:00Z",
+      "horario_brasilia": "18/12 08:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "cadastro-positivo-e-score-de-credito-como-funciona-como-sair-e-como-corrigir-dados",
+      "titulo": "Cadastro positivo e score de crédito: como funcionam, como sair e como corrigir dados errados",
+      "categoria": "Economia",
+      "data_exibicao": "18 de dez. de 2026",
+      "alt": "Celular com tela acesa mostrando gráfico em arco, ao lado de caderno em branco e cartão sem marca.",
+      "publicar_em": "2026-12-18T17:00:00Z",
+      "horario_brasilia": "18/12 14:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "imovel-na-planta-atraso-na-entrega-distrato-e-devolucao-pela-lei-13786",
+      "titulo": "Imóvel na planta: atraso na entrega, desistência e devolução do dinheiro pela Lei do Distrato",
+      "categoria": "Moradia",
+      "data_exibicao": "18 de dez. de 2026",
+      "alt": "Prédio residencial em construção com andaimes e tapume azul, com a placa OBRA.",
+      "publicar_em": "2026-12-18T21:00:00Z",
+      "horario_brasilia": "18/12 18:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "adolescente-que-trabalha-idade-minima-jornada-e-atividades-proibidas-para-menores-de-18",
+      "titulo": "Adolescente que trabalha: idade mínima, jornada e atividades proibidas para menores de 18 anos",
+      "categoria": "Trabalho",
+      "data_exibicao": "19 de dez. de 2026",
+      "alt": "Adolescente de avental e touca, de costas, atrás de balcão de padaria com pães em cestas.",
+      "publicar_em": "2026-12-19T11:00:00Z",
+      "horario_brasilia": "19/12 08:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "troca-de-produto-sem-defeito-a-loja-e-obrigada-direito-de-arrependimento-e-politica-de-troca",
+      "titulo": "Troca de produto sem defeito: a loja é obrigada a trocar? O que vale na loja e na internet",
+      "categoria": "Direitos",
+      "data_exibicao": "19 de dez. de 2026",
+      "alt": "Balcão de loja com caixa de sapato, sacola de papel lisa, tela de caixa e plaquinha TROCAS.",
+      "publicar_em": "2026-12-19T17:00:00Z",
+      "horario_brasilia": "19/12 14:00",
+      "status": "pendente"
+    },
+    {
+      "slug": "pessoa-com-deficiencia-isencao-de-ipi-iof-ipva-e-icms-na-compra-de-carro-quem-pode-pedir",
+      "titulo": "Carro para pessoa com deficiência: isenções de IPI, IOF, IPVA e ICMS e quem pode pedir",
+      "categoria": "Direitos",
+      "data_exibicao": "19 de dez. de 2026",
+      "alt": "Carro branco em vaga reservada com símbolo de acessibilidade pintado no chão e placa vertical.",
+      "publicar_em": "2026-12-19T21:00:00Z",
+      "horario_brasilia": "19/12 18:00",
+      "status": "pendente"
     }
   ]
 }
