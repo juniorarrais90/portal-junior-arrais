@@ -2128,7 +2128,12 @@
       "horario_brasilia": "14/12 09:45",
       "status": "publicado",
       "publicado_em": "2026-12-14T12:47:07Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130031035442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130031035442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-14T13:03:06Z",
+        "link_post": "https://www.facebook.com/113029587494887_1586026410220373"
+      }
     },
     {
       "slug": "conta-de-luz-cobranca-retroativa-recuperacao-de-consumo-prazo-e-defesa",
