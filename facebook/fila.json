@@ -2160,7 +2160,12 @@
       "horario_brasilia": "14/12 19:45",
       "status": "publicado",
       "publicado_em": "2026-12-14T22:47:08Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130101703442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130101703442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-14T23:02:41Z",
+        "link_post": "https://www.facebook.com/113029587494887_1586518363504511"
+      }
     },
     {
       "slug": "dispensa-de-trabalhador-com-doenca-grave-sumula-443-do-tst-e-reintegracao",
