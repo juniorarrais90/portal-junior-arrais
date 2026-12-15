@@ -2208,7 +2208,12 @@
       "horario_brasilia": "15/12 19:45",
       "status": "publicado",
       "publicado_em": "2026-12-15T22:47:10Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130266631442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130266631442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-15T23:02:28Z",
+        "link_post": "https://www.facebook.com/113029587494887_1587613666728314"
+      }
     },
     {
       "slug": "descanso-semanal-remunerado-dsr-quem-tem-direito-faltas-e-desconto-no-salario",
