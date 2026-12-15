@@ -1230,7 +1230,8 @@
       "alt": "Recepção de unidade básica de saúde limpa, com balcão branco e placa RECEPÇÃO.",
       "publicar_em": "2026-12-15T21:00:00Z",
       "horario_brasilia": "15/12 18:00",
-      "status": "pendente"
+      "status": "publicado",
+      "publicado_em": "2026-12-15T21:01:30Z"
     },
     {
       "slug": "descanso-semanal-remunerado-dsr-quem-tem-direito-faltas-e-desconto-no-salario",
