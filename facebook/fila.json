@@ -2176,7 +2176,12 @@
       "horario_brasilia": "15/12 09:45",
       "status": "publicado",
       "publicado_em": "2026-12-15T12:48:08Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130192747442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130192747442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-15T13:02:29Z",
+        "link_post": "https://www.facebook.com/113029587494887_1587123870110627"
+      }
     },
     {
       "slug": "reajuste-do-aluguel-indice-do-contrato-aniversario-e-o-que-o-locador-pode-exigir",
