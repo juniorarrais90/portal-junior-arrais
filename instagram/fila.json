@@ -3516,7 +3516,9 @@
       "publicar_em": "2026-12-15T18:30:00Z",
       "horario_brasilia": "15/12 15:30",
       "alt_text": "Reajuste do aluguel: o índice do contrato, a data certa e o que o locador pode cobrar",
-      "status": "pendente"
+      "status": "publicado",
+      "publicado_em": "2026-12-15T18:31:30Z",
+      "link": "https://www.instagram.com/p/Dg-rYLFFNkL/"
     },
     {
       "slug": "fila-de-consulta-e-cirurgia-no-sus-como-saber-a-posicao-e-o-que-fazer-se-demorar",
