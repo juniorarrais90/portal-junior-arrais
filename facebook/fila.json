@@ -2256,7 +2256,12 @@
       "horario_brasilia": "16/12 19:45",
       "status": "publicado",
       "publicado_em": "2026-12-16T22:47:46Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130412455442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130412455442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-16T23:00:52Z",
+        "link_post": "https://www.facebook.com/113029587494887_1588733763282971"
+      }
     },
     {
       "slug": "como-o-inss-calcula-a-aposentadoria-media-dos-salarios-60-por-cento-e-2-por-ano-extra",
