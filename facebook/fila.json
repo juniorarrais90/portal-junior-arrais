@@ -2224,7 +2224,12 @@
       "horario_brasilia": "16/12 09:45",
       "status": "publicado",
       "publicado_em": "2026-12-16T12:47:23Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130350193442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130350193442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-16T13:02:18Z",
+        "link_post": "https://www.facebook.com/113029587494887_1588234039999610"
+      }
     },
     {
       "slug": "financiamento-imobiliario-quitacao-antecipada-amortizacao-e-desconto-nos-juros",
