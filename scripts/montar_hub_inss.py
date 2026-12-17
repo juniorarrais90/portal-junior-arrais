@@ -266,7 +266,7 @@ def montar(hoje):
         ds = comps[k]
         mes = MESES[int(k[5:]) - 1]
         ini, fim = min(ds), max(ds)
-        titulo = f"Calendário do INSS 2026: pagamento de {mes}, valores e últimas notícias"
+        titulo = f"Calendário do INSS {k[:4]}: pagamento de {mes}, valores e últimas notícias"
         descricao = (f"Calendário do INSS do benefício de {mes} ({data_curta(ini)} a {data_curta(fim)}) "
                      f"por final do benefício, para quem ganha até e acima do salário mínimo, valores de "
                      f"2026, 13º e as notícias mais recentes de aposentados e pensionistas.")
@@ -297,7 +297,10 @@ def montar(hoje):
         if i + 1 < len(chaves):
             blocos.append(bloco_comp(chaves[i + 1], comps[chaves[i + 1]], hoje, False))
 
-    ano = v["ano"]
+    ano = v["ano"]  # valores (mínimo, teto, 13º): mudam com a portaria de janeiro
+    ano_cal = int(k[:4]) if k else ano  # calendário: o do mês de benefício em curso
+    if str(ano_cal) not in dados["calendario"]:
+        ano_cal = ano
     noticias = noticias_inss()
     lis = "".join(
         f'<li><a href="noticias/{s}.html"><img src="img/{s}.png" alt="" loading="lazy" width="112" height="63">'
@@ -349,10 +352,10 @@ def montar(hoje):
             {"@type": "ListItem", "position": 1, "name": "Início", "item": "https://portaljuniorarrais.com.br/"},
             {"@type": "ListItem", "position": 2, "name": "INSS", "item": URL}]},
     }
-    cal = dados["calendario"][str(ano)]
+    cal = dados["calendario"][str(ano_cal)]
     fontes = [
-        (cal["fonte"], f"INSS: tabela oficial de pagamento de benefícios de {ano}"),
-        (cal["noticia"], f"INSS: calendário de pagamentos de {ano} está disponível"),
+        (cal["fonte"], f"INSS: tabela oficial de pagamento de benefícios de {ano_cal}"),
+        (cal["noticia"], f"INSS: calendário de pagamentos de {ano_cal} está disponível"),
         (v["norma_url"], v["norma"] + " (reajuste, teto e salário mínimo)"),
         ("https://www.gov.br/previdencia/pt-br/noticias/2026/janeiro/beneficios-com-valor-acima-do-salario-minimo-sao-reajustados-em-3-9",
          "Ministério da Previdência: benefícios acima do mínimo reajustados em 3,9%"),
@@ -402,9 +405,9 @@ def montar(hoje):
 <p>Quem ganha exatamente um salário mínimo teve o aumento do próprio mínimo. Quem ganha mais recebeu o reajuste pela inflação medida pelo INPC. As regras de cada aposentadoria estão no <a href="noticias/guia-aposentadoria-inss-2026-idade-pontos-rural-e-especial.html">guia da aposentadoria</a>, e as do auxílio-doença no <a href="noticias/guia-auxilio-doenca-e-aposentadoria-por-incapacidade-inss.html">guia dos benefícios por incapacidade</a>.</p>
 <h2 id="13">13º do INSS em {ano}</h2>
 <p>O 13º, que o INSS chama de abono anual, foi <strong>antecipado</strong> neste ano e pago em duas parcelas, em abril e maio, para quem já recebia benefício. Quem começou a receber a partir de maio entra no calendário normal e recebe o 13º junto com o benefício de novembro{f", entre {data_longa(min(nov))} e {data_longa(max(nov))}" if nov else ""}. Quem recebe o BPC/LOAS não tem 13º, porque o BPC é assistencial e não vem de contribuição. Os detalhes estão na matéria <a href="noticias/13-do-inss-quem-entrou-depois-de-maio-recebe-em-novembro.html">13º do INSS: quem começou a receber depois de maio só recebe em novembro</a>.</p>
-<h2 id="calendario-{ano}">Calendário completo do INSS de {ano}</h2>
+<h2 id="calendario-{ano_cal}">Calendário completo do INSS de {ano_cal}</h2>
 <p>Cada linha é o mês do benefício e cada coluna, um final do cartão. A tabela mostra as datas de quem ganha <strong>até um salário mínimo</strong>. Quem ganha acima do mínimo recebe na data da coluna do final 6 a 0: finais 1 e 6 juntos na coluna 6, 2 e 7 na coluna 7, 3 e 8 na 8, 4 e 9 na 9, e 5 e 0 na coluna 0.</p>
-{tabela_ano(ano, comps)}
+{tabela_ano(ano_cal, comps)}
       <!-- ADSENSE: espaço de anúncio -->
       <div class="ad-slot"><!-- Cole aqui o bloco de anúncio do AdSense --></div>
 <h2 id="noticias">Últimas notícias do INSS</h2>
