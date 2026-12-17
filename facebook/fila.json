@@ -2288,7 +2288,12 @@
       "horario_brasilia": "17/12 15:45",
       "status": "publicado",
       "publicado_em": "2026-12-17T18:47:31Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130531303442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130531303442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-17T19:02:31Z",
+        "link_post": "https://www.facebook.com/113029587494887_1589632863193061"
+      }
     },
     {
       "slug": "perdeu-documentos-o-que-fazer-boletim-de-ocorrencia-segunda-via-de-rg-cpf-e-carteira-de-trabalho",
