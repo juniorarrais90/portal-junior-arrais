@@ -2304,7 +2304,12 @@
       "horario_brasilia": "17/12 19:45",
       "status": "publicado",
       "publicado_em": "2026-12-17T22:47:33Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130552609442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130552609442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-17T23:02:55Z",
+        "link_post": "https://www.facebook.com/113029587494887_1589781713178176"
+      }
     },
     {
       "slug": "ler-dort-doenca-do-trabalho-equiparada-a-acidente-cat-estabilidade-e-indenizacao",
