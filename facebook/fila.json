@@ -2352,7 +2352,12 @@
       "horario_brasilia": "18/12 19:45",
       "status": "publicado",
       "publicado_em": "2026-12-18T22:48:07Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130704103442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130704103442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-18T23:02:12Z",
+        "link_post": "https://www.facebook.com/113029587494887_1590824006407280"
+      }
     },
     {
       "slug": "adolescente-que-trabalha-idade-minima-jornada-e-atividades-proibidas-para-menores-de-18",
