@@ -2320,7 +2320,12 @@
       "horario_brasilia": "18/12 09:45",
       "status": "publicado",
       "publicado_em": "2026-12-18T12:48:15Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130632487442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130632487442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-18T13:02:49Z",
+        "link_post": "https://www.facebook.com/113029587494887_1590353226454358"
+      }
     },
     {
       "slug": "cadastro-positivo-e-score-de-credito-como-funciona-como-sair-e-como-corrigir-dados",
