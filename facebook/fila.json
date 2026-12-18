@@ -2336,7 +2336,12 @@
       "horario_brasilia": "18/12 15:45",
       "status": "publicado",
       "publicado_em": "2026-12-18T18:47:27Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130675747442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130675747442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-18T19:02:43Z",
+        "link_post": "https://www.facebook.com/113029587494887_1590657126423968"
+      }
     },
     {
       "slug": "imovel-na-planta-atraso-na-entrega-distrato-e-devolucao-pela-lei-13786",
