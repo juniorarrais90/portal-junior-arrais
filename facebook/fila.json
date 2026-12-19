@@ -2400,7 +2400,12 @@
       "horario_brasilia": "19/12 19:45",
       "status": "publicado",
       "publicado_em": "2026-12-19T22:47:02Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130845265442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130845265442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-19T23:01:57Z",
+        "link_post": "https://www.facebook.com/113029587494887_1591843832971964"
+      }
     }
   ]
 }
