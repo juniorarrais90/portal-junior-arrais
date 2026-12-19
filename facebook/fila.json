@@ -2384,7 +2384,12 @@
       "horario_brasilia": "19/12 15:45",
       "status": "publicado",
       "publicado_em": "2026-12-19T18:46:57Z",
-      "link_post": "https://www.facebook.com/1298971973295874_122130826701442468"
+      "link_post": "https://www.facebook.com/1298971973295874_122130826701442468",
+      "advogado": {
+        "status": "publicado",
+        "publicado_em": "2026-12-19T19:02:03Z",
+        "link_post": "https://www.facebook.com/113029587494887_1591694216320259"
+      }
     },
     {
       "slug": "pessoa-com-deficiencia-isencao-de-ipi-iof-ipva-e-icms-na-compra-de-carro-quem-pode-pedir",
