@@ -753,3 +753,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ───── Microanimações (18/12/2026) ─────
+   Só efeito visual, sem mexer em tamanho nem posição dos blocos (não gera deslocamento de layout).
+   Tudo desliga com "reduzir movimento" do aparelho. O JS está no fim de site.js. */
+.faixa-inner { position: relative; }
+.faixa-inner a { position: relative; z-index: 1; }
+.faixa-pilula { position: absolute; z-index: 0; top: 50%; left: 0; height: 70%; width: 0; border-radius: 999px; background: rgba(255,255,255,0.22); pointer-events: none; opacity: 0; transform: translate(0,-50%); transition: transform 0.35s cubic-bezier(0.34,1.3,0.5,1), width 0.3s ease, opacity 0.2s ease; }
+.faixa-pilula.pronta { opacity: 1; }
+.chip, .busca button, .btn { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+.chip:active, .busca button:active { transform: scale(1.12, 0.9); }
+.revelar { opacity: 0; transform: translateY(16px); }
+.revelar.revelado { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2,0.7,0.3,1); }
+.card-thumb.carregando-img { position: relative; background: #e6edf5; }
+.card-thumb.carregando-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); animation: brilho-img 1.3s ease-in-out infinite; }
+@keyframes brilho-img { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.social a { will-change: translate, rotate; }
+@media (max-width: 720px) {
+  .busca { transition: width 0.3s cubic-bezier(0.3,0.8,0.3,1); }
+  .busca { width: min(100%, 280px); overflow: hidden; }
+  .busca.busca-fechada { width: 42px; padding: 4px; overflow: hidden; }
+  .busca.busca-fechada input { width: 0; padding: 0; opacity: 0; }
+  .busca input { transition: width 0.3s ease, opacity 0.2s ease 0.1s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faixa-pilula, .busca, .busca input, .chip, .busca button { transition: none; }
+  .chip:active, .busca button:active { transform: none; }
+  .revelar { opacity: 1; transform: none; }
+  .card-thumb.carregando-img::after { animation: none; }
+}

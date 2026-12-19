@@ -251,3 +251,66 @@ var ONESIGNAL_APP_ID = '6c05b9ca-6b3c-4a3b-8dd4-0a4ed7284ab0';
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+
+/* ---------- Microanimações (18/12/2026) ---------- */
+(function(){
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Aba deslizante: uma pílula desliza até a categoria sob o mouse/foco e volta para a página atual.
+  var faixa = document.querySelector('.faixa-inner');
+  if (faixa) {
+    var pil = document.createElement('span'); pil.className = 'faixa-pilula'; pil.setAttribute('aria-hidden', 'true');
+    faixa.insertBefore(pil, faixa.firstChild);
+    var links = [].slice.call(faixa.querySelectorAll('a'));
+    var arq = (location.pathname.split('/').pop() || 'index.html');
+    var atual = links.filter(function(a){ var h = (a.getAttribute('href') || '').split('?')[0]; return h === arq || (h === '/' && (arq === '' || arq === 'index.html')); })[0] || null;
+    var ir = function(a){ if (!a) { pil.classList.remove('pronta'); return; } pil.style.width = a.offsetWidth + 'px'; pil.style.transform = 'translate(' + a.offsetLeft + 'px,-50%)'; pil.classList.add('pronta'); };
+    links.forEach(function(a){ a.addEventListener('mouseenter', function(){ ir(a); }); a.addEventListener('focus', function(){ ir(a); }); });
+    faixa.addEventListener('mouseleave', function(){ ir(atual); });
+    faixa.addEventListener('focusout', function(){ ir(atual); });
+    ir(atual);
+    window.addEventListener('resize', function(){ ir(atual); });
+  }
+
+  // Busca que abre (só no celular): a lupa desliza e vira o campo.
+  var busca = document.querySelector('.busca');
+  if (busca && window.matchMedia('(max-width: 720px)').matches) {
+    var campo = busca.querySelector('input'), botao = busca.querySelector('button');
+    busca.classList.add('busca-fechada');
+    botao.addEventListener('click', function(e){ if (busca.classList.contains('busca-fechada')) { e.preventDefault(); busca.classList.remove('busca-fechada'); campo.focus(); } });
+    campo.addEventListener('blur', function(){ if (!campo.value) busca.classList.add('busca-fechada'); });
+  }
+
+  // Ímã com peso nos ícones de redes sociais: o ícone vai até o mouse quando ele chega perto e inclina com a velocidade.
+  if (!calmo && window.matchMedia('(hover: hover)').matches) {
+    [].slice.call(document.querySelectorAll('.social a')).forEach(function(el){
+      var ux = null, inc = 0;
+      var solta = function(){ el.style.transition = 'translate .45s cubic-bezier(.34,1.56,.64,1), rotate .45s cubic-bezier(.34,1.56,.64,1)'; el.style.translate = '0 0'; el.style.rotate = '0deg'; inc = 0; };
+      window.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect(), p = (el.style.translate || '0 0').split(' ').map(function(v){ return parseFloat(v) || 0; });
+        var dx = e.clientX - (r.left + r.width / 2 - p[0]), dy = e.clientY - (r.top + r.height / 2 - p[1]);
+        var v = ux === null ? 0 : e.clientX - ux; ux = e.clientX;
+        if (Math.hypot(dx, dy) > 60 + r.width / 2) { if (p[0] || p[1] || inc) solta(); return; }
+        inc = Math.max(-14, Math.min(14, inc * 0.6 + v * 0.9));
+        el.style.transition = 'translate .12s ease-out, rotate .12s ease-out';
+        el.style.translate = (dx * 0.3) + 'px ' + (dy * 0.3) + 'px'; el.style.rotate = inc + 'deg';
+      }, { passive: true });
+    });
+  }
+
+  // Carregar e revelar: o brilho passa na miniatura até a imagem chegar, e os cartões de baixo entram suavemente.
+  [].slice.call(document.querySelectorAll('.card-thumb')).forEach(function(t){
+    var img = t.querySelector('img');
+    if (img && !img.complete) {
+      t.classList.add('carregando-img');
+      var fim = function(){ t.classList.remove('carregando-img'); };
+      img.addEventListener('load', fim); img.addEventListener('error', fim);
+    }
+  });
+  if (!calmo && 'IntersectionObserver' in window) {
+    var alvo = [].slice.call(document.querySelectorAll('.card, .mini-card, .guias-grid > *, .cal-home-card')).filter(function(c){ return c.getBoundingClientRect().top > window.innerHeight; });
+    var obs = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('revelado'); obs.unobserve(e.target); } }); }, { rootMargin: '0px 0px -40px 0px' });
+    alvo.forEach(function(c){ c.classList.add('revelar'); obs.observe(c); });
+  }
+})();
