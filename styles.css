@@ -789,3 +789,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .prog-logo.prog-foto { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 8px rgba(30,42,56,.25); }
 .prog-mini { display: block; height: 30px; width: auto; max-width: 110px; object-fit: contain; margin-bottom: 8px; }
 .prog-mini-svg { height: 30px; width: 26px; }
+/* Logo do programa ao lado da categoria nos cartões de notícia */
+.chip-logo { display: inline-block; vertical-align: middle; height: 28px; width: auto; max-width: 90px; object-fit: contain; margin-right: 8px; }
