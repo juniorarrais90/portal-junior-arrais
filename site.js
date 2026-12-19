@@ -314,3 +314,33 @@ var ONESIGNAL_APP_ID = '6c05b9ca-6b3c-4a3b-8dd4-0a4ed7284ab0';
     alvo.forEach(function(c){ c.classList.add('revelar'); obs.observe(c); });
   }
 })();
+
+/* Logos oficiais dos programas ao lado da categoria (notícias e cartões) */
+(function () {
+  var L = {
+    "bolsa família": ["bolsa-familia", 347, 200, "Programa Bolsa Família"],
+    "inss": ["inss", 480, 148, "INSS"],
+    "bpc/loas": ["bpc", 480, 116, "BPC"],
+    "gás do povo": ["gas-do-povo", 215, 200, "Gás do Povo"],
+    "pé-de-meia": ["pe-de-meia", 480, 169, "Pé-de-Meia"],
+    "cadúnico": ["cadunico", 480, 196, "Cadastro Único"]
+  };
+  var chips = document.querySelectorAll('.chip');
+  for (var i = 0; i < chips.length; i++) {
+    var ch = chips[i], pai = ch.parentNode;
+    if (!pai || ch.closest('.prog-topo')) continue;
+    var p = L[ch.textContent.replace(/^guia\s*[·.\-]\s*/i, '').trim().toLowerCase()];
+    if (!p) continue;
+    var img = document.createElement('img');
+    img.src = '/img/logos/' + p[0] + '.png';
+    img.alt = 'Logo ' + p[3];
+    img.width = p[1]; img.height = p[2];
+    img.decoding = 'async'; img.loading = 'lazy';
+    if (ch.closest('.artigo') && !ch.closest('.card') && pai.tagName === 'DIV') {
+      pai.classList.add('prog-topo'); img.className = 'prog-logo';
+    } else if (ch.closest('.card-corpo')) {
+      img.className = 'chip-logo';
+    } else { continue; }
+    pai.insertBefore(img, ch);
+  }
+})();
