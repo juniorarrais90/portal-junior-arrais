@@ -782,3 +782,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .revelar { opacity: 1; transform: none; }
   .card-thumb.carregando-img::after { animation: none; }
 }
+
+/* Logos oficiais nas páginas dos programas */
+.prog-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.prog-logo { height: 54px; width: auto; max-width: 200px; object-fit: contain; display: block; }
+.prog-logo.prog-foto { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 8px rgba(30,42,56,.25); }
+.prog-mini { display: block; height: 30px; width: auto; max-width: 110px; object-fit: contain; margin-bottom: 8px; }
+.prog-mini-svg { height: 30px; width: 26px; }
