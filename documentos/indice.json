@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "declaracao-de-ausencia-de-renda",
+    "nome": "Declaração de ausência de renda",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-ausencia-de-renda/",
+    "resumo": "Modelo gratuito de declaração de ausência de renda para preencher online e baixar em PDF ou Word. Sem cadastro e sem envio de dados.",
+    "finalidade": "Registra por escrito que a pessoa não tem nenhuma renda no momento. Costuma ser pedida em cadastros sociais e em pedidos de benefício quando não há contracheque, CTPS ou outro comprovante de renda."
+  },
+  {
+    "slug": "declaracao-de-residencia",
+    "nome": "Declaração de residência",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-residencia/",
+    "resumo": "Modelo gratuito de declaração de residência para preencher online, com endereço e tempo de moradia. Baixe em PDF ou Word.",
+    "finalidade": "Registra por escrito o endereço onde a pessoa mora e há quanto tempo. Serve como apoio quando não há conta de luz ou outro comprovante em nome da pessoa."
+  },
+  {
+    "slug": "declaracao-de-residencia-em-imovel-de-terceiros",
+    "nome": "Declaração de residência em imóvel de terceiros",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-residencia-em-imovel-de-terceiros/",
+    "resumo": "Modelo gratuito para declarar que você mora em casa ou apartamento de outra pessoa, como parente ou amigo. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Explica que a moradia é em imóvel de outra pessoa, cedido de forma gratuita ou por acordo, sem contrato de aluguel."
+  },
+  {
+    "slug": "declaracao-de-composicao-familiar",
+    "nome": "Declaração de composição familiar",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-composicao-familiar/",
+    "resumo": "Modelo gratuito para declarar quem mora na sua casa, com nome, parentesco e idade. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Lista as pessoas que moram na mesma casa e compartilham despesas. Ajuda a comprovar quantas pessoas compõem a família."
+  },
+  {
+    "slug": "declaracao-de-separacao-de-fato",
+    "nome": "Declaração de separação de fato",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-separacao-de-fato/",
+    "resumo": "Modelo gratuito para declarar que você está separado(a) de fato do cônjuge, sem divórcio. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que o casal vive em casas diferentes, sem vida em comum, mesmo sem divórcio ou separação judicial. Não encerra o casamento."
+  },
+  {
+    "slug": "declaracao-de-dependencia-economica",
+    "nome": "Declaração de dependência econômica",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-dependencia-economica/",
+    "resumo": "Modelo gratuito para declarar que uma pessoa depende financeiramente de você. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra por escrito que uma pessoa depende do sustento de outra. É usada como apoio em pedidos em que a dependência precisa ser demonstrada."
+  },
+  {
+    "slug": "declaracao-de-auxilio-financeiro-de-terceiros",
+    "nome": "Declaração de auxílio financeiro recebido de terceiros",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-auxilio-financeiro-de-terceiros/",
+    "resumo": "Modelo gratuito para declarar a ajuda em dinheiro que você recebe de familiares ou amigos. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que a pessoa recebe ajuda financeira regular de outra, sem vínculo de trabalho. Pode ser usada em cadastros e pedidos em que essa ajuda precisa aparecer."
+  },
+  {
+    "slug": "declaracao-de-recebimento-de-pensao-alimenticia",
+    "nome": "Declaração de recebimento de pensão alimentícia",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-recebimento-de-pensao-alimenticia/",
+    "resumo": "Modelo gratuito para declarar que você recebe pensão alimentícia, com valor, forma e periodicidade. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra o valor e a forma de pagamento da pensão recebida. Ajuda a informar essa renda em cadastros e pedidos que a consideram."
+  },
+  {
+    "slug": "declaracao-de-nao-recebimento-de-pensao-alimenticia",
+    "nome": "Declaração de não recebimento de pensão alimentícia",
+    "categoria": "beneficios",
+    "categoriaNome": "Benefícios e cadastro",
+    "url": "/documentos/declaracao-de-nao-recebimento-de-pensao-alimenticia/",
+    "resumo": "Modelo gratuito para declarar que você não recebe pensão alimentícia, mesmo tendo direito a ela. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que a pessoa não recebe pensão alimentícia, com a explicação da situação. Útil em cadastros que perguntam sobre essa fonte de renda."
+  },
+  {
+    "slug": "declaracao-de-desemprego",
+    "nome": "Declaração de desemprego",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/declaracao-de-desemprego/",
+    "resumo": "Modelo gratuito de declaração de desemprego para preencher online: último emprego, data de saída e motivo. Baixe em PDF ou Word.",
+    "finalidade": "Registra que a pessoa está sem emprego neste momento, perdeu o último trabalho e busca nova colocação. Não é o pedido do seguro-desemprego."
+  },
+  {
+    "slug": "declaracao-de-ausencia-de-vinculo-formal-de-emprego",
+    "nome": "Declaração de ausência de vínculo formal de emprego",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/declaracao-de-ausencia-de-vinculo-formal-de-emprego/",
+    "resumo": "Modelo gratuito para declarar que você não tem carteira assinada nem contrato formal de emprego. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que a pessoa não tem vínculo de emprego formal (carteira assinada ou contrato registrado). Não diz nada sobre ter ou não renda."
+  },
+  {
+    "slug": "declaracao-de-trabalho-informal",
+    "nome": "Declaração de trabalho informal",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/declaracao-de-trabalho-informal/",
+    "resumo": "Modelo gratuito para declarar que você trabalha sem registro formal, como bicos, faxinas e vendas. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra uma atividade de trabalho sem carteira ou contrato, com a descrição do serviço e a renda média. Serve para dar transparência a uma renda que não tem comprovante formal."
+  },
+  {
+    "slug": "declaracao-de-renda-de-trabalhador-autonomo",
+    "nome": "Declaração de renda de trabalhador autônomo",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/declaracao-de-renda-de-trabalhador-autonomo/",
+    "resumo": "Modelo gratuito para declarar a renda de quem trabalha por conta própria, com ou sem CNPJ. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra a profissão, o tempo de atividade e a renda média mensal de quem trabalha por conta própria."
+  },
+  {
+    "slug": "declaracao-de-renda-variavel",
+    "nome": "Declaração de renda variável",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/declaracao-de-renda-variavel/",
+    "resumo": "Modelo gratuito para declarar renda que muda de mês para mês, como comissões, vendas e diárias. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra a renda que oscila e mostra a média dos últimos meses, em vez de um valor fixo."
+  },
+  {
+    "slug": "declaracao-de-atividade-do-lar",
+    "nome": "Declaração de atividade do lar",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/declaracao-de-atividade-do-lar/",
+    "resumo": "Modelo gratuito para declarar que você se dedica às tarefas da casa e aos cuidados da família, sem renda. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que a pessoa se dedica às tarefas domésticas e aos cuidados da família, sem remuneração. Explica por que ela não tem renda própria."
+  },
+  {
+    "slug": "declaracao-de-primeiro-emprego",
+    "nome": "Declaração de primeiro emprego",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/declaracao-de-primeiro-emprego/",
+    "resumo": "Modelo gratuito para declarar que você nunca teve um emprego com carteira assinada. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que a pessoa está entrando pela primeira vez no mercado de trabalho formal, ou que nunca teve vínculo formal."
+  },
+  {
+    "slug": "carta-de-pedido-de-demissao",
+    "nome": "Carta de pedido de demissão",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/carta-de-pedido-de-demissao/",
+    "resumo": "Modelo gratuito de carta para pedir demissão do emprego, com cargo, empresa e último dia. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Comunica por escrito à empresa que você quer encerrar o contrato de trabalho, com a data do último dia."
+  },
+  {
+    "slug": "recibo-simples-de-pagamento",
+    "nome": "Recibo simples de pagamento",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/recibo-simples-de-pagamento/",
+    "resumo": "Modelo gratuito de recibo simples de pagamento, com valor, motivo e forma de pagamento. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que uma pessoa recebeu um valor de outra, com a finalidade do pagamento. É um comprovante simples entre duas pessoas."
+  },
+  {
+    "slug": "recibo-de-prestacao-de-servicos",
+    "nome": "Recibo de prestação de serviços",
+    "categoria": "trabalho",
+    "categoriaNome": "Trabalho e renda",
+    "url": "/documentos/recibo-de-prestacao-de-servicos/",
+    "resumo": "Modelo gratuito de recibo de prestação de serviços, com descrição do trabalho, valor e prazo. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que um serviço foi prestado por uma pessoa a outra, com a descrição, o valor e a forma de pagamento. Não cria vínculo de emprego."
+  },
+  {
+    "slug": "declaracao-de-ausencia-de-renda-para-prouni",
+    "nome": "Declaração de ausência de renda para ProUni",
+    "categoria": "educacao",
+    "categoriaNome": "Educação",
+    "url": "/documentos/declaracao-de-ausencia-de-renda-para-prouni/",
+    "resumo": "Modelo gratuito para declarar ausência de renda no pedido de bolsa do ProUni. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Apoio escrito para explicar, na inscrição do ProUni, que a pessoa e a família não têm renda de nenhum tipo."
+  },
+  {
+    "slug": "declaracao-de-renda-informal-para-prouni-e-fies",
+    "nome": "Declaração de renda informal para ProUni e Fies",
+    "categoria": "educacao",
+    "categoriaNome": "Educação",
+    "url": "/documentos/declaracao-de-renda-informal-para-prouni-e-fies/",
+    "resumo": "Modelo gratuito para declarar renda informal (bicos, vendas, ajudas) na inscrição do ProUni ou do Fies. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra a renda que não tem comprovante formal, como bicos e vendas, para a inscrição em ProUni ou Fies."
+  },
+  {
+    "slug": "declaracao-de-composicao-familiar-para-cotas",
+    "nome": "Declaração de composição familiar para cotas",
+    "categoria": "educacao",
+    "categoriaNome": "Educação",
+    "url": "/documentos/declaracao-de-composicao-familiar-para-cotas/",
+    "resumo": "Modelo gratuito para declarar a composição da família na inscrição em cotas de vagas de ensino. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra quem compõe a família e como ela é formada, para a inscrição em reserva de vagas (cotas) em instituições de ensino."
+  },
+  {
+    "slug": "declaracao-de-dependencia-financeira-do-estudante",
+    "nome": "Declaração de dependência financeira do estudante",
+    "categoria": "educacao",
+    "categoriaNome": "Educação",
+    "url": "/documentos/declaracao-de-dependencia-financeira-do-estudante/",
+    "resumo": "Modelo gratuito para declarar que o estudante depende financeiramente de um responsável. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que o estudante depende do sustento de um responsável, para pedidos de bolsa, financiamento ou matrícula."
+  },
+  {
+    "slug": "declaracao-de-auxilio-financeiro-de-terceiros-para-estudantes",
+    "nome": "Declaração de auxílio financeiro de terceiros para estudantes",
+    "categoria": "educacao",
+    "categoriaNome": "Educação",
+    "url": "/documentos/declaracao-de-auxilio-financeiro-de-terceiros-para-estudantes/",
+    "resumo": "Modelo gratuito para estudantes declararem a ajuda financeira que recebem de familiares ou amigos para estudar. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra a ajuda financeira que o estudante recebe de outra pessoa para custear os estudos, como mensalidade, material ou transporte."
+  },
+  {
+    "slug": "declaracao-de-hipossuficiencia-economica",
+    "nome": "Declaração de hipossuficiência econômica",
+    "categoria": "direitos",
+    "categoriaNome": "Direitos e família",
+    "url": "/documentos/declaracao-de-hipossuficiencia-economica/",
+    "resumo": "Modelo gratuito para declarar que você não tem condições de pagar custas e despesas da Justiça sem prejuízo do sustento. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Declara a insuficiência de recursos para pedir a gratuidade da justiça, conforme o Código de Processo Civil. A declaração de pessoa natural é presumida verdadeira, mas pode ser contestada."
+  },
+  {
+    "slug": "declaracao-de-uniao-estavel",
+    "nome": "Declaração de união estável",
+    "categoria": "direitos",
+    "categoriaNome": "Direitos e família",
+    "url": "/documentos/declaracao-de-uniao-estavel/",
+    "resumo": "Modelo gratuito para declarar que você convive em união estável. Preencha online e baixe em PDF ou Word. Para validade plena, leia as orientações antes de usar.",
+    "finalidade": "Registra por escrito a convivência pública, contínua e duradoura, com o objetivo de constituir família. A união estável é reconhecida pela lei, mas a prova depende do caso."
+  },
+  {
+    "slug": "declaracao-de-estado-civil",
+    "nome": "Declaração de estado civil",
+    "categoria": "direitos",
+    "categoriaNome": "Direitos e família",
+    "url": "/documentos/declaracao-de-estado-civil/",
+    "resumo": "Modelo gratuito para declarar seu estado civil atual: solteiro, casado, divorciado, viúvo ou outro. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra por escrito o estado civil atual da pessoa. Não substitui a certidão emitida pelo cartório, que é o documento de prova do estado civil."
+  },
+  {
+    "slug": "declaracao-de-coabitacao",
+    "nome": "Declaração de coabitação",
+    "categoria": "direitos",
+    "categoriaNome": "Direitos e família",
+    "url": "/documentos/declaracao-de-coabitacao/",
+    "resumo": "Modelo gratuito para declarar que você mora na mesma casa com outras pessoas. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Registra que duas ou mais pessoas moram juntas no mesmo endereço, sem definir o tipo de relação entre elas."
+  },
+  {
+    "slug": "autorizacao-simples",
+    "nome": "Autorização simples",
+    "categoria": "direitos",
+    "categoriaNome": "Direitos e família",
+    "url": "/documentos/autorizacao-simples/",
+    "resumo": "Modelo gratuito de autorização simples para outra pessoa agir em um assunto específico, como retirar um documento. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Permite que uma pessoa autorize outra a fazer uma coisa específica em seu nome, sem poderes amplos. Para atos mais complexos, use a procuração."
+  },
+  {
+    "slug": "procuracao-particular-simples",
+    "nome": "Procuração particular simples",
+    "categoria": "direitos",
+    "categoriaNome": "Direitos e família",
+    "url": "/documentos/procuracao-particular-simples/",
+    "resumo": "Modelo gratuito de procuração particular simples, com poderes delimitados e validade. Preencha online e baixe em PDF ou Word.",
+    "finalidade": "Dá a outra pessoa poderes específicos para agir em seu nome, em atos delimitados. É um instrumento particular, feito sem cartório."
+  }
+]

@@ -7,7 +7,7 @@ const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 
 async function iniciarVideos() {
   try {
-    const resp = await fetch('data/videos.json');
+    const resp = await fetch('/data/videos.json');
     if (!resp.ok) return;
     const dados = await resp.json();
 
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', iniciarVideos);
   bar.className = 'cookie-bar';
   bar.innerHTML = '<p>Usamos cookies para medir quantas pessoas visitam o portal e melhorar o conteúdo. ' +
     'Você decide: nada é medido enquanto não autorizar. Veja a nossa ' +
-    '<a href="' + prefixo + 'politica-de-privacidade.html">Política de Privacidade</a>.</p>' +
+    '<a href="/politica-de-privacidade.html">Política de Privacidade</a>.</p>' +
     '<div class="cookie-botoes">' +
     '<button type="button" class="cookie-recusar">Agora não</button>' +
     '<button type="button" class="cookie-aceitar">Aceitar</button>' +
@@ -343,4 +343,42 @@ var ONESIGNAL_APP_ID = '6c05b9ca-6b3c-4a3b-8dd4-0a4ed7284ab0';
     } else { continue; }
     pai.insertBefore(img, ch);
   }
+})();
+
+/* ===== Documentos gratuitos na busca do portal (noticias.html?q=) ===== */
+(function(){
+  if (!/noticias\.html/.test(location.pathname)) return;
+  var q = (new URLSearchParams(location.search).get('q') || '').trim();
+  if (!q) return;
+  fetch('/documentos/indice.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(lista){
+    var norm = function(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var termos = norm(q).split(/\s+/).filter(Boolean);
+    var achados = lista.filter(function(d){
+      var txt = norm(d.nome + ' ' + d.resumo + ' ' + d.finalidade);
+      return termos.every(function(x){ return txt.indexOf(x) > -1; });
+    });
+    if (!achados.length) return;
+    var caixa = document.createElement('section');
+    caixa.setAttribute('aria-label', 'Documentos gratuitos relacionados à busca');
+    caixa.style.cssText = 'max-width:1200px;margin:24px auto 8px;padding:0 20px';
+    var h = document.createElement('h2');
+    h.style.cssText = 'font-size:1.2rem;font-weight:800;margin-bottom:10px';
+    h.textContent = 'Documentos gratuitos para "' + q + '"';
+    caixa.appendChild(h);
+    var ul = document.createElement('ul');
+    ul.style.cssText = 'list-style:none;padding:0;display:grid;gap:8px';
+    achados.slice(0, 6).forEach(function(d){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = d.url; a.textContent = d.nome;
+      a.style.cssText = 'color:#2c89e7;font-weight:700';
+      var s = document.createElement('span');
+      s.textContent = ' · ' + d.categoriaNome;
+      s.style.color = '#64748b';
+      li.appendChild(a); li.appendChild(s); ul.appendChild(li);
+    });
+    caixa.appendChild(ul);
+    var main = document.querySelector('main');
+    if (main) main.insertBefore(caixa, main.firstChild); else document.body.appendChild(caixa);
+  }).catch(function(){});
 })();
