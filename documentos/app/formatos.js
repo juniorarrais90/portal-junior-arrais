@@ -239,10 +239,10 @@
       else if (b.t === 'rod') corpo += paragrafo(b.x, { sz: 16, cor: '666666', antes: 360, linha: 260 });
       else if (b.t === 'assin') {
         corpo += paragrafo('', { antes: 720, linha: 276 });
-        corpo += paragrafo('________________________________________________', { linha: 276 });
-        if (b.rotulo) corpo += paragrafo(b.rotulo, { negrito: true, linha: 276 });
-        if (b.nome) corpo += paragrafo(b.nome, { linha: 276 });
-        if (b.doc) corpo += paragrafo(b.doc, { linha: 276, depois: 240 });
+        corpo += paragrafo('________________________________________________', { jc: 'center', linha: 276 });
+        if (b.rotulo) corpo += paragrafo(b.rotulo, { jc: 'center', negrito: true, linha: 276 });
+        if (b.nome) corpo += paragrafo(b.nome, { jc: 'center', linha: 276 });
+        if (b.doc) corpo += paragrafo(b.doc, { jc: 'center', linha: 276, depois: 240 });
       } else {
         corpo += paragrafo(b.x, { jc: 'both', depois: 160, linha: 336 });
       }
