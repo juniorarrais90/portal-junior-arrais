@@ -106,7 +106,7 @@
     nova();
     blocos.forEach(function (b) {
       if (b.t === 'assin') {
-        var linhasAssin = [b.rotulo || 'Assinatura do declarante'];
+        var linhasAssin = b.rotulo ? [b.rotulo] : [];
         if (b.nome) linhasAssin.push(b.nome);
         if (b.doc) linhasAssin.push(b.doc);
         var altura = 60 + linhasAssin.length * 15 + 10;
@@ -240,7 +240,7 @@
       else if (b.t === 'assin') {
         corpo += paragrafo('', { antes: 720, linha: 276 });
         corpo += paragrafo('________________________________________________', { linha: 276 });
-        corpo += paragrafo(b.rotulo || 'Assinatura do declarante', { negrito: true, linha: 276 });
+        if (b.rotulo) corpo += paragrafo(b.rotulo, { negrito: true, linha: 276 });
         if (b.nome) corpo += paragrafo(b.nome, { linha: 276 });
         if (b.doc) corpo += paragrafo(b.doc, { linha: 276, depois: 240 });
       } else {
@@ -383,8 +383,7 @@
     blocos.forEach(function (b) {
       if (b.t === 'assin') {
         partes.push('\n\n______________________________________________');
-        partes.push((b.rotulo || 'Assinatura do declarante') +
-          (b.nome ? '\n' + b.nome : '') + (b.doc ? '\n' + b.doc : ''));
+        partes.push([b.rotulo, b.nome, b.doc].filter(Boolean).join('\n'));
       } else if (b.t === 'rod') {
         partes.push('\n' + b.x);
       } else if (b.t === 'titulo') {

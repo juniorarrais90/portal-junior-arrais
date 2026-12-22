@@ -143,7 +143,7 @@
     assinantes.forEach(function (a) {
       blocos.push({
         t: 'assin',
-        rotulo: a.rotulo,
+        rotulo: assinantes.length > 1 ? a.rotulo : '',
         nome: a.nome ? h.c(a.nome) : '',
         doc: a.doc ? h.c(a.doc) : ''
       });
@@ -158,7 +158,7 @@
       if (b.t === 'rod') return '<p class="fo-rod">' + esc(b.x) + '</p>';
       if (b.t === 'assin') {
         return '<div class="fo-assin"><div class="fo-linha"></div>' +
-          '<p><strong>' + esc(b.rotulo) + '</strong></p>' +
+          (b.rotulo ? '<p><strong>' + esc(b.rotulo) + '</strong></p>' : '') +
           (b.nome ? '<p>' + esc(b.nome) + '</p>' : '') +
           (b.doc ? '<p>' + esc(b.doc) + '</p>' : '') + '</div>';
       }
