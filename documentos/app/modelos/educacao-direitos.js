@@ -13,7 +13,6 @@
   var CPC98 = { nome: 'Código de Processo Civil, arts. 98 e 99 §3º', url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm' };
   var CC = { nome: 'Código Civil (Lei nº 10.406/2002)', url: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' };
   var LRP = { nome: 'Lei nº 13.726/2018 (reconhecimento de firma e autenticação)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13726.htm' };
-  var FIM = 'Modelo gratuito de texto. Não é certidão nem documento oficial. Não substitui o formulário, o edital nem a comprovação exigida pela instituição.';
 
   // ---------- EDUCAÇÃO ----------
   R.push({
@@ -52,7 +51,6 @@
         'Moram comigo: ' + h.c('quem_mora') + '.',
         'Nossa família se mantém da seguinte forma: ' + h.c('como_mantem') + '.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar com o edital vigente do ProUni a exigência de declaração de renda familiar e a regra de renda per capita. Não foi possível confirmar regras do edital nesta conferência.' }
@@ -93,7 +91,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, para fins de inscrição no processo seletivo de ' + 'bolsa de estudo ou financiamento (ProUni ou Fies), que ' + h.c('quem_trabalha') + ' tem renda informal, proveniente de: ' + h.c('atividade') + '.',
         'A renda média mensal aproximada é de ' + h.moeda('media') + ', podendo variar.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar a regra de renda do ProUni (Lei 11.096/2005) e do Fies (Lei 10.260/2001) no edital vigente. O texto não promete aceitação.' }
@@ -133,7 +130,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que a minha família é composta pelas seguintes pessoas, que moram na mesma residência: ' + h.c('membros') + '.',
         h.opc('renda_familiar', function (x) { return 'A renda familiar total declarada é de ' + x + ' por mês.'; }),
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar o uso da Lei 12.711/2012 e a remissão ao edital, em vez de definição própria de família.' }
@@ -175,7 +171,6 @@
         'Eu, ' + h.c('responsavel') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que sou responsável financeiro por ' + h.c('estudante') + ', matriculado(a) em ' + h.c('instituicao') + ', e que ele(a) depende de mim economicamente.',
         'Custeio: ' + h.c('despesas') + '.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     assinantes: [{ rotulo: 'Assinatura do responsável financeiro', nome: 'nome', doc: 'cpf' }],
@@ -216,7 +211,6 @@
       return [
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que recebo de ' + h.c('quem_ajuda') + ' ajuda financeira no valor médio de ' + h.moeda('valor') + ', com frequência ' + h.c('frequencia').toLowerCase() + ', destinada a ' + h.c('finalidade').toLowerCase() + ' dos meus estudos.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o modelo não trata a ajuda como renda nem como isenção. Confirmar a referência a editais do MEC.' }
@@ -257,7 +251,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, para os efeitos do artigo 98 do Código de Processo Civil, que não tenho condições de arcar com as custas e as despesas do processo sem prejuízo do meu sustento e da minha família.',
         'Minha renda familiar mensal é de ' + h.moeda('renda_familiar') + '. Sobre a minha situação: ' + h.c('situacao') + '.',
         'A declaração é feita sob as penas da lei, e as informações são verdadeiras.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar o texto do art. 98 CPC (caput verificado; demais parágrafos não). Confirmar se o modelo deve citar o art. 99 §3º (verificado: presunção de veracidade para pessoa natural). Confirmar se o campo de renda deve existir.' }
@@ -298,7 +291,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que convivo em união estável com ' + h.c('companheiro') + ', de forma pública, contínua e duradoura, com o objetivo de constituir família, desde ' + h.c('inicio') + '.',
         'Residimos juntos no endereço: ' + h.c('endereco') + '.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     assinantes: [
@@ -342,7 +334,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que sou ' + h.c('estado').toLowerCase() + '.',
         h.opc('conjuge', function (x) { return 'Meu(minha) cônjuge ou companheiro(a) é ' + x + '.'; }),
         'Esta declaração não substitui a certidão emitida pelo cartório de registro civil. As informações são verdadeiras.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o modelo não simula certidão. Confirmar a orientação sobre separação de fato e judicial.' }
@@ -381,7 +372,6 @@
       return [
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que resido no endereço ' + h.c('endereco') + ', juntamente com as seguintes pessoas: ' + h.c('moradores') + '.',
         'Declaro que moramos juntos desde ' + h.c('desde') + ', e que as informações são verdadeiras.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que a coabitação é tratada apenas como fato de moradia, sem efeito sobre união estável.' }

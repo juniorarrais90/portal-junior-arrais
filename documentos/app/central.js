@@ -148,7 +148,6 @@
         doc: a.doc ? h.c(a.doc) : ''
       });
     });
-    blocos.push({ t: 'rod', x: 'Modelo gratuito de texto do Portal Júnior Arrais. Não é certidão nem documento oficial. Confira o texto antes de usar.' });
     return blocos;
   }
 
@@ -160,8 +159,8 @@
       if (b.t === 'assin') {
         return '<div class="fo-assin"><div class="fo-linha"></div>' +
           '<p><strong>' + esc(b.rotulo) + '</strong></p>' +
-          (b.nome ? '<p>Nome: ' + esc(b.nome) + '</p>' : '') +
-          (b.doc ? '<p>CPF: ' + esc(b.doc) + '</p>' : '') + '</div>';
+          (b.nome ? '<p>' + esc(b.nome) + '</p>' : '') +
+          (b.doc ? '<p>' + esc(b.doc) + '</p>' : '') + '</div>';
       }
       return '<p class="fo-p">' + esc(b.x).replace(/\n/g, '<br>') + '</p>';
     }).join('');

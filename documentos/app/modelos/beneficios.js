@@ -11,7 +11,6 @@
   var BF = { nome: 'Lei nº 14.601/2023 (Programa Bolsa Família)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14601.htm' };
   var CC = { nome: 'Código Civil (Lei nº 10.406/2002)', url: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' };
   var CADUNICO = { nome: 'Cadastro Único para Programas Sociais (Ministério do Desenvolvimento e Assistência Social)', url: 'https://www.gov.br/mds/pt-br' };
-  var FIM = 'Modelo gratuito de texto. Não é certidão nem documento oficial. Antes de usar, confira se o órgão ou a instituição aceita esta declaração.';
 
   R.push({
     slug: 'declaracao-de-ausencia-de-renda',
@@ -49,7 +48,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que não possuo nenhuma renda de qualquer natureza, seja salário, trabalho informal, benefício, pensão, aluguel ou ajuda regular de terceiros.',
         'Declaro que estou sem renda desde ' + h.c('desde') + ' e que me mantenho da seguinte forma: ' + h.c('como_vive') + '.',
         'Declaro, ainda, que as informações acima são verdadeiras e que assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar a redação de "ausência de renda de qualquer natureza" e a distinção com desemprego. Confirmar o uso da Lei 7.115/1983 e a menção às penas do art. 299 do CP.' }
@@ -88,7 +86,6 @@
       return [
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que resido no endereço: ' + h.c('endereco') + '.',
         'Declaro que moro neste endereço há ' + h.c('tempo') + ' e que as informações são verdadeiras.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar a menção à aceitação parcial pelos órgãos, sem prometer aceitação geral.' }
@@ -130,7 +127,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que resido no imóvel localizado em ' + h.c('endereco') + ', de propriedade de ' + h.c('proprietario') + '.',
         'Declaro que moro no imóvel há ' + h.c('tempo') + ', na condição de: ' + h.c('relacao').toLowerCase() + '.',
         'Declaro, ainda, que as informações são verdadeiras e que assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o modelo não trata cessão gratuita como locação e que a opção "Alugado de terceiro" orienta para contrato.' }
@@ -170,7 +166,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que na residência ' + h.opc('endereco', function (x) { return 'situada em ' + x; }) + ' moram as seguintes pessoas, que compõem a minha família e dividem as despesas da casa:',
         h.c('membros'),
         'As informações acima são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que a definição de família e o termo "núcleo familiar" seguem a Lei 14.601/2023 e não geram conflito com o Cadastro Único.' }
@@ -210,7 +205,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que estou separado(a) de fato de ' + h.c('conjuge') + ' desde ' + h.c('desde') + '.',
         'Declaro que, desde essa data, nós não vivemos sob o mesmo teto nem mantemos vida em comum, cada um com sua própria residência e suas próprias despesas.',
         'Esta declaração não equivale a divórcio nem a separação judicial, e as informações são verdadeiras.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar a redação conforme o art. 1.723 §1º do CC: separação de fato não é divórcio. Revisar se o modelo deve sugerir o cartório ou a Justiça para formalizar.' }
@@ -251,7 +245,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que ' + h.c('dependente') + ', ' + h.c('parentesco') + ', depende economicamente de mim.',
         'Declaro que custeio as despesas dela, como: ' + h.c('despesas') + '.',
         'As informações acima são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o modelo não promete prova de dependência para INSS ou IR, que exigem documentos próprios.' }
@@ -294,7 +287,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que recebo de ' + h.c('quem_ajuda') + ', ' + h.c('parentesco') + ', ajuda financeira no valor médio de ' + h.moeda('valor') + ', com frequência ' + h.c('frequencia').toLowerCase() + ', desde ' + h.c('desde') + '.',
         'Declaro que a ajuda serve para o meu sustento e não constitui salário nem vínculo de trabalho.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar a neutralidade sobre contar ou não como renda. Revisar a expressão "não constitui salário".' }
@@ -337,7 +329,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que recebo pensão alimentícia de ' + h.c('alimentante') + ', no valor de ' + h.moeda('valor') + ', paga de forma ' + h.c('frequencia').toLowerCase() + ', por meio de ' + h.c('forma').toLowerCase() + '.',
         'A pensão é destinada a: ' + h.c('beneficiarios') + '.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar os fundamentos dos arts. 1.694 e seguintes do CC e a menção a acordo ou decisão judicial.' }
@@ -377,7 +368,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que não recebo pensão alimentícia desde ' + h.c('desde') + '.',
         'Sobre a situação: ' + h.c('situacao') + '.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o texto não sugere renúncia ao direito de cobrar pensão.' }

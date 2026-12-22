@@ -11,7 +11,6 @@
   var CC = { nome: 'Código Civil (Lei nº 10.406/2002), arts. 319 e 593 e seguintes', url: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' };
   var CTPS = { nome: 'Carteira de Trabalho Digital (Ministério do Trabalho e Emprego)', url: 'https://www.gov.br/trabalho-e-emprego/pt-br' };
   var CADUNICO = { nome: 'Cadastro Único para Programas Sociais (Ministério do Desenvolvimento e Assistência Social)', url: 'https://www.gov.br/mds/pt-br' };
-  var FIM = 'Modelo gratuito de texto. Não é certidão nem documento oficial. Não substitui a carteira de trabalho, o contrato, o termo de rescisão nem o seguro-desemprego.';
 
   R.push({
     slug: 'declaracao-de-desemprego',
@@ -50,7 +49,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que estou desempregado(a) desde ' + h.c('data_saida') + ', quando deixei de exercer o cargo em ' + h.c('ultimo_emprego') + ', por ' + h.c('motivo').toLowerCase() + '.',
         'Declaro que, desde então, não tenho vínculo de emprego ativo e que procuro nova colocação no mercado de trabalho.',
         'Declaro, ainda, que não exerço atividade remunerada no momento, salvo se informado em outro documento.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o texto distingue desemprego de ausência de emprego formal e de ausência de renda. Confirmar a frase sobre atividade remunerada e a relação com o seguro-desemprego (Lei 7.998/1990, não verificada).' }
@@ -88,7 +86,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que não possuo vínculo formal de emprego, ou seja, não tenho carteira de trabalho assinada nem contrato de trabalho registrado.',
         'Declaro que, no momento, minha atividade é: ' + h.c('atividade') + '.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar a distinção de "vínculo formal" e "atividade remunerada". Não tratar como renda zero.' }
@@ -129,7 +126,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que exerço atividade de trabalho informal, sem registro formal, desde ' + h.c('desde') + ', consistente em: ' + h.c('atividade') + '.',
         h.opc('renda_media', function (x) { return 'Declaro que a minha renda média mensal aproximada com essa atividade é de ' + x + ', podendo variar conforme os serviços prestados.'; }),
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o texto não afirma regularidade tributária nem previdenciária da atividade.' }
@@ -172,7 +168,6 @@
         h.opc('cnpj', function (x) { return 'Possuo inscrição de CNPJ nº ' + x + '.'; }),
         'Declaro que minha renda média mensal, obtida com essa atividade, é de ' + h.moeda('renda') + ', podendo variar conforme os serviços prestados.',
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar a neutralidade quanto a contribuição previdenciária e regularização de MEI.' }
@@ -213,7 +208,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que tenho renda variável, proveniente de: ' + h.c('atividade') + '.',
         'Nos últimos três meses, os valores recebidos foram: ' + h.c('valores') + '.',
         'Declaro que a média mensal aproximada é de ' + h.moeda('media') + ', e que as informações são verdadeiras.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar o exemplo de cálculo da média na FAQ e a diferença entre renda formal e informal.' }
@@ -252,7 +246,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que me dedico às atividades do lar e aos cuidados da família desde ' + h.c('desde') + ', sem receber remuneração por essas atividades.',
         h.opc('cuidados', function (x) { return 'Cuido de: ' + x + '.'; }),
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o modelo não equipara atividade do lar a vínculo de emprego nem a ausência de renda.' }
@@ -290,7 +283,6 @@
         'Eu, ' + h.c('nome') + ', inscrito(a) no CPF nº ' + h.c('cpf') + ', declaro, sob as penas da lei, que esta é a minha primeira experiência de trabalho com vínculo formal: nunca tive carteira de trabalho assinada nem contrato de emprego registrado.',
         h.opc('atividade_atual', function (x) { return 'Atualmente, minha atividade é: ' + x + '.'; }),
         'As informações são verdadeiras, e assumo a responsabilidade por elas.',
-        FIM
       ];
     },
     revisao: { status: 'pendente', ultimaRevisao: REVISAO_DATA, pontos: 'Confirmar que o modelo não sugere programa de primeiro emprego específico nem regras de contratação.' }
