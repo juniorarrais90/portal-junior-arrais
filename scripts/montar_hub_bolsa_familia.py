@@ -304,6 +304,64 @@ def texto_calendario(ano):
             'nos últimos dez dias úteis, por isso o começo muda de mês para mês, e dezembro é adiantado por causa das festas.</p>')
 
 
+def atual_chave(folhas, hoje):
+    for k, f in folhas.items():
+        if max(f["datas"]) >= hoje:
+            return k
+    return next(iter(folhas), None)
+
+
+def painel_mes(k, folha, ativo):
+    grupos = {}
+    for i, (dia, of) in enumerate(zip(folha["datas"], folha["oficial"])):
+        grupos.setdefault((dia, of), []).append(FINAIS[i])
+    linhas = []
+    for (dia, of), fins in sorted(grupos.items()):
+        troca = ""
+        if of != dia:
+            troca = (f'<br><span class="bf-troca">Previsto pelo MDS: {WD[of.weekday()]}, {of.day:02d}/{of.month:02d}. '
+                     f'O dinheiro já fica disponível antes.</span>')
+        linhas.append(f'<tr><th scope="row">{lista_finais(fins)}</th>'
+                      f'<td><strong>{WD[dia.weekday()].capitalize()}, {dia.day} de {MESES[folha["mes"] - 1]}</strong>{troca}</td></tr>')
+    return (f'<div class="bf-aba-painel" id="aba-{k}" role="tabpanel"{"" if ativo else " hidden"}>'
+            f'<div class="bf-tabela-wrap"><table class="bf-tabela"><thead><tr><th>Final do NIS</th>'
+            f'<th>Dia em que o dinheiro fica disponível</th></tr></thead><tbody>{"".join(linhas)}</tbody></table></div>'
+            f'</div>')
+
+
+def abas_meses(folhas, atual_k):
+    ks = list(folhas.keys())
+    btns = "".join(
+        f'<button type="button" role="tab" class="bf-aba-btn{" bf-on" if k == atual_k else ""}" '
+        f'aria-selected="{"true" if k == atual_k else "false"}" aria-controls="aba-{k}" data-k="{k}">'
+        f'{MESES[f["mes"] - 1].capitalize()}</button>'
+        for k, f in folhas.items() for _ in [0])
+    paineis = "".join(painel_mes(k, f, k == atual_k) for k, f in folhas.items())
+    return (f'<h2 id="calendario-meses">Calendário mês a mês de 2027</h2>\n'
+            f'<p>Escolha o mês para ver o dia em que o dinheiro fica disponível para cada final do NIS.</p>\n'
+            f'<div class="bf-abas" role="tablist" aria-label="Meses de 2027">{btns}</div>\n{paineis}')
+
+
+ABAS_JS = """<script>
+(function () {
+  var botoes = document.querySelectorAll(".bf-aba-btn");
+  botoes.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-k");
+      botoes.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("bf-on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".bf-aba-painel").forEach(function (p) {
+        p.hidden = p.id !== "aba-" + k;
+      });
+    });
+  });
+})();
+</script>"""
+
+
 def tabela_ano(ano, folhas):
     cab = "".join(f"<th>{f}</th>" for f in FINAIS)
     linhas = []
@@ -318,9 +376,10 @@ def tabela_ano(ano, folhas):
 
 
 def dados_js(folhas, dados):
-    js = {"folhas": {}, "unificado": {}}
+    js = {"folhas": {}, "oficial": {}, "unificado": {}}
     for k, f in folhas.items():
         js["folhas"][k] = [x.isoformat() for x in f["datas"]]
+        js["oficial"][k] = [x.isoformat() for x in f["oficial"]]
     for k, u in dados["unificado"].items():
         js["unificado"][k] = {"total": u["total"], "data": u["data"]}
     return json.dumps(js, ensure_ascii=False, separators=(",", ":"))
@@ -330,20 +389,25 @@ CSS = """
   <style>
   .bf-trilha { font-size: .85rem; color: var(--text-muted); margin-bottom: 14px; }
   .bf-trilha a { color: var(--text-muted); }
-  .bf-proximo { margin: 4px 0 26px; padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #1e5fb0, #2c89e7 60%, #2bb5e8); color: #fff; box-shadow: 0 8px 26px rgba(44, 137, 231, .25); }
+  .bf-proximo { margin: 4px 0 26px; padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #0b3b8f, #1565c0 60%, #1e88e5); color: #fff; box-shadow: 0 8px 26px rgba(44, 137, 231, .25); }
   .bf-proximo-rotulo { display: block; font-size: .78rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; opacity: .9; }
-  .bf-proximo-data { display: block; font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 800; line-height: 1.15; margin: 4px 0 2px; }
+  .bf-proximo-data { display: block; font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 800; line-height: 1.15; margin: 4px 0 2px; color: #ffd60a; }
   .bf-proximo-quem { display: block; font-size: 1rem; opacity: .95; }
   .bf-seletor { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .3); }
   .bf-seletor-rotulo { display: block; font-weight: 700; margin-bottom: 10px; }
   .bf-botoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
   .bf-botoes button { height: 48px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .18); color: #fff; font: inherit; font-size: 1.25rem; font-weight: 800; cursor: pointer; }
   .bf-botoes button:hover { background: rgba(255, 255, 255, .3); }
-  .bf-botoes button[aria-pressed="true"] { background: #fff; color: #1e5fb0; }
+  .bf-botoes button[aria-pressed="true"] { background: #ffd60a; color: #0b3b8f; }
   .bf-botoes button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .bf-resposta, .cu-pc { margin-top: 14px; min-height: 1.5em; font-size: 1.05rem; font-weight: 600; background: #e23b3b; color: #fff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(226, 59, 59, .35); }
+  .bf-resposta, .cu-pc { margin-top: 14px; min-height: 1.5em; font-size: 1.05rem; font-weight: 600; background: #ffd60a; color: #0b3b8f; border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(226, 59, 59, .35); }
   .bf-resposta strong { font-weight: 800; }
   .bf-pisca { animation: bf-pisca .45s ease-out; }
+  .bf-abas { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+  .bf-aba-btn { border: 0; border-radius: 999px; padding: 9px 14px; background: #e6f0fb; color: #0b3b8f; font: inherit; font-weight: 700; cursor: pointer; }
+  .bf-aba-btn.bf-on { background: #0a7d3b; color: #fff; }
+  .bf-aba-btn:focus-visible { outline: 3px solid #ffd60a; outline-offset: 2px; }
+  .bf-troca { color: #8a1f0f; font-weight: 700; font-size: .9rem; }
   @keyframes bf-pisca { 0% { transform: scale(.96); box-shadow: 0 0 0 6px rgba(255, 255, 255, .55); } 100% { transform: scale(1); } }
   @media (prefers-reduced-motion: reduce) { .bf-pisca { animation: none; } }
   .bf-resposta:empty { display: none; }
@@ -475,6 +539,16 @@ JS = r"""
     botoes.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-final") === String(f) ? "true" : "false"); });
     if (!atual) { resp.textContent = "O calendário do próximo ano ainda não foi divulgado."; return; }
     var idx = FINAIS.indexOf(+f);
+    var prox = BF.folhas[atual][idx], chave = atual;
+    if (prox < h && seguinte) { prox = BF.folhas[seguinte][idx]; chave = seguinte; }
+    if (prox >= h) {
+      var q = quando(prox, h);
+      elData.textContent = q.charAt(0).toUpperCase() + q.slice(1) + (q === "hoje" || q === "amanhã" ? " (" + longa(prox) + ")" : "");
+      var of = BF.oficial && BF.oficial[chave] ? BF.oficial[chave][idx] : prox;
+      var nota = "Recebe: NIS final " + f + ".";
+      if (of !== prox) nota += " O MDS previa " + DIAS[dt(of).getDay()] + ", " + longa(of) + ", mas o dinheiro já fica disponível antes.";
+      elQuem.textContent = nota;
+    }
     var mes = MESES[+atual.slice(5, 7) - 1];
     var dia = BF.folhas[atual][idx];
     if (dia >= h) {
@@ -552,11 +626,10 @@ def montar(hoje):
         fa = folhas[k]
         nome_mes = MESES[fa["mes"] - 1]
         p, quem = proximo(fa, hoje)
-        titulo = f"Bolsa Família 2026: calendário de {nome_mes}, valor e últimas notícias"
+        titulo = "Bolsa Família 2027: calendário de pagamento, valor e últimas notícias"
         ini, fim = min(fa["datas"]), max(fa["datas"])
-        descricao = (f"Calendário do Bolsa Família de {nome_mes} de {fa['ano']} por final do NIS "
-                     f"({data_curta(ini)} a {data_curta(fim)}), próximas datas, cidades com pagamento "
-                     f"unificado, valores de 2026 e as notícias mais recentes do programa.")
+        descricao = ("Calendário do Bolsa Família de 2027 por final do NIS, com o dia em que o dinheiro fica disponível, "
+                     "próximas datas, valores e as notícias mais recentes do programa.")
         q = "hoje" if p == hoje else ("amanhã" if p == hoje + dt.timedelta(days=1) else f"{DIAS[p.weekday()]}, {data_longa(p)}")
         fallback_data = (q[0].upper() + q[1:]) + (f" ({data_longa(p)})" if q in ("hoje", "amanhã") else "")
         fallback_quem = f"Recebe: {lista_finais(quem)}."
@@ -584,12 +657,8 @@ def montar(hoje):
             blocos_mes.append(bloco_mes(k2, folhas[k2], dados, hoje, False))
 
     unificados = []
-    for chave in sorted(dados["unificado"], reverse=True):
-        if k and chave <= k:
-            unificados.append(bloco_unificado(chave, dados["unificado"][chave]))
-        if len(unificados) == 1:
-            break
 
+    ABAS_HTML = abas_meses(folhas, atual_k=atual_chave(folhas, hoje))
     anos = sorted({f["ano"] for f in folhas.values()})
     secoes = []
     for ano_ in anos:
@@ -625,18 +694,14 @@ def montar(hoje):
          "de outubro, novembro e dezembro em três dias: final 1 no primeiro, final 2 no segundo e os demais "
          "no terceiro. O governo disse que a ideia é deixar o dinheiro mais cedo com as famílias diante do "
          "risco de seca e de enchente."),
-        ("O que é pagamento unificado?",
-         "É quando todas as famílias de uma cidade recebem no primeiro dia do calendário, sem seguir o final "
-         "do NIS. Acontece em municípios com emergência ou calamidade pública reconhecida pelo governo "
-         "federal, e a lista muda todo mês."),
         ("Quanto o Bolsa Família paga em 2026?",
          f"Desde {v['vigencia']}, nenhuma família recebe menos de R$ {v['piso']}. A conta parte de "
          f"R$ {v['por_pessoa']} por pessoa, e entram por cima R$ {v['primeira_infancia']} por criança de "
          f"0 a 6 anos e R$ {v['variavel']} por criança ou adolescente de 7 a 17 anos, gestante ou mãe que "
          f"amamenta. Tem direito a família com renda de até R$ {v['renda_limite']} por pessoa."),
         ("O dinheiro não caiu na data. E agora?",
-         "Primeiro, confira se a sua cidade não está no pagamento unificado e se a data é mesmo a do seu "
-         "final. Se a data passou e nada apareceu, pode haver bloqueio por cadastro desatualizado ou revisão. "
+         "Primeiro, confira se a data é mesmo a do seu final, lembrando que o dinheiro fica disponível "
+         "no dia útil seguinte ao último dia útil antes da data prevista. Se a data passou e nada apareceu, pode haver bloqueio por cadastro desatualizado ou revisão. "
          "Não pague ninguém para destravar: procure um profissional de sua confiança para olhar o caso."),
     ]
     faq_html = "".join(f"<h3>{e(pq)}</h3>\n<p>{e(rp)}</p>\n" for pq, rp in faq)
@@ -665,8 +730,6 @@ def montar(hoje):
     fontes = [
         *[(dados["calendario"][str(a_)]["fonte"], f"MDS: cartaz oficial do calendário do Bolsa Família de {a_}")
           for a_ in anos],
-        ("https://radiogov.ebc.com.br/programas/e-noticia/bolsa-familia-de-novembro-comeca-a-ser-pago-na-proxima-segunda-feira-16",
-         "Rádio Gov (EBC): pagamento de novembro e as 112 cidades com pagamento unificado"),
         ("https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
          "Lei nº 14.601/2023 (regras do Programa Bolsa Família)"),
         ("https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia", "MDS: página oficial do Bolsa Família"),
@@ -695,10 +758,10 @@ def montar(hoje):
 
       <div class="artigo-conteudo">
 {lead}
-{blocos_mes[0] if blocos_mes else ""}
+{ABAS_HTML}
+{ABAS_JS}
       <!-- ADSENSE: espaço de anúncio -->
       <div class="ad-slot"><!-- Cole aqui o bloco de anúncio do AdSense --></div>
-{"".join(blocos_mes[1:])}
 {"".join(unificados)}
 <h2 id="valores">Quanto o Bolsa Família paga em 2026</h2>
 <p>Os valores foram reajustados em 15,04% e valem desde {v['vigencia']}, pelo {e(v['norma'])}. O benefício soma uma parte por pessoa da casa com adicionais para crianças, gestantes e mães que amamentam:</p>
