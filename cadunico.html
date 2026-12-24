@@ -50,20 +50,25 @@
   <style>
   .bf-trilha { font-size: .85rem; color: var(--text-muted); margin-bottom: 14px; }
   .bf-trilha a { color: var(--text-muted); }
-  .bf-proximo { margin: 4px 0 26px; padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #1e5fb0, #2c89e7 60%, #2bb5e8); color: #fff; box-shadow: 0 8px 26px rgba(44, 137, 231, .25); }
+  .bf-proximo { margin: 4px 0 26px; padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #0b3b8f, #1565c0 60%, #1e88e5); color: #fff; box-shadow: 0 8px 26px rgba(44, 137, 231, .25); }
   .bf-proximo-rotulo { display: block; font-size: .78rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; opacity: .9; }
-  .bf-proximo-data { display: block; font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 800; line-height: 1.15; margin: 4px 0 2px; }
+  .bf-proximo-data { display: block; font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 800; line-height: 1.15; margin: 4px 0 2px; color: #ffd60a; }
   .bf-proximo-quem { display: block; font-size: 1rem; opacity: .95; }
   .bf-seletor { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .3); }
   .bf-seletor-rotulo { display: block; font-weight: 700; margin-bottom: 10px; }
   .bf-botoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
   .bf-botoes button { height: 48px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .18); color: #fff; font: inherit; font-size: 1.25rem; font-weight: 800; cursor: pointer; }
   .bf-botoes button:hover { background: rgba(255, 255, 255, .3); }
-  .bf-botoes button[aria-pressed="true"] { background: #fff; color: #1e5fb0; }
+  .bf-botoes button[aria-pressed="true"] { background: #ffd60a; color: #0b3b8f; }
   .bf-botoes button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .bf-resposta, .cu-pc { margin-top: 14px; min-height: 1.5em; font-size: 1.05rem; font-weight: 600; background: #e23b3b; color: #fff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(226, 59, 59, .35); }
+  .bf-resposta, .cu-pc { margin-top: 14px; min-height: 1.5em; font-size: 1.05rem; font-weight: 600; background: #ffd60a; color: #0b3b8f; border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(226, 59, 59, .35); }
   .bf-resposta strong { font-weight: 800; }
   .bf-pisca { animation: bf-pisca .45s ease-out; }
+  .bf-abas { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+  .bf-aba-btn { border: 0; border-radius: 999px; padding: 9px 14px; background: #e6f0fb; color: #0b3b8f; font: inherit; font-weight: 700; cursor: pointer; }
+  .bf-aba-btn.bf-on { background: #0a7d3b; color: #fff; }
+  .bf-aba-btn:focus-visible { outline: 3px solid #ffd60a; outline-offset: 2px; }
+  .bf-troca { color: #8a1f0f; font-weight: 700; font-size: .9rem; }
   @keyframes bf-pisca { 0% { transform: scale(.96); box-shadow: 0 0 0 6px rgba(255, 255, 255, .55); } 100% { transform: scale(1); } }
   @media (prefers-reduced-motion: reduce) { .bf-pisca { animation: none; } }
   .bf-resposta:empty { display: none; }
