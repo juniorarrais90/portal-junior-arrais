@@ -69,6 +69,7 @@ def noticias_cad(limite=8):
 
 CSS_CAD = """
   <style>
+  .cu-postos iframe { width: 100%; height: 640px; border: 1px solid #d6e4ea; border-radius: 12px; background: #fff; }
   .cu-proximo { background: linear-gradient(135deg, #0e7490, #0891b2 60%, #06b6d4); box-shadow: 0 8px 26px rgba(8, 145, 178, .25); }
   .cu-campos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 12px; align-items: end; }
   .cu-campos label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
@@ -270,6 +271,10 @@ def montar(hoje):
 <p>A visita em casa para atualizar o cadastro de quem mora sozinho e recebe Bolsa Família, e de quem recebe BPC, foi adiada para <strong>1º de julho de 2027</strong> pela Portaria MDS nº 1.199/2026. Ela continua obrigatória para entrar no Bolsa Família e para famílias em averiguação. Já a biometria tem prazo até <strong>31 de dezembro de 2026</strong> para quem é elegível ao Bolsa Família e para quem pede alguns benefícios do INSS e do trabalho, pela Portaria Conjunta nº 23/2026; quem já tem biometria no título de eleitor, na CNH ou no passaporte segue a regra anterior. O caminho é a nova Carteira de Identidade Nacional, cuja primeira via é emitida sem cobrança.</p>
       <!-- ADSENSE: espaço de anúncio -->
       <div class="ad-slot"><!-- Cole aqui o bloco de anúncio do AdSense --></div>
+<h2 id="postos">Postos de atendimento perto de você</h2>
+<p>Consulte onde fazer ou atualizar o seu cadastro. A busca é do próprio site do Cadastro Único, do governo federal. Escolha o estado, o município e o tipo de posto.</p>
+<div class="cu-postos"><iframe src="https://cadunicocidadao.dataprev.gov.br/postos-atendimento" title="Postos de atendimento do Cadastro Único (site oficial)" loading="lazy" allow="geolocation" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<p><a href="https://cadunicocidadao.dataprev.gov.br/postos-atendimento" target="_blank" rel="noopener">Abrir a busca de postos em tela cheia, no site oficial</a></p>
 <h2 id="noticias">Últimas notícias do CadÚnico</h2>
 <ul class="bf-noticias">{lis}</ul>
 <p>As regras completas estão no <a href="noticias/guia-cadunico-o-que-e-quem-pode-e-quando-atualizar.html">guia do CadÚnico</a>.</p>
