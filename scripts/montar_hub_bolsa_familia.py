@@ -75,6 +75,60 @@ def hoje_brasilia():
     return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
 
 
+WD = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+
+
+def pascoa(ano):
+    a = ano % 19; b = ano // 100; c = ano % 100; dv = b // 4; e = b % 4
+    f = (b + 8) // 25; g = (b - f + 1) // 3; h = (19 * a + b - dv - g + 15) % 30
+    i = c // 4; k = c % 4; l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31; dia = ((h + l - 7 * m + 114) % 31) + 1
+    return dt.date(ano, mes, dia)
+
+
+def feriados_nacionais(ano):
+    p = pascoa(ano)
+    return {dt.date(ano, 1, 1), dt.date(ano, 4, 21), dt.date(ano, 5, 1), dt.date(ano, 9, 7),
+            dt.date(ano, 10, 12), dt.date(ano, 11, 2), dt.date(ano, 11, 15), dt.date(ano, 11, 20),
+            dt.date(ano, 12, 25), p - dt.timedelta(days=2), p + dt.timedelta(days=60)}
+
+
+def dia_util(x):
+    return x.weekday() < 5 and x not in feriados_nacionais(x.year) and x not in feriados_nacionais(x.year - 1)
+
+
+def disponivel(previsto):
+    """Regra da Caixa: o dinheiro fica disponível no dia seguinte ao último dia útil antes da data prevista."""
+    p = previsto - dt.timedelta(days=1)
+    while not dia_util(p):
+        p -= dt.timedelta(days=1)
+    return p + dt.timedelta(days=1)
+
+
+def dm(x):
+    return f"{x.day:02d}/{x.month:02d}"
+
+
+def frase_troca(folha):
+    pares = sorted({(o, e) for o, e in zip(folha["oficial"], folha["datas"]) if o != e})
+    if not pares:
+        return ""
+    txt = "; ".join(f"previsto para {dm(o)} ({WD[o.weekday()]}), com o dinheiro disponível em {dm(e)} ({WD[e.weekday()]})"
+                    for o, e in pares)
+    return f" <strong>Atenção:</strong> {txt}."
+
+
+def nota_trocas(ano, folhas):
+    pares = sorted({(o, e) for f in folhas.values() if f["ano"] == ano
+                    for o, e in zip(f["oficial"], f["datas"]) if o != e})
+    if not pares:
+        return ""
+    lista = "; ".join(f"{dm(o)} ({WD[o.weekday()]}) cai em {dm(e)} ({WD[e.weekday()]})" for o, e in pares)
+    return (f'<p class="bf-nota">Datas que mudam em {ano}: {lista}. Quando a data prevista cai na segunda-feira, '
+            f'ou logo depois de um feriado, o dinheiro já fica disponível antes, no dia seguinte ao último dia útil anterior à data.</p>')
+
+
 def carregar():
     with open(DADOS, encoding="utf-8") as f:
         dados = json.load(f)
@@ -83,6 +137,8 @@ def carregar():
         for mes, datas in cal["meses"].items():
             esp = cal.get("especial", {}).get(mes)
             efetivas = esp["datas"] if esp else datas
+            if int(ano) >= 2027:
+                efetivas = [disponivel(dt.date.fromisoformat(x)).isoformat() for x in datas]
             assert len(efetivas) == 10 and len(datas) == 10, (ano, mes)
             folhas[f"{ano}-{mes}"] = {
                 "datas": [d(x) for x in efetivas],
@@ -163,7 +219,9 @@ def bloco_mes(k, folha, dados, hoje, atual):
     else:
         partes.append(
             f'<p>O pagamento de {MESES[folha["mes"] - 1]} começa em <strong>{data_longa(ini)}</strong> '
-            f'e termina em <strong>{data_longa(fim)}</strong>, um final do NIS por dia útil.</p>')
+            f'e termina em <strong>{data_longa(fim)}</strong>, '
+            + ('com cada grupo de finais do NIS recebendo em um dia útil.' + frase_troca(folha) + '</p>' if folha["ano"] >= 2027
+               else 'um final do NIS por dia útil.</p>'))
     partes.append(tabela_mes(folha, hoje, destacar=atual))
     un = dados["unificado"].get(k)
     if un:
@@ -232,6 +290,18 @@ def lista_cidades(k, un):
         primeiro = False
     partes.append('</div>')
     return "\n".join(partes) + "\n"
+
+
+def texto_calendario(ano):
+    if ano >= 2027:
+        return ('<p>Cada coluna é um final do NIS e cada número é o dia em que o dinheiro fica disponível naquele mês. '
+                'A partir de 2027, os pagamentos saem em <strong>4 dias úteis</strong>, e não mais em 10: final 1 e 2 no primeiro dia, '
+                'finais 3, 4 e 5 no segundo, 6, 7 e 8 no terceiro e 9 e 0 no quarto. Em janeiro e fevereiro o programa '
+                'passa pela transição: finais 1, 2 e 3 têm dia próprio e os finais 4 a 0 recebem juntos.</p>'
+                '<p>O dinheiro fica disponível no dia seguinte ao último dia útil antes da data prevista. Por isso, quando a data cai na '
+                'segunda-feira ou logo depois de feriado, a conta recebe antes: no sábado, ou no próprio feriado.</p>')
+    return ('<p>Cada coluna é um final do NIS e cada número é o dia do pagamento naquele mês. Os pagamentos acontecem sempre '
+            'nos últimos dez dias úteis, por isso o começo muda de mês para mês, e dezembro é adiantado por causa das festas.</p>')
 
 
 def tabela_ano(ano, folhas):
@@ -521,14 +591,20 @@ def montar(hoje):
             break
 
     anos = sorted({f["ano"] for f in folhas.values()})
-    ano = anos[-1]
-    especiais = [MESES[f["mes"] - 1] for f in folhas.values() if f["ano"] == ano and f["especial"]]
-    nota_especial = ""
-    if especiais:
-        nota_especial = (f'<p class="bf-nota">* Em {", ".join(especiais[:-1])} e {especiais[-1]}, a tabela já mostra '
-                         f'o calendário especial do El Niño (finais 3 a 0 juntos no terceiro dia). As '
-                         f'demais datas são as do cartaz oficial do MDS.</p>' if len(especiais) > 1 else
-                         f'<p class="bf-nota">* Em {especiais[0]}, a tabela já mostra o calendário especial.</p>')
+    secoes = []
+    for ano_ in anos:
+        especiais = [MESES[f["mes"] - 1] for f in folhas.values() if f["ano"] == ano_ and f["especial"]]
+        nota = ""
+        if especiais:
+            if len(especiais) > 1:
+                nota = (f'<p class="bf-nota">* Em {", ".join(especiais[:-1])} e {especiais[-1]}, a tabela já mostra '
+                        f'o calendário especial do El Niño (finais 3 a 0 juntos no terceiro dia). As '
+                        f'demais datas são as do cartaz oficial do MDS.</p>')
+            else:
+                nota = f'<p class="bf-nota">* Em {especiais[0]}, a tabela já mostra o calendário especial.</p>'
+        secoes.append(f'<h2 id="calendario-{ano_}">Calendário completo do Bolsa Família de {ano_}</h2>\n'
+                      f'{texto_calendario(ano_)}\n{tabela_ano(ano_, folhas)}\n{nota}\n{nota_trocas(ano_, folhas)}')
+    secoes_anuais = "\n".join(secoes)
 
     noticias = noticias_bf()
     lis = "".join(
@@ -587,9 +663,8 @@ def montar(hoje):
     }
 
     fontes = [
-        (dados["calendario"][str(ano)]["fonte"], f"MDS: cartaz oficial do calendário do Bolsa Família de {ano}"),
-        ("https://www.gov.br/mds/pt-br/noticias/pagamentos-de-outubro-do-bolsa-familia-comecam-nesta-segunda-feira-19-10-1",
-         "MDS: calendário especial de outubro a dezembro (Portaria nº 1.221/2026)"),
+        *[(dados["calendario"][str(a_)]["fonte"], f"MDS: cartaz oficial do calendário do Bolsa Família de {a_}")
+          for a_ in anos],
         ("https://radiogov.ebc.com.br/programas/e-noticia/bolsa-familia-de-novembro-comeca-a-ser-pago-na-proxima-segunda-feira-16",
          "Rádio Gov (EBC): pagamento de novembro e as 112 cidades com pagamento unificado"),
         ("https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
@@ -634,10 +709,7 @@ def montar(hoje):
 <li><strong>R$ {v['variavel']}</strong>a mais por criança de 7 a 17 anos, gestante ou nutriz</li>
 </ul>
 <p>Para entrar no programa, a renda da família dividida por todos os moradores tem de ficar em até <strong>R$ {v['renda_limite']} por pessoa</strong>. Para saber o valor da sua casa, use a <a href="calculadora-bolsa-familia.html">calculadora do Bolsa Família</a>. As regras completas, como a regra de proteção para quem arruma emprego, estão no <a href="noticias/guia-bolsa-familia-quem-tem-direito-valores-e-regras.html">guia do Bolsa Família</a>.</p>
-<h2 id="calendario-{ano}">Calendário completo do Bolsa Família de {ano}</h2>
-<p>Cada coluna é um final do NIS e cada número é o dia do pagamento naquele mês. Os pagamentos acontecem sempre nos últimos dez dias úteis, por isso o começo muda de mês para mês, e dezembro é adiantado por causa das festas.</p>
-{tabela_ano(ano, folhas)}
-{nota_especial}
+{secoes_anuais}
       <!-- ADSENSE: espaço de anúncio -->
       <div class="ad-slot"><!-- Cole aqui o bloco de anúncio do AdSense --></div>
 <h2 id="noticias">Últimas notícias do Bolsa Família</h2>
