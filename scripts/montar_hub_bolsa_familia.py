@@ -637,7 +637,7 @@ def montar(hoje):
                 f'<strong>{data_longa(ini)}</strong> e <strong>{data_longa(fim)}</strong>, de acordo com o '
                 f'último número do NIS do responsável familiar. Nesta página você encontra a data de '
                 f'cada final, o calendário do ano inteiro, as cidades que recebem tudo no primeiro dia, '
-                f'quanto o programa paga em 2026 e as notícias mais recentes, atualizadas todos os dias.</p>')
+                f'quanto o programa paga em 2027 e as notícias mais recentes, atualizadas todos os dias.</p>')
     else:
         nome_mes = ""
         titulo = "Bolsa Família: calendário de pagamento, valor e últimas notícias"
@@ -694,7 +694,7 @@ def montar(hoje):
          "de outubro, novembro e dezembro em três dias: final 1 no primeiro, final 2 no segundo e os demais "
          "no terceiro. O governo disse que a ideia é deixar o dinheiro mais cedo com as famílias diante do "
          "risco de seca e de enchente."),
-        ("Quanto o Bolsa Família paga em 2026?",
+        ("Quanto o Bolsa Família paga em 2027?",
          f"Desde {v['vigencia']}, nenhuma família recebe menos de R$ {v['piso']}. A conta parte de "
          f"R$ {v['por_pessoa']} por pessoa, e entram por cima R$ {v['primeira_infancia']} por criança de "
          f"0 a 6 anos e R$ {v['variavel']} por criança ou adolescente de 7 a 17 anos, gestante ou mãe que "
@@ -763,7 +763,7 @@ def montar(hoje):
       <!-- ADSENSE: espaço de anúncio -->
       <div class="ad-slot"><!-- Cole aqui o bloco de anúncio do AdSense --></div>
 {"".join(unificados)}
-<h2 id="valores">Quanto o Bolsa Família paga em 2026</h2>
+<h2 id="valores">Quanto o Bolsa Família paga em 2027</h2>
 <p>Os valores foram reajustados em 15,04% e valem desde {v['vigencia']}, pelo {e(v['norma'])}. O benefício soma uma parte por pessoa da casa com adicionais para crianças, gestantes e mães que amamentam:</p>
 <ul class="bf-valores">
 <li><strong>R$ {v['piso']}</strong>valor mínimo por família</li>
