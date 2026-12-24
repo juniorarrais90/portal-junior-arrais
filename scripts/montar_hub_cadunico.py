@@ -149,7 +149,7 @@ def montar(hoje):
     css_v = re.search(r'styles\.css\?v=\d+', molde).group(0)
 
     meio = brl(SALARIO_MINIMO / 2)
-    titulo = "CadÚnico 2026: quem pode entrar, calculadora de renda e prazo de atualização"
+    titulo = "CadÚnico 2027: quem pode entrar, calculadora de renda e prazo de atualização"
     descricao = (f"Veja se a renda da sua família cabe no CadÚnico (até R$ {meio} por pessoa) e em cada programa, "
                  f"até quando vale o seu cadastro, a revisão cadastral de 2026, a biometria e as últimas notícias.")
     noticias = noticias_cad()
