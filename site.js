@@ -5,9 +5,36 @@
 
 const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 
+/* Busca com tempo limite: se a rede travar, desiste depois de `ms` (padrão 8 s). */
+function buscarComTempo(url, opcoes, ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms || 8000);
+  return fetch(url, Object.assign({}, opcoes || {}, { signal: ctrl.signal }))
+    .finally(() => clearTimeout(timer));
+}
+
+/* Esqueleto (caixinhas cinzas) enquanto os vídeos carregam. */
+function mostrarEsqueletoVideos(vg) {
+  if (!document.getElementById('pja-skeleton-css')) {
+    const st = document.createElement('style');
+    st.id = 'pja-skeleton-css';
+    st.textContent = '@keyframes pjaPisca{0%,100%{opacity:.5}50%{opacity:1}}' +
+      '.pja-sk{background:#e5e7eb;border-radius:10px;animation:pjaPisca 1.2s ease-in-out infinite}' +
+      '.pja-sk-thumb{aspect-ratio:16/9;margin-bottom:10px}' +
+      '.pja-sk-linha{height:14px;margin:6px 0}';
+    document.head.appendChild(st);
+  }
+  vg.innerHTML = [1, 2, 3].map(() =>
+    '<div class="video-card" aria-hidden="true"><div class="pja-sk pja-sk-thumb"></div>' +
+    '<div class="pja-sk pja-sk-linha"></div><div class="pja-sk pja-sk-linha" style="width:60%"></div></div>'
+  ).join('');
+}
+
 async function iniciarVideos() {
   try {
-    const resp = await fetch('/data/videos.json');
+    const vgEsq = document.getElementById('grid-videos');
+    if (vgEsq) mostrarEsqueletoVideos(vgEsq);
+    const resp = await buscarComTempo('/data/videos.json');
     if (!resp.ok) return;
     const dados = await resp.json();
 
@@ -28,6 +55,8 @@ async function iniciarVideos() {
     });
   } catch (e) {
     console.error(e);
+    const vgErr = document.getElementById('grid-videos');
+    if (vgErr && vgErr.querySelector('.pja-sk')) vgErr.innerHTML = '';
   }
 }
 
@@ -172,7 +201,7 @@ function pjaBaixarArte(btn){
   var slug = d.url.split('/').pop().replace('.html','');
   var arte = d.img.replace('/img/' + slug + '.png', '/img/stories/' + slug + '.png');
   function baixar(url, fallback){
-    fetch(url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+    buscarComTempo(url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
       var a = document.createElement('a');
       a.href = URL.createObjectURL(b);
       a.download = 'story-' + slug + '.png';
@@ -350,7 +379,7 @@ var ONESIGNAL_APP_ID = '6c05b9ca-6b3c-4a3b-8dd4-0a4ed7284ab0';
   if (!/noticias\.html/.test(location.pathname)) return;
   var q = (new URLSearchParams(location.search).get('q') || '').trim();
   if (!q) return;
-  fetch('/documentos/indice.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(lista){
+  buscarComTempo('/documentos/indice.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(lista){
     var norm = function(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     var termos = norm(q).split(/\s+/).filter(Boolean);
     var achados = lista.filter(function(d){
