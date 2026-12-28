@@ -275,10 +275,15 @@ var ONESIGNAL_APP_ID = '6c05b9ca-6b3c-4a3b-8dd4-0a4ed7284ab0';
       }
     });
   });
-  var s = document.createElement('script');
-  s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-  s.defer = true;
-  document.head.appendChild(s);
+  // Carrega o SDK só depois da página pronta (2 s depois do load): o aviso de push já espera 15 s.
+  var carregarOneSignal = function () {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  };
+  if (document.readyState === 'complete') setTimeout(carregarOneSignal, 2000);
+  else window.addEventListener('load', function () { setTimeout(carregarOneSignal, 2000); });
 })();
 
 

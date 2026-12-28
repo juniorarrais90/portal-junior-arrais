@@ -100,7 +100,7 @@ ${links}
   </header>`;
 }
 
-const SCRIPTS = `  <script src="/site.js?v=6"></script>
+const SCRIPTS = `  <script src="/site.js?v=7"></script>
   <script src="/documentos/app/formatos.js?v=1" defer></script>
   <script src="/documentos/app/modelos/beneficios.js?v=1" defer></script>
   <script src="/documentos/app/modelos/trabalho.js?v=1" defer></script>
