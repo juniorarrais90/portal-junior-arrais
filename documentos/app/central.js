@@ -406,12 +406,21 @@
     var cards = [].slice.call(document.querySelectorAll('.doc-card'));
     var secoes = [].slice.call(document.querySelectorAll('.doc-secao'));
     var vazio = document.getElementById('docs-vazio');
-    campo.addEventListener('input', function () {
+    var contador = document.getElementById('docs-contador');
+    var limpar = document.getElementById('docs-limpar');
+    var limparVazio = document.getElementById('docs-limpar-vazio');
+    var destaques = document.getElementById('mais-procurados');
+    var botoesFiltro = [].slice.call(document.querySelectorAll('[data-filtro]'));
+    var filtro = 'todos';
+
+    function aplicar() {
       var termos = semAcento(campo.value).split(/\s+/).filter(Boolean);
       var achou = 0;
       cards.forEach(function (c) {
         var texto = semAcento(c.getAttribute('data-busca') || '');
-        var ok = termos.every(function (t) { return texto.indexOf(t) > -1; });
+        var okBusca = termos.every(function (t) { return texto.indexOf(t) > -1; });
+        var okFiltro = filtro === 'todos' || c.getAttribute('data-categoria') === filtro;
+        var ok = okBusca && okFiltro;
         c.hidden = !ok;
         if (ok) achou++;
       });
@@ -420,7 +429,74 @@
         s.hidden = visiveis === 0;
       });
       if (vazio) vazio.hidden = achou > 0;
+      var filtrando = termos.length > 0 || filtro !== 'todos';
+      if (destaques) destaques.hidden = filtrando;
+      if (limpar) limpar.hidden = termos.length === 0;
+      if (contador) {
+        contador.textContent = achou === 0
+          ? 'Nenhum documento encontrado'
+          : achou === 1
+            ? 'Mostrando 1 documento'
+            : 'Mostrando ' + achou + ' documentos';
+      }
+    }
+
+    function limparTudo() {
+      campo.value = '';
+      filtro = 'todos';
+      botoesFiltro.forEach(function (b) {
+        var ativo = b.getAttribute('data-filtro') === 'todos';
+        b.classList.toggle('ativo', ativo);
+        b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+      });
+      aplicar();
+      campo.focus();
+    }
+
+    campo.addEventListener('input', aplicar);
+    if (limpar) limpar.addEventListener('click', limparTudo);
+    if (limparVazio) limparVazio.addEventListener('click', limparTudo);
+
+    [].slice.call(document.querySelectorAll('[data-exemplo]')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        campo.value = b.getAttribute('data-exemplo') || '';
+        aplicar();
+        var alvo = document.querySelector('.doc-secao:not([hidden])');
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
+
+    botoesFiltro.forEach(function (b) {
+      b.addEventListener('click', function () {
+        filtro = b.getAttribute('data-filtro') || 'todos';
+        botoesFiltro.forEach(function (outro) {
+          var ativo = outro === b;
+          outro.classList.toggle('ativo', ativo);
+          outro.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+        });
+        aplicar();
+        if (filtro !== 'todos') {
+          var secao = document.getElementById(filtro);
+          if (secao && !secao.hidden) secao.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    var flutuante = document.getElementById('btn-buscar-doc');
+    if (flutuante) {
+      flutuante.hidden = false;
+      var aoRolar = function () {
+        flutuante.classList.toggle('visivel', window.pageYOffset > 700);
+      };
+      window.addEventListener('scroll', aoRolar, { passive: true });
+      aoRolar();
+      flutuante.addEventListener('click', function () {
+        campo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.setTimeout(function () { campo.focus({ preventScroll: true }); }, 450);
+      });
+    }
+
+    aplicar();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
